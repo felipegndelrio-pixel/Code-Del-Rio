@@ -25,10 +25,15 @@ export interface LocaleStorage {
 }
 
 /**
- * Ordem: ?lang= válido (e salva a escolha) → preferência salva → PT.
- * Falha de armazenamento (aba privada, cota) nunca quebra a escolha.
+ * Ordem: ?lang= válido → preferência salva → PT. Falha de armazenamento (aba privada, cota) nunca quebra a escolha.
+ *
+ * O ?lang= vale para a VISITA; só é gravado como preferência fora das páginas públicas de entrada (/ e /entrar):
+ * no navegador interno do Instagram os links da bio (EN e BR) compartilham o armazenamento, e quem tocava no
+ * link EN passava a ver a Landing em inglês ao abrir o link BR. A preferência persistente só nasce da escolha
+ * explícita do usuário (setLocale → saveLocale). /entrar?lang=en#txn=… (retorno da Gumroad/Paddle) segue em EN
+ * na visita, pois o idioma fica no estado do Provider (e na URL), sem passar pelo armazenamento.
  */
-export function resolveLocale(search: string, storage: LocaleStorage | null | undefined): Locale {
+export function resolveLocale(search: string, storage: LocaleStorage | null | undefined, pathname = ''): Locale {
   let fromQuery: Locale | null;
   try {
     fromQuery = parseLocale(new URLSearchParams(search).get('lang'));
@@ -36,7 +41,7 @@ export function resolveLocale(search: string, storage: LocaleStorage | null | un
     fromQuery = null;
   }
   if (fromQuery) {
-    saveLocale(fromQuery, storage);
+    if (!isPublicEntryPath(pathname)) saveLocale(fromQuery, storage);
     return fromQuery;
   }
   try {
@@ -44,6 +49,11 @@ export function resolveLocale(search: string, storage: LocaleStorage | null | un
   } catch {
     return DEFAULT_LOCALE;
   }
+}
+
+/** Páginas públicas de entrada: raiz e /entrar (com ou sem barra final). Caminho desconhecido ('') conta como entrada: não grava. */
+export function isPublicEntryPath(pathname: string): boolean {
+  return pathname === '' || /^\/(entrar)?\/?$/.test(pathname);
 }
 
 export function saveLocale(locale: Locale, storage: LocaleStorage | null | undefined): void {

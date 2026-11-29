@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { fmtBRL, fmtDate, fmtDateTime, fmtNum, fmtPct } from '../domain/units';
-import { formatters, htmlLang, interpolate, LOCALE_STORAGE_KEY, parseLocale, resolveLocale, translate, type LocaleStorage } from './index';
+import { formatters, htmlLang, isPublicEntryPath, interpolate, LOCALE_STORAGE_KEY, parseLocale, resolveLocale, translate, type LocaleStorage } from './index';
 import { en } from './messages/en';
 import { pt, type MessageKey } from './messages/pt';
 
@@ -27,24 +27,44 @@ describe('escolha de idioma', () => {
     expect(resolveLocale('', mem())).toBe('pt');
     expect(resolveLocale('', null)).toBe('pt');
   });
-  it('?lang=en escolhe EN e salva a preferência', () => {
+  it('?lang=en nas páginas públicas de entrada (/, /entrar) vale só para a visita: NÃO grava (bug do navegador interno do Instagram)', () => {
+    for (const path of ['/', '/entrar', '/entrar/', '']) {
+      const s = mem();
+      expect(resolveLocale('?lang=en', s, path), path).toBe('en');
+      expect(s.data.has(LOCALE_STORAGE_KEY), path).toBe(false);
+      expect(resolveLocale('', s, path), path).toBe('pt'); // o outro link da bio abre em PT
+    }
+    // retorno da Gumroad/Paddle: /entrar?lang=en#txn=… segue em EN na visita sem gravar
     const s = mem();
-    expect(resolveLocale('?lang=en', s)).toBe('en');
-    expect(s.data.get(LOCALE_STORAGE_KEY)).toBe('en');
-    expect(resolveLocale('', s)).toBe('en'); // visita seguinte, sem parâmetro
+    expect(resolveLocale('?lang=en', s, '/entrar')).toBe('en');
+    expect(s.data.size).toBe(0);
   });
-  it('?lang=pt volta para PT e salva', () => {
+  it('?lang= não apaga uma preferência salva nas páginas de entrada, e a preferência salva continua valendo', () => {
     const s = mem({ [LOCALE_STORAGE_KEY]: 'en' });
-    expect(resolveLocale('?lang=pt-BR', s)).toBe('pt');
-    expect(s.data.get(LOCALE_STORAGE_KEY)).toBe('pt');
+    expect(resolveLocale('?lang=pt', s, '/')).toBe('pt');
+    expect(s.data.get(LOCALE_STORAGE_KEY)).toBe('en');
+    expect(resolveLocale('', s, '/')).toBe('en');
+  });
+  it('fora das páginas de entrada (ex.: /app) o ?lang= segue salvando a preferência', () => {
+    const s = mem();
+    expect(resolveLocale('?lang=en', s, '/app')).toBe('en');
+    expect(s.data.get(LOCALE_STORAGE_KEY)).toBe('en');
+    expect(resolveLocale('', s, '/app')).toBe('en');
+    const s2 = mem({ [LOCALE_STORAGE_KEY]: 'en' });
+    expect(resolveLocale('?lang=pt-BR', s2, '/app/ajuda')).toBe('pt');
+    expect(s2.data.get(LOCALE_STORAGE_KEY)).toBe('pt');
+  });
+  it('isPublicEntryPath: só / e /entrar (barra final opcional)', () => {
+    for (const p of ['/', '/entrar', '/entrar/']) expect(isPublicEntryPath(p), p).toBe(true);
+    for (const p of ['/app', '/app/ajuda', '/entrarx', '/termos', '/en/']) expect(isPublicEntryPath(p), p).toBe(false);
   });
   it('valor inválido no parâmetro ou salvo cai no padrão e não grava', () => {
     const s = mem({ [LOCALE_STORAGE_KEY]: 'fr' });
-    expect(resolveLocale('?lang=xx', s)).toBe('pt');
+    expect(resolveLocale('?lang=xx', s, '/app')).toBe('pt');
     expect(s.data.get(LOCALE_STORAGE_KEY)).toBe('fr');
   });
   it('armazenamento bloqueado não quebra', () => {
-    expect(resolveLocale('?lang=en', broken)).toBe('en');
+    expect(resolveLocale('?lang=en', broken, '/app')).toBe('en');
     expect(resolveLocale('', broken)).toBe('pt');
   });
   it('parseLocale aceita variantes regionais e rejeita o resto', () => {

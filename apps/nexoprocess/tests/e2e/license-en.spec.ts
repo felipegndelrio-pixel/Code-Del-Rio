@@ -53,7 +53,7 @@ test('EN: ?lang=en mostra a entrada Gumroad; e-mail + license key válidos entra
   expect(calls).toEqual([{ email: 'Customer@Example.com', license_key: KEY }]); // o campo type=email já tira os espaços
   const s = await local(page);
   expect(s.token).toMatch(/^v1\./);
-  expect(s).toMatchObject({ key: KEY, lang: 'en' });
+  expect(s).toMatchObject({ key: KEY, lang: null }); // ?lang=en vale só para a visita: não vira preferência salva
 });
 
 test('EN sem Paddle: id de transação da Paddle no campo da license key → aviso, nenhuma chamada à API', async ({ page }) => {
@@ -156,3 +156,29 @@ for (const theme of ['light', 'dark'] as const) {
     expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
   });
 }
+
+test('EN: ?lang=en em /entrar NÃO persiste: o outro link da bio (raiz, sem parâmetro) abre em PT; troca explícita persiste', async ({ page }) => {
+  await prepare(page);
+  await page.goto('/entrar?lang=en');
+  await expect(page.getByRole('heading', { level: 1, name: 'Sign in to NexoProcess' })).toBeVisible();
+  expect((await local(page)).lang).toBeNull();
+  await page.goto('/'); // mesmo armazenamento (navegador interno do Instagram), sem ?lang
+  await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
+  await expect(page.getByText('Buy on Gumroad')).toHaveCount(0);
+  await expect(page.getByText('See pricing')).toHaveCount(0);
+});
+
+test('EN: a Landing do app (preferência EN salva) leva a /en/ com texto neutro, sem ir direto à Gumroad', async ({ page }) => {
+  await prepare(page);
+  await page.addInitScript(() => localStorage.setItem('nexo-ui.lang', 'en'));
+  await page.goto('/');
+  const ctas = page.getByRole('link', { name: 'See pricing' }); // topo e rodapé da Landing
+  await expect(ctas.first()).toBeVisible();
+  expect(await ctas.count()).toBeGreaterThanOrEqual(1);
+  for (const c of await ctas.all()) {
+    await expect(c).toHaveAttribute('href', '/en/');
+    await expect(c).not.toHaveAttribute('target', '_blank');
+  }
+  await expect(page.getByText('Buy on Gumroad')).toHaveCount(0);
+  await expect(page.locator('a[href*="gumroad.com"]')).toHaveCount(0);
+});

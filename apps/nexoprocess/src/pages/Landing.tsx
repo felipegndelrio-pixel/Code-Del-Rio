@@ -12,8 +12,12 @@ import { useI18n } from '../i18n/I18nProvider';
 import { getActiveLocale } from '../i18n';
 const FEATURE_ICONS = [GitBranch, BarChart3, Lightbulb, Scale, ScrollText, Lock];
 
-/** Link de compra do idioma ativo: Gumroad em EN, Hotmart em PT. */
-const checkoutUrl = () => (getActiveLocale() === 'en' ? LICENSE.gumroadCheckoutUrl : LICENSE.checkoutUrl);
+/**
+ * Link de compra do idioma ativo: Hotmart em PT; em EN, a página de venda única /en/ (que escolhe Gumroad/Paddle),
+ * não a Gumroad direto. /en/ é estática, fora do app: link comum, não rota do router.
+ */
+const EN_SALES_PAGE = '/en/';
+const checkoutUrl = () => (getActiveLocale() === 'en' ? EN_SALES_PAGE : LICENSE.checkoutUrl);
 
 export default function Landing() {
   const { t } = useI18n();
@@ -207,7 +211,7 @@ function SecondaryCta({ onDemo, onTryDemo }: { onDemo: () => void; onTryDemo: ()
   return (
     <>
       {checkoutUrl() && (
-        <a href={checkoutUrl()} rel="noopener noreferrer" target="_blank" className="inline-flex min-h-[52px] items-center rounded-xl border border-line/20 bg-surface px-5 font-semibold text-ink hover:border-line/40">{t('pg.land.036')}</a>
+        <a href={checkoutUrl()} {...(getActiveLocale() === 'en' ? {} : { rel: 'noopener noreferrer', target: '_blank' })} className="inline-flex min-h-[52px] items-center rounded-xl border border-line/20 bg-surface px-5 font-semibold text-ink hover:border-line/40">{t('pg.land.036')}</a>
       )}
       <Button size="lg" variant="ghost" onClick={onTryDemo}>{t('pg.land.037')}</Button>
     </>

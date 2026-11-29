@@ -24,10 +24,10 @@ const browserStorage = () => {
   }
 };
 
-/** Idioma inicial: ?lang= → preferência salva → PT. */
+/** Idioma inicial: ?lang= (vale para a visita; não grava em / e /entrar) → preferência salva → PT. */
 export function initialLocale(): Locale {
   if (typeof window === 'undefined') return DEFAULT_LOCALE;
-  return resolveLocale(window.location.search, browserStorage());
+  return resolveLocale(window.location.search, browserStorage(), window.location.pathname);
 }
 
 export function I18nProvider({ children, locale: fixed }: { children: ReactNode; locale?: Locale }) {

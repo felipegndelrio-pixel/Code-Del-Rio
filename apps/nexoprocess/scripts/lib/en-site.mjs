@@ -193,7 +193,9 @@ export function injectDist(distDir, env, { sale }) {
       const p = join(d, f);
       const r = injectHtml(toLf(readFileSync(p, 'utf8')), env, { sale, file: `en/${sub ? `${sub}/` : ''}${f}` });
       errors.push(...r.errors);
-      if (!r.errors.length || !sale) writeFileSync(p, r.html);
+      // Variante Paddle: noindex enquanto o canal está desligado (comprador da Gumroad não cai nos termos da Paddle pela busca); com VITE_PADDLE_* e página aprovada, indexável.
+      const html = sub === 'paddle' && pcfg.enabled && !r.html.includes('data-draft="true"') ? r.html.replace('<meta name="robots" content="noindex">', '<meta name="robots" content="index,follow">') : r.html;
+      if (!r.errors.length || !sale) writeFileSync(p, html);
     }
   }
   if (sale && errors.length) throw new Error(`Páginas EN não podem ser publicadas:\n- ${errors.join('\n- ')}`);

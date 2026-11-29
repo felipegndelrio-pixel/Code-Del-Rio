@@ -132,6 +132,20 @@ describe('variante Paddle publicada: /en/paddle/{terms,privacy,refund}.html (sem
     expect(idx).toContain('<a href="terms.html">Terms of Use</a>'); // as da Gumroad continuam
     for (const f of NAMES) expect(readFileSync(join(d, 'en', 'paddle', f), 'utf8')).not.toContain('{{');
   });
+  it('robots: /en/paddle/* é noindex enquanto VITE_PADDLE_* estão ausentes (fonte e dist); com Paddle ligada e texto aprovado vira index,follow; as da Gumroad seguem index,follow', () => {
+    const robots = (h: string) => h.match(/<meta name="robots" content="([^"]+)">/)?.[1];
+    for (const f of NAMES) {
+      expect(robots(readFileSync(PADDLE_DIR + f, 'utf8')), f).toBe('noindex');
+      expect(robots(readFileSync(SITE + f, 'utf8')), f).toBe('index,follow');
+    }
+    for (const [env, esperado] of [[SALE, 'noindex'], [{ ...SALE, ...PADDLE }, 'index,follow']] as const) {
+      const d = tmp();
+      mkdirSync(join(d, 'en', 'paddle'), { recursive: true });
+      cpSync(PADDLE_DIR, join(d, 'en', 'paddle'), { recursive: true });
+      expect(injectDist(d, env, { sale: true })).toEqual([]);
+      for (const f of NAMES) expect(robots(readFileSync(join(d, 'en', 'paddle', f), 'utf8')), `${f} ${esperado}`).toBe(esperado);
+    }
+  });
   it('rascunho em /en/paddle/ (data-draft) é achado pelo draftPages e recusa o build de venda; o modo staging-paddle aceita só o da Paddle', () => {
     const d = tmp();
     mkdirSync(join(d, 'paddle'));

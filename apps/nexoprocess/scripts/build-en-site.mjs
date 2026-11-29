@@ -76,7 +76,7 @@ export function page({ title, body, draft, variant = 'gumroad' }) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} — NexoProcess</title>
-<meta name="robots" content="${draft ? 'noindex' : 'index,follow'}">
+<meta name="robots" content="${draft || p ? 'noindex' : 'index,follow'}">
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${up}assets/site.css">
 <!-- Gerado por scripts/build-en-site.mjs a partir de docs/legal-en. Não edite à mão. -->

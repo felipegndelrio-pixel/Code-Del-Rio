@@ -2048,7 +2048,7 @@ export const en: Record<MessageKey, string> = {
   'pg.land.033': 'Rework',
   'pg.land.034': 'Adds value · Necessary · Waste (illustrative)',
   'pg.land.035': 'See the fictional demo',
-  'pg.land.036': 'Buy on Gumroad',
+  'pg.land.036': 'See pricing',
   'pg.land.037': 'Try the demo',
 
   'pg.imp.001': 'Process',
