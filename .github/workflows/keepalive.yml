@@ -1,0 +1,58 @@
+name: Supabase keepalive
+
+# Gera atividade real no banco de produção 1x/dia para o plano Free não pausar por inatividade.
+# Chama GET /api/health (consulta mínima, SOMENTE LEITURA, com as credenciais que já estão no servidor da Cloudflare).
+# NENHUM segredo no GitHub: só a variável de repositório KEEPALIVE_URL (https://dominio, pública).
+# AUTOSSUFICIENTE: sem checkout, sem setup-node e sem script do repositório. Só este arquivo precisa estar no branch padrão.
+# Alerta: se o job falhar (banco fora, endpoint ausente, variável faltando), o GitHub manda e-mail de "workflow failed".
+# Documentação: apps/nexoprocess/docs/KEEPALIVE_SUPABASE.md
+#
+# ATENÇÃO: agendamentos só rodam a partir do branch PADRÃO do repositório. Este arquivo não faz nada até estar nele.
+on:
+  schedule:
+    - cron: '17 9 * * *' # 09:17 UTC todo dia (minuto fora da hora cheia, que é a mais congestionada)
+  workflow_dispatch:
+    inputs:
+      force_fail:
+        description: 'Teste do alerta: força a falha (nenhuma chamada ao site)'
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: supabase-keepalive
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Chamar /api/health
+        env:
+          KEEPALIVE_URL: ${{ vars.KEEPALIVE_URL }}
+          KEEPALIVE_FORCE_FAIL: ${{ inputs.force_fail && '1' || '0' }}
+        run: |
+          set -u
+          if [ "$KEEPALIVE_FORCE_FAIL" = "1" ]; then
+            echo "FALHA FORÇADA (teste do alerta): nenhuma chamada foi feita."
+            exit 1
+          fi
+          if ! printf '%s' "${KEEPALIVE_URL:-}" | grep -Eq '^https://[a-z0-9.-]+$'; then
+            echo "ERRO: variável KEEPALIVE_URL ausente ou inválida (esperado https://dominio, sem barra final nem caminho)."
+            exit 2
+          fi
+          target="${KEEPALIVE_URL}/api/health"
+          body="$(mktemp)"
+          for i in 1 2 3; do
+            code="$(curl --silent --max-time 15 --proto '=https' --output "$body" --write-out '%{http_code}' --header 'accept: application/json' "$target" 2>/dev/null)" || code=000
+            if [ "$code" = "200" ] && [ "$(cat "$body")" = '{"ok":true}' ]; then
+              echo "OK (tentativa $i/3): HTTP 200, banco respondeu."
+              exit 0
+            fi
+            echo "FALHOU (tentativa $i/3): HTTP $code."
+            if [ "$i" -lt 3 ]; then sleep 20; fi
+          done
+          echo "FALHOU: o banco não respondeu em todas as tentativas. O job fica vermelho (alerta por e-mail do GitHub)."
+          exit 1
