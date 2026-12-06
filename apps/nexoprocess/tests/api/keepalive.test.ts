@@ -1,5 +1,8 @@
 // /api/health (consulta mínima de leitura, sem dados na resposta), o script do keepalive e o workflow (sem segredo, sem escrita).
-import { readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { handleHealth, HEALTH_MIN_INTERVAL_MS } from '../../api/_lib/handlers';
 import { allowlistStore, memoryStore, storeFromEnv, supabaseStore } from '../../api/_lib/store';
@@ -112,19 +115,68 @@ describe('keepalive-check (script do workflow)', () => {
   });
 });
 
-describe('workflow keepalive.yml', () => {
+describe('workflow keepalive.yml (autossuficiente: bash inline, sem checkout nem script do repositório)', () => {
   const y = readFileSync(new URL('../../../../.github/workflows/keepalive.yml', import.meta.url), 'utf8');
-  it('agenda 1x/dia, tem disparo manual com teste de falha, permissão mínima e nenhum secret', () => {
+  const run = y.slice(y.indexOf('run: |\n') + 'run: |\n'.length).split('\n').map((l) => l.replace(/^ {10}/, '')).join('\n');
+
+  it('agenda 1x/dia, tem disparo manual com teste de falha, permissão nenhuma e nenhum secret', () => {
     expect(y).toMatch(/schedule:\s*\n\s*- cron: '\d+ \d+ \* \* \*'/);
     expect(y).toContain('workflow_dispatch');
     expect(y).toContain('force_fail');
-    expect(y).toMatch(/permissions:\s*\n\s*contents: read/);
+    expect(y).toMatch(/^permissions: \{\}$/m);
     expect(y).not.toMatch(/secrets\./);
     expect(y).toContain('vars.KEEPALIVE_URL');
     expect(y).not.toMatch(/SUPABASE_|SERVICE_ROLE|LICENSE_PRIVATE|Authorization/i);
   });
-  it('actions fixadas por SHA (como o nexo-g3) e sem deploy, escrita ou push', () => {
-    for (const m of y.matchAll(/uses: (\S+)/g)) expect(m[1], m[1]).toMatch(/@[0-9a-f]{40}$/);
-    expect(y).not.toMatch(/wrangler|git push|contents: write|curl .*-X (POST|PUT|DELETE)/);
+  it('só um arquivo no branch padrão: sem checkout, sem setup-node, sem `uses:`, sem referência a script do repositório; sem deploy nem escrita', () => {
+    const code = y.split('\n').filter((l) => !l.trim().startsWith('#')).join('\n');
+    expect(code).not.toMatch(/\buses:|checkout|setup-node|node |\.mjs|apps\/nexoprocess/);
+    expect(code).not.toMatch(/wrangler|git push|contents: write|--request (POST|PUT|DELETE)|-X (POST|PUT|DELETE)/);
+  });
+
+  // Executa o bash REAL do workflow com `curl` e `sleep` simulados (nenhuma rede).
+  const exec = (env: Record<string, string>, curl: { code: string; body: string; exit?: number }) => {
+    const d = mkdtempSync(join(tmpdir(), 'keepalive-'));
+    const calls = join(d, 'calls.log');
+    writeFileSync(calls, '');
+    writeFileSync(join(d, 'curl'), `#!/bin/bash\nargs=("$@")\nout=""\nfor ((i=0;i<\${#args[@]};i++)); do [ "\${args[i]}" = "--output" ] && out="\${args[i+1]}"; done\necho "$*" >> "${calls}"\nprintf '%s' '${curl.body}' > "$out"\nprintf '%s' '${curl.code}'\nexit ${curl.exit ?? 0}\n`, { mode: 0o755 });
+    writeFileSync(join(d, 'sleep'), `#!/bin/bash\necho "sleep $1" >> "${calls}"\n`, { mode: 0o755 });
+    const r = spawnSync('bash', ['-c', run], { env: { PATH: `${d}:/usr/bin:/bin`, KEEPALIVE_FORCE_FAIL: '0', ...env }, encoding: 'utf8' });
+    const log = readFileSync(calls, 'utf8').trim().split('\n').filter(Boolean);
+    return { code: r.status, out: `${r.stdout}${r.stderr}`, curls: log.filter((l) => !l.startsWith('sleep')), sleeps: log.filter((l) => l.startsWith('sleep')) };
+  };
+  const URL_OK = { KEEPALIVE_URL: 'https://app.exemplo.com' };
+
+  it('200 + corpo exatamente {"ok":true} → sai 0 na 1ª tentativa; 1 chamada GET só a /api/health, https, timeout 15 s', () => {
+    const r = exec(URL_OK, { code: '200', body: '{"ok":true}' });
+    expect(r.code).toBe(0);
+    expect(r.curls).toHaveLength(1);
+    expect(r.curls[0]).toContain('https://app.exemplo.com/api/health');
+    expect(r.curls[0]).toContain('--max-time 15');
+    expect(r.curls[0]).toContain("--proto =https");
+    expect(r.out).toContain('OK (tentativa 1/3)');
+  });
+  it('503, 200 com corpo diferente ou rede fora (curl falha) → 3 tentativas com espera de 20 s e sai 1; o corpo nunca é impresso', () => {
+    for (const c of [{ code: '503', body: '{"ok":false}' }, { code: '200', body: '{"ok":false,"segredo":"XYZ-SEGREDO"}' }, { code: '200', body: '{"ok":true} ' }, { code: '200', body: '{"ok":true,"x":1}' }, { code: '000', body: '', exit: 28 }]) {
+      const r = exec(URL_OK, c);
+      expect(r.code, JSON.stringify(c)).toBe(1);
+      expect(r.curls, JSON.stringify(c)).toHaveLength(3);
+      expect(r.sleeps).toEqual(['sleep 20', 'sleep 20']);
+      expect(r.out).toContain('FALHOU');
+      expect(r.out).not.toContain('XYZ-SEGREDO');
+    }
+  });
+  it('URL ausente ou fora de ^https://[a-z0-9.-]+$ → sai 2 sem chamar a rede', () => {
+    for (const u of ['', 'http://a.com', 'https://a.com/', 'https://a.com/x', 'https://u:p@a.com', 'https://a.com:8443', 'https://A.com', 'a.com', 'https://a.com?x=1', 'https://a.com; echo oi']) {
+      const r = exec({ KEEPALIVE_URL: u }, { code: '200', body: '{"ok":true}' });
+      expect(r.code, JSON.stringify(u)).toBe(2);
+      expect(r.curls, JSON.stringify(u)).toHaveLength(0);
+    }
+  });
+  it('force_fail → sai 1 sem chamar a rede (teste do alerta)', () => {
+    const r = exec({ ...URL_OK, KEEPALIVE_FORCE_FAIL: '1' }, { code: '200', body: '{"ok":true}' });
+    expect(r.code).toBe(1);
+    expect(r.curls).toHaveLength(0);
+    expect(r.out).toContain('FALHA FORÇADA');
   });
 });

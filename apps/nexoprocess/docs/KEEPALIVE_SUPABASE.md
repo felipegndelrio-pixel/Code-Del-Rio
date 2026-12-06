@@ -31,8 +31,8 @@ Versão 1, 06/12/2026, branch `wip/keepalive` (base `v2.6.0-rc4` = `456d8b6`). *
 - **Endpoint** `GET|HEAD /api/health` (`functions/api/health.ts`, lógica em `handleHealth`): chama `store.ping()`, que faz **um** `GET /rest/v1/nexo_licenses?select=status&limit=1` com a chave de serviço que já existe no servidor. Só leitura, a coluna lida é só `status`, e **nada** do resultado vai na resposta.
 - **Resposta:** `200 {"ok":true}` ou `503 {"ok":false}`. Nunca traz dado, nome de variável, URL do banco nem a causa (a causa vai só para o log da função, sem chave). Outro método → 405. Sem Supabase configurado → 503.
 - **Proteção contra carga:** a rota é pública, então há no máximo 1 consulta ao banco a cada 30 s por instância; chamadas dentro da janela respondem 200 sem consultar. Falha nunca fica em cache.
-- **Script** `scripts/keepalive-check.mjs`: valida `KEEPALIVE_URL` (só `https://dominio`), chama `/api/health`, tenta 3 vezes (20 s entre as tentativas) e sai com 1 se não vier `200` com `ok:true`. Não imprime o corpo da resposta.
-- **Workflow** `.github/workflows/keepalive.yml`: `cron: '17 9 * * *'` (09:17 UTC), permissão `contents: read`, ações fixadas por SHA, sem `secrets.*`. Disparo manual com a opção `force_fail` (teste do alerta).
+- **Workflow autossuficiente** `.github/workflows/keepalive.yml`: `cron: '17 9 * * *'` (09:17 UTC), `permissions: {}`, **sem checkout, sem setup-node e sem script do repositório** (só este arquivo precisa estar no branch padrão), sem `secrets.*`. Um passo de bash: valida `KEEPALIVE_URL` contra `^https://[a-z0-9.-]+$`; `curl --max-time 15 --proto '=https'` a `<URL>/api/health`; até 3 tentativas com 20 s de espera; passa só com HTTP 200 e corpo **exatamente** `{"ok":true}`; nunca imprime o corpo. Disparo manual com a opção `force_fail` (teste do alerta).
+- **`scripts/keepalive-check.mjs`** (opcional): contraparte em Node da mesma lógica, mantida só para uso local e testes; **o workflow não depende dele**.
 - **Como o fundador recebe o alerta (A VALIDAR no painel dele):** falha do job → e-mail de workflow falhado do GitHub, enviado a quem o GitHub considera dono do agendamento (**INFERÊNCIA:** quem editou a linha do `cron` por último; garantir que seja a conta do fundador) e só se as notificações de **Actions** estiverem ligadas para e-mail nas configurações pessoais dele. Isto é a **primeira coisa a conferir no teste de falha**.
 - **Lacuna do alerta:** se o workflow for desativado ou não rodar, **não há job vermelho** e portanto não há e-mail. Mitigação em §6.
 
@@ -46,12 +46,12 @@ Versão 1, 06/12/2026, branch `wip/keepalive` (base `v2.6.0-rc4` = `456d8b6`). *
 | 5 | Repositório público: o log do job é público. O script imprime só tentativa e HTTP, nunca corpo nem URL de banco; a URL do **site** (`KEEPALIVE_URL`) é pública de qualquer forma | FATO (código) |
 | 6 | Atividade ≠ garantia: se a regra do Supabase não contar este tipo de consulta, o projeto pausa mesmo com o job verde | **A VALIDAR** (§4) |
 | 7 | Quem recebe o e-mail depende de quem editou o `cron` e das notificações dele | **A VALIDAR** (§5) |
-- **Segunda camada recomendada (não implementada):** um lembrete semanal para o fundador abrir a aba **Actions** do repositório e ver o último run verde, ou um monitor externo gratuito de URL em `/api/health` (avaliar privacidade antes). Cobre a lacuna do alerta (ressalvas 2 e 3).
+- **OPCIONAL (não implementado): monitor externo gratuito** que chame `https://<domínio>/api/health` e avise por e-mail se vier algo diferente de 200 (por exemplo UptimeRobot; plano gratuito, limites e privacidade **A VALIDAR**, fonte não lida). É uma segunda via de alerta e **cobre o caso de o workflow ser desativado** (ressalva 2) ou não rodar (ressalva 3), que o job vermelho não cobre. Alternativa sem terceiro: lembrete semanal para o fundador abrir a aba **Actions** e ver o último run verde.
 
 ## 7. Passos EXATOS do fundador (sem valores; nada foi feito)
 1. **Revisão** do revisor sobre o SHA e o diff desta branch (antes de qualquer coisa).
 2. **Deploy** de uma versão que contenha `/api/health` (fluxo normal de release; este commit não faz deploy). Depois, no navegador ou terminal: `GET https://<domínio>/api/health` deve responder `{"ok":true}`.
-3. **Levar `.github/workflows/keepalive.yml` ao branch padrão** (hoje `claude/plataforma-gestao-projetos-vni4py`) conforme a revisão do revisor. Antes disso nada agenda.
+3. **Levar `.github/workflows/keepalive.yml` ao branch padrão** (hoje `claude/plataforma-gestao-projetos-vni4py`) conforme a revisão do revisor. **É o único arquivo necessário lá** (autossuficiente). Antes disso nada agenda.
 4. GitHub > repositório > **Settings > Secrets and variables > Actions > aba Variables > New repository variable**: nome `KEEPALIVE_URL`, valor `https://<domínio de produção>` (sem barra no fim, sem caminho). É **variável**, não secret.
 5. GitHub > **Settings > Actions > General**: Actions habilitado para o repositório.
 6. GitHub > seu perfil > **Settings > Notifications**: seção **Actions**, notificações por **e-mail** ligadas (de preferência só falhas). **A VALIDAR** o nome exato dos controles na tela dele.
@@ -88,5 +88,5 @@ Versão 1, 06/12/2026, branch `wip/keepalive` (base `v2.6.0-rc4` = `456d8b6`). *
 **Resposta direta:** sim, as renovações da Gumroad que passam de 24 h **falham** (502) com o banco pausado, mas **o cliente não perde acesso** por isso; o risco real é (a) compradores novos não ativarem, (b) webhooks da Hotmart/Gumroad possivelmente perdidos (reenvio A VALIDAR) e (c) acesso expirar se a pausa passar de ~29 dias.
 
 ## 10. O que foi e o que não foi verificado
-- **Verificado:** testes automatizados de `ping`, `handleHealth`, do script e do workflow (`tests/api/keepalive.test.ts`); typecheck, lint e a suíte completa (saída bruta no relatório).
+- **Verificado:** testes automatizados de `ping`, `handleHealth`, do script Node e do **bash real do workflow** (executado com `curl` e `sleep` simulados, sem rede) em `tests/api/keepalive.test.ts`; typecheck, lint e a suíte completa (saída bruta no relatório).
 - **Não verificado:** nenhuma chamada a produção, ao Supabase, ao GitHub Actions ou à Cloudflare; o workflow não rodou (não pode antes do branch padrão); o alerta por e-mail não foi testado; toda regra do Supabase e do GitHub marcada **A VALIDAR**; comportamento real do projeto pausado.
