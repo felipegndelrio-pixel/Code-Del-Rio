@@ -82,6 +82,41 @@ export async function handleKeyFingerprint(req: Request, privateJwkRaw: string |
   return json(200, { fp: await jwkFingerprint(jwk) });
 }
 
+/** Limite de consultas ao banco por /api/health: no máximo 1 a cada 30 s por instância (a rota é pública; evita virar carga no banco). */
+export const HEALTH_MIN_INTERVAL_MS = 30_000;
+export interface HealthState {
+  lastOkAt: number;
+}
+const sharedHealthState: HealthState = { lastOkAt: 0 };
+
+/**
+ * GET|HEAD /api/health → 200 {"ok":true} se o banco respondeu a uma consulta mínima de leitura; 503 {"ok":false} se não.
+ * Existe para gerar atividade real no Supabase (plano Free pausa por inatividade) e dar um alvo ao alerta. A resposta NUNCA traz
+ * dados, nomes de variável, URL do banco nem a causa (a causa vai para o log do servidor, sem chave). Sem Supabase configurado → 503.
+ */
+export async function handleHealth(
+  req: Request,
+  store: LicenseStore | null,
+  opts: { now?: () => number; state?: HealthState } = {},
+): Promise<Response> {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return json(405, { error: 'metodo' });
+  const now = (opts.now ?? Date.now)();
+  const state = opts.state ?? sharedHealthState;
+  if (state.lastOkAt && now - state.lastOkAt >= 0 && now - state.lastOkAt < HEALTH_MIN_INTERVAL_MS) return json(200, { ok: true });
+  if (!store?.ping) {
+    console.error('health: banco não configurado (sem Supabase)');
+    return json(503, { ok: false });
+  }
+  try {
+    await store.ping();
+  } catch (e) {
+    console.error(`health: falha ao consultar o banco — ${e instanceof Error ? e.message : String(e)}`.slice(0, 300));
+    return json(503, { ok: false });
+  }
+  state.lastOkAt = now;
+  return json(200, { ok: true });
+}
+
 export const webhookDepsFromEnv = (env: Env): WebhookDeps => ({
   store: storeFromEnv(env),
   hottok: env.HOTMART_HOTTOK?.trim() || null,

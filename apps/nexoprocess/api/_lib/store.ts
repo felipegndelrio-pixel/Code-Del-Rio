@@ -56,6 +56,8 @@ export interface LicenseStore {
   purchaseOwner?(platform: string, transaction: string): Promise<PurchaseOwner | null>;
   /** Registro persistente de evento recusado/ignorado (nexo_webhook_rejections). Falha aqui nunca muda a resposta. */
   recordWebhookRejection?(rec: WebhookRejection): Promise<void>;
+  /** Consulta mínima, SÓ LEITURA, que prova que o banco responde (usada por /api/health). Lança se falhar. Só o Supabase a tem. */
+  ping?(): Promise<void>;
 }
 
 export type Env = Record<string, string | undefined>;
@@ -112,6 +114,13 @@ export function supabaseStore(
 
   return {
     kind: 'supabase',
+
+    // Atividade real no Postgres (SELECT de 1 linha, só a coluna status; nada é devolvido a quem chamou). Sem escrita.
+    async ping() {
+      const r = await fetchImpl(`${root}/nexo_licenses?select=status&limit=1`, { method: 'GET', headers });
+      await r.text().catch(() => '');
+      if (!r.ok) throw new Error(`Supabase ping: HTTP ${r.status}`);
+    },
 
     async lookup(email) {
       const normalizedEmail = normalizeEmail(email);

@@ -1,0 +1,41 @@
+name: Supabase keepalive
+
+# Gera atividade real no banco de produção 1x/dia para o plano Free não pausar por inatividade.
+# Chama GET /api/health (consulta mínima, SOMENTE LEITURA, com as credenciais que já estão no servidor da Cloudflare).
+# NENHUM segredo no GitHub: só a variável de repositório KEEPALIVE_URL (https://dominio, pública).
+# Alerta: se o job falhar (banco fora, endpoint ausente, variável faltando), o GitHub manda e-mail de "workflow failed".
+# Documentação: apps/nexoprocess/docs/KEEPALIVE_SUPABASE.md
+#
+# ATENÇÃO: agendamentos só rodam a partir do branch PADRÃO do repositório. Este arquivo não faz nada até estar nele.
+on:
+  schedule:
+    - cron: '17 9 * * *' # 09:17 UTC todo dia (minuto fora da hora cheia, que é a mais congestionada)
+  workflow_dispatch:
+    inputs:
+      force_fail:
+        description: 'Teste do alerta: força a falha (nenhuma chamada ao site)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: supabase-keepalive
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Mesmos SHAs fixados do nexo-g3.yml (checkout v7.0.1, setup-node v7.0.0).
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 22
+      - name: Chamar /api/health
+        env:
+          KEEPALIVE_URL: ${{ vars.KEEPALIVE_URL }}
+          KEEPALIVE_FORCE_FAIL: ${{ inputs.force_fail && '1' || '0' }}
+        run: node apps/nexoprocess/scripts/keepalive-check.mjs
