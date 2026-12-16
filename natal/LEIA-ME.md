@@ -108,7 +108,42 @@ Faça com **um iPhone e um Android**:
 - [ ] Compartilhar o cartão no Status do WhatsApp
 - [ ] Ocultar um envio na TV (tecla **M** + PIN)
 
-Se o menu de compartilhar não mostrar o Instagram, use **Baixar imagem** e poste pela galeria.
+Se o menu de compartilhar não mostrar o Instagram, use **Baixar imagem** e poste pela galeria. No iPhone antigo, a imagem abre numa tela: toque e segure → **Salvar nas Fotos**.
+
+Se tiver um **iPhone ou Android antigo** na família, inclua-o no ensaio.
+
+---
+
+## Celulares antigos e novos
+
+A página foi feita para funcionar do iPhone 6 ao mais recente e de Androids de 2016 em diante.
+
+| Aparelho | Meta | Situação |
+|---|---|---|
+| iPhone | iOS 12.2 em diante (iPhone 5s, 6 e mais novos) até o mais recente | Meta. Ver "Não verificado" abaixo. |
+| Android | 7.0 em diante (Chrome 70+), Samsung Internet, Chrome atual | Meta. Testado no motor Chromium 70. |
+| Mais antigo que isso | Android 6 ou iOS 11 e abaixo | Deve abrir, com visual simplificado. Não garantido. |
+
+**O que a página faz sozinha nos aparelhos antigos**
+
+- **Foto de câmera girada:** celular antigo desenha a foto deitada. A página lê a orientação da foto e endireita antes de enviar.
+- **Salvar o cartão no iPhone:** o iPhone antigo não baixa arquivo pelo botão. A página abre a imagem e mostra: *toque e segure → Salvar nas Fotos*. O mesmo vale dentro do navegador do Instagram ou do Facebook.
+- **Espaçamentos:** quando o navegador não conhece `gap` em flexbox (Safari antes do 14.1, Chrome antes do 84), a página liga um plano B com margens. A diferença de layout medida é de poucos pixels. Para ver esse plano B num computador: `?sg=1` no fim do endereço.
+- **Neve:** em celular lento a página reduz a neve e depois desliga.
+- **Emojis novos:** Androids até a versão 6 podem mostrar quadradinhos em alguns emojis (🤶 🦌 🥇 🥈 🥉 🥂). O texto continua legível.
+
+**O que foi verificado (em computador, sem aparelho físico)**
+
+- Motor real Chromium 70 (o de um Android 7): página abre, entra, nuvem, retrospectiva e quiz completos, sem erro. Os 8 casos de rotação de foto saem em pé.
+- Larguras de 320 a 600 px sem corte nem rolagem lateral.
+- Celular com processador 6× mais lento (simulado): sem erro, a entrada na festa leva 2 a 3 s.
+- Salvar imagem em iPhone, Instagram embutido e Android: fluxo correto.
+
+**Não verificado: confira no ensaio do dia 24**
+
+- iPhone físico com iOS 12 a 14 (o Safari antigo não roda neste ambiente de teste).
+- Android físico antigo, Samsung Internet e câmera real girada.
+- O tempo de carga em Wi-Fi fraco da casa.
 
 ---
 
@@ -156,6 +191,8 @@ Se o menu de compartilhar não mostrar o Instagram, use **Baixar imagem** e post
 | A TV parou de atualizar | Confira a internet do notebook. Ela volta sozinha. |
 | A retrospectiva dá erro ao enviar | Você criou o banco com a v1.0. Rode o `supabase-natal.sql` de novo. |
 | A nuvem aparece "apagada" | É o exemplo (palavras cinza-escuras). Some assim que alguém manda a primeira palavra. |
+| A foto sai deitada | Atualize a página e mande de novo. Se repetir, avise: é a rotação da câmera daquele aparelho. |
+| O botão de baixar não baixa (iPhone) | É o esperado. Toque e segure na imagem que abriu e escolha **Salvar nas Fotos**. |
 | O QR não lê de longe | Aproxime o celular ou use o QR impresso |
 
-Versão 1.1.1 · Natal 2026
+Versão 1.2.0 · Natal 2026
