@@ -13,7 +13,8 @@
 --   • Tudo passa por 5 funções que conferem o código da sala, o tamanho dos
 --     textos e um limite de envios por pessoa.
 --   • Cria o bucket público "natal-fotos" (só JPEG, até 6 MB) e só aceita
---     envio de fotos dentro da pasta da sala.
+--     envio de fotos dentro da pasta da sala (inclui a foto de perfil, opcional,
+--     que vira a bola da árvore na TV e aparece no cartão).
 --   • Pode ser rodado de novo sem perder dados (o código e o PIN se mantêm).
 --
 -- DEPOIS DA FESTA (LGPD): baixe o álbum pela página (?modo=album) e apague
@@ -45,6 +46,13 @@ create table if not exists public.natal_pessoas (
   criado timestamptz not null default now(),
   atualizado timestamptz not null default now()
 );
+
+-- Foto de perfil (opcional): caminho no Storage, sempre dentro da pasta da sala e com nome a-….jpg.
+-- Em um banco de versão anterior isto só acrescenta a coluna; pode rodar quantas vezes quiser.
+alter table public.natal_pessoas add column if not exists avatar text;
+alter table public.natal_pessoas drop constraint if exists natal_pessoas_avatar_check;
+alter table public.natal_pessoas add constraint natal_pessoas_avatar_check
+  check (avatar is null or avatar ~ '^[a-z0-9]+/a-[a-z0-9-]{8,64}\.jpg$');
 
 create table if not exists public.natal_posts (
   id bigint generated always as identity primary key,
@@ -107,7 +115,7 @@ begin
     'agora', now(),
     'pessoas', coalesce((
       select json_agg(x order by x.atualizado) from (
-        select id, nome, sobrenome, emoji, origens, oculto, criado, atualizado
+        select id, nome, sobrenome, emoji, avatar, origens, oculto, criado, atualizado
         from natal_pessoas
         where p_desde is null or atualizado > p_desde - interval '5 seconds'
         order by atualizado
@@ -129,9 +137,12 @@ begin
 end $$;
 
 -- Entra (ou atualiza o próprio cadastro) na festa.
+-- p_avatar: null mantém a foto atual; '' tira a foto; um caminho a-….jpg da sala troca a foto.
+-- (Versão anterior tinha 6 parâmetros: sai, para a chamada não ficar ambígua.)
+drop function if exists public.natal_entrar(text, text, text, text, text, text[]);
 create or replace function public.natal_entrar(
   p_sala text, p_token text, p_nome text, p_sobrenome text default '',
-  p_emoji text default '🎄', p_origens text[] default '{}'
+  p_emoji text default '🎄', p_origens text[] default '{}', p_avatar text default null
 )
 returns json
 language plpgsql volatile security definer set search_path = public as $$
@@ -150,20 +161,25 @@ begin
      and (select count(*) from natal_pessoas) >= 300 then
     raise exception 'A festa atingiu o limite de 300 pessoas';
   end if;
+  if coalesce(p_avatar, '') <> '' and p_avatar !~ ('^' || p_sala || '/a-[a-z0-9-]{8,64}\.jpg$') then
+    raise exception 'Foto de perfil inválida';
+  end if;
 
-  insert into natal_pessoas (token, nome, sobrenome, emoji, origens)
+  insert into natal_pessoas (token, nome, sobrenome, emoji, origens, avatar)
   values (
     p_token,
     left(btrim(p_nome), 40),
     left(btrim(coalesce(p_sobrenome, '')), 60),
     left(coalesce(nullif(btrim(p_emoji), ''), '🎄'), 16),
-    coalesce((select array_agg(left(o, 4)) from (select unnest(p_origens) o limit 6) t), '{}')
+    coalesce((select array_agg(left(o, 4)) from (select unnest(p_origens) o limit 6) t), '{}'),
+    nullif(p_avatar, '')
   )
   on conflict (token) do update
     set nome = excluded.nome,
         sobrenome = excluded.sobrenome,
         emoji = excluded.emoji,
         origens = excluded.origens,
+        avatar = case when p_avatar is null then natal_pessoas.avatar else nullif(p_avatar, '') end,
         atualizado = now()
   returning id, atualizado into v_id, v_at;
 
@@ -266,7 +282,7 @@ begin
   return found;
 end $$;
 
--- Moderação pelo notebook da TV (exige o PIN). p_alvo: 'post' ou 'pessoa'.
+-- Moderação pelo notebook da TV (exige o PIN). p_alvo: 'post', 'pessoa' ou 'avatar'.
 create or replace function public.natal_moderar(
   p_sala text, p_pin text, p_alvo text, p_id bigint, p_oculto boolean default true
 )
@@ -290,6 +306,9 @@ begin
   elsif p_alvo = 'post' then
     update natal_posts set oculto = coalesce(p_oculto, true), atualizado = now() where id = p_id;
     return found;
+  elsif p_alvo = 'avatar' then -- tira só a foto de perfil; a pessoa e os envios ficam
+    update natal_pessoas set avatar = null, atualizado = now() where id = p_id;
+    return found;
   end if;
   raise exception 'Alvo inválido';
 end $$;
@@ -297,14 +316,14 @@ end $$;
 -- ---------- Permissões das funções ----------------------------------------
 revoke execute on function public._natal_conferir_sala(text) from public, anon, authenticated;
 revoke execute on function public.natal_sync(text, timestamptz) from public;
-revoke execute on function public.natal_entrar(text, text, text, text, text, text[]) from public;
+revoke execute on function public.natal_entrar(text, text, text, text, text, text[], text) from public;
 revoke execute on function public.natal_postar(text, text, text, text, text, int) from public;
 revoke execute on function public.natal_apagar(text, text, bigint) from public;
 revoke execute on function public.natal_moderar(text, text, text, bigint, boolean) from public;
 revoke execute on function public.natal_sala_valida(text) from public;
 
 grant execute on function public.natal_sync(text, timestamptz) to anon, authenticated;
-grant execute on function public.natal_entrar(text, text, text, text, text, text[]) to anon, authenticated;
+grant execute on function public.natal_entrar(text, text, text, text, text, text[], text) to anon, authenticated;
 grant execute on function public.natal_postar(text, text, text, text, text, int) to anon, authenticated;
 grant execute on function public.natal_apagar(text, text, bigint) to anon, authenticated;
 grant execute on function public.natal_moderar(text, text, text, bigint, boolean) to anon, authenticated;

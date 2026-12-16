@@ -1,6 +1,6 @@
 # Natal Del Rio 2026 — guia rápido
 
-Uma página só (`index.html`). Cada pessoa escaneia o QR code, digita nome e sobrenome e já vê a origem do sobrenome. Daí manda foto, recado, palavra para a nuvem, responde a **retrospectiva** (o que foi bom, o que manter, o que mudar) e joga o **Quiz de Natal** (10 perguntas fáceis, para criança e avô). Tudo aparece na TV na hora. O cartão pronto vai para o Instagram e o WhatsApp.
+Uma página só (`index.html`). Cada pessoa escaneia o QR code, digita nome e sobrenome e já vê a origem do sobrenome. Se quiser, põe uma **foto de perfil**: ela vira a bola dela na árvore da TV e aparece no cartão. Daí manda foto, recado, palavra para a nuvem, responde a **retrospectiva** (o que foi bom, o que manter, o que mudar) e joga o **Quiz de Natal** (10 perguntas fáceis, para criança e avô). Tudo aparece na TV na hora. O cartão pronto vai para o Instagram e o WhatsApp.
 
 **Tempo total de preparo:** cerca de 30 minutos, uma vez.
 
@@ -35,7 +35,9 @@ O banco leva fotos e recados dos celulares até a TV.
 
 Pode rodar o SQL de novo sem medo: ele não apaga nada e mantém o mesmo código e PIN.
 
-> 🔄 **Já criou o projeto com a versão 1.0?** Rode o `supabase-natal.sql` **de novo** (cole tudo no SQL Editor → Run). Sem isso o banco recusa as respostas da Retrospectiva. Foi testado: a atualização mantém sala, PIN e o que já foi enviado.
+> 🔄 **Já criou o projeto com uma versão anterior (1.0 a 1.2)?** Rode o `supabase-natal.sql` **de novo** (cole tudo no SQL Editor → Run).
+> - Sem isso, a v1.0 recusa as respostas da Retrospectiva e a v1.1 e a v1.2 não guardam a **foto de perfil** (a pessoa entra do mesmo jeito, só sem a foto, e a página avisa).
+> - Foi testado: a atualização mantém sala, PIN, pessoas e tudo o que já foi enviado.
 
 ---
 
@@ -77,7 +79,7 @@ Quem abrir o endereço **sem** o QR cai no modo demonstração e não vê nada d
 
 ### Como a TV funciona ao vivo
 
-- **A árvore fica sempre na tela** (à esquerda), com um enfeite por pessoa e o **nome** embaixo. Quem entra ganha o enfeite na hora, com o nome em destaque por alguns segundos.
+- **A árvore fica sempre na tela** (à esquerda), com uma bola por pessoa e o **nome** embaixo. Quem pôs foto de perfil tem a **foto dentro da bola** (anel dourado para os Del Rio); quem não pôs fica com o enfeite escolhido (emoji). Quem entra ganha o enfeite na hora, com o nome em destaque por alguns segundos.
 - **O QR e os contadores** (pessoas, fotos, recados, palavras) ficam sempre à direita.
 - **No meio, as cenas se alternam:** fotos, nuvem de palavras, recados, retrospectiva, nomes, quiz, raízes e curiosidades da Espanha.
 - **Tudo que chega pula para a tela:** palavra nova → cena da nuvem, com a palavra destacada; resposta da retrospectiva → cena da retrospectiva; foto, recado, memória e pessoa nova → aviso grande no meio; quiz → placar.
@@ -100,6 +102,8 @@ Faça com **um iPhone e um Android**:
 
 - [ ] Escanear o QR da TV e o QR impresso
 - [ ] Entrar com nome e sobrenome e ver a origem
+- [ ] Entrar **com foto de perfil** e ver a foto dentro da bola da árvore (e outra pessoa **sem foto**, com o emoji)
+- [ ] Ver a foto de perfil no cartão antes de compartilhar
 - [ ] Mandar uma foto e um recado e ver os dois na TV
 - [ ] Mandar uma palavra e ver na nuvem da TV (ela aparece em poucos segundos)
 - [ ] Responder a retrospectiva nas 3 categorias e ver na TV
@@ -165,6 +169,7 @@ A página foi feita para funcionar do iPhone 6 ao mais recente e de Androids de 
 | Excesso de envios | Limite de 6 envios a cada 20 s e 200 por pessoa. Máximo de 300 pessoas. Respostas da retrospectiva: até 200 caracteres. |
 | Palavrões | Filtro simples no celular. A moderação na TV resolve o resto. |
 | Fotos | Ficam num link público com nome aleatório. Quem tiver o link consegue ver. |
+| Foto de perfil | Opcional. Mesmas regras das fotos (link público com nome aleatório, apagada junto com o projeto). Quadrada, 384 px, rosto reconhecível. Tecla **M → Tirar a foto** remove só a foto de alguém, sem tirar a pessoa. Crianças: quem decide é o adulto responsável. |
 | Foto do QR nas redes | **Não publique.** Quem tiver o QR consegue postar na TV. |
 
 ---
@@ -191,8 +196,9 @@ A página foi feita para funcionar do iPhone 6 ao mais recente e de Androids de 
 | A TV parou de atualizar | Confira a internet do notebook. Ela volta sozinha. |
 | A retrospectiva dá erro ao enviar | Você criou o banco com a v1.0. Rode o `supabase-natal.sql` de novo. |
 | A nuvem aparece "apagada" | É o exemplo (palavras cinza-escuras). Some assim que alguém manda a primeira palavra. |
+| A foto de perfil não aparece (a pessoa entrou, mas a foto não foi) | O banco está na versão antiga. Rode o `supabase-natal.sql` de novo (seção 1). |
 | A foto sai deitada | Atualize a página e mande de novo. Se repetir, avise: é a rotação da câmera daquele aparelho. |
 | O botão de baixar não baixa (iPhone) | É o esperado. Toque e segure na imagem que abriu e escolha **Salvar nas Fotos**. |
 | O QR não lê de longe | Aproxime o celular ou use o QR impresso |
 
-Versão 1.2.0 · Natal 2026
+Versão 1.3.0 · Natal 2026

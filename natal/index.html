@@ -198,8 +198,16 @@ input:focus,textarea:focus{border-color:var(--gualda);outline:none}
 .linguas span{font-size:14px;color:var(--tenue)}
 .memo{margin-top:18px;padding:18px;border-radius:18px;background:linear-gradient(135deg,rgba(233,196,106,.2),rgba(233,196,106,.06));border:1px solid rgba(233,196,106,.4)}
 .memo h3{margin-top:0}
-.brinde{margin-top:14px;padding:18px;border-radius:18px;background:linear-gradient(135deg,#1f5a43,#0d2c20);font:italic 700 20px/1.45 var(--fd)}
-.brinde:empty{display:none}
+.opc{font-weight:700;color:var(--tenue);font-size:.85em}
+.foto-perfil{display:flex;align-items:center;gap:14px;margin:6px 0 2px}
+.foto-perfil>div{display:grid;gap:4px;justify-items:start}
+.foto-perfil .btn{min-height:46px;padding:8px 14px;font-size:15px}
+.foto-circ{width:88px;height:88px;border-radius:50%;padding:0;border:3px dashed rgba(241,191,0,.75);background:rgba(255,244,224,.08);display:grid;place-items:center;font-size:36px;overflow:hidden;flex:none;cursor:pointer;color:var(--crema)}
+.foto-circ.cheia{border-style:solid;border-color:var(--gualda)}
+.foto-circ img{width:100%;height:100%;object-fit:cover;display:block}
+.dica-foto{margin:6px 0 10px;font-size:14px}
+.avatar{overflow:hidden}
+.avatar img,.av-img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 
 .rodape{text-align:center;padding:18px 0 10px;color:var(--tenue)}
 .rodape .btn{width:100%}
@@ -377,12 +385,10 @@ body.modo-tv .fundo,body.modo-tv #neve{display:none}
 .nome-card{padding:14px 16px;border-radius:22px;background:rgba(255,244,224,.07);border:2px solid rgba(241,191,0,.25);display:flex;flex-direction:column;gap:4px;overflow:hidden}
 .nome-card .top{display:flex;align-items:center;gap:10px;font:900 25px/1.1 var(--fd)}
 .nome-card .top span{font-size:32px}
+.nome-card .top .av-img{width:52px;height:52px;flex:none;border:3px solid var(--gualda)}
 .nome-card .l{font-size:19px;font-weight:700;color:var(--suave);line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .nome-card .l b{color:var(--crema)}
 .nome-card q{margin-top:auto;font:italic 800 23px/1.15 var(--fd);color:var(--gualda);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.brinde-tv{display:grid;place-items:center;height:100%;text-align:center;padding:0 24px}
-.brinde-tv p{font:italic 800 36px/1.35 var(--fd);margin:0}
-.brinde-tv small{display:block;font:900 24px var(--fb);color:var(--gualda);margin-bottom:18px}
 
 .c-raizes{position:absolute;top:0;right:0;bottom:0;left:0;padding:26px 30px 24px;display:flex;flex-direction:column}
 .c-raizes>p{font:italic 600 24px/1.35 var(--fd);color:var(--suave);margin:0 0 14px}
@@ -416,6 +422,7 @@ body.modo-tv .fundo,body.modo-tv #neve{display:none}
 .spot .msg{font:italic 800 40px/1.25 var(--fd);margin:0 auto}
 .spot .autor{margin-top:20px;font:900 30px var(--fb);color:var(--gualda)}
 .spot .orn{font-size:110px;line-height:1}
+.spot .orn .av-img{width:190px;height:190px;margin:0 auto;border:7px solid var(--gualda);box-shadow:0 10px 40px rgba(0,0,0,.5)}
 .spot h2{font:900 52px/1.05 var(--fd);margin:12px 0}
 .spot .sub{font:italic 700 28px/1.3 var(--fd);color:var(--suave);margin:10px 0 0}
 
@@ -501,6 +508,7 @@ body.modo-print .fundo,body.modo-print #neve,body.modo-album #neve{display:none}
 .sg .seg>*+*{margin-left:6px}
 .sg .carrossel>*+*{margin-left:12px}
 .sg .setas>*+*{margin-left:8px}
+.sg .foto-perfil>*+*{margin-left:14px}
 .sg .barra>*+*{margin-left:8px}
 .sg .barra button>*+*{margin-top:2px}
 .sg .chips>*{margin:0 8px 8px 0}
@@ -551,7 +559,17 @@ body.modo-print .fundo,body.modo-print #neve,body.modo-album #neve{display:none}
       <input type="text" id="i-nome" autocomplete="given-name" maxlength="40" placeholder="Ex.: Ana" required>
       <label for="i-sobre">Sobrenome</label>
       <input type="text" id="i-sobre" autocomplete="family-name" maxlength="60" placeholder="Ex.: Del Rio">
-      <label id="l-emoji">Escolha o seu enfeite da árvore</label>
+      <label id="l-foto">Sua foto <span class="opc">(opcional)</span></label>
+      <div class="foto-perfil">
+        <button type="button" class="foto-circ" id="i-foto-c" aria-label="Escolher a foto do seu enfeite"><span>📷</span></button>
+        <div>
+          <button type="button" class="btn sec" id="i-foto-b">Tirar ou escolher foto</button>
+          <button type="button" class="link" id="i-foto-x" hidden>Tirar a foto</button>
+        </div>
+      </div>
+      <p class="dica dica-foto">Ela vira o seu enfeite na árvore da TV e aparece no seu cartão. Sem foto, vale o enfeite abaixo.</p>
+      <input type="file" id="i-foto" accept="image/*" hidden>
+      <label id="l-emoji">Enfeite da árvore <span class="opc">(aparece quando não há foto)</span></label>
       <div class="emojis" id="i-emoji" role="radiogroup" aria-labelledby="l-emoji"></div>
       <div id="previa" class="origem" aria-live="polite"></div>
       <button class="btn grande ouro" type="submit">Entrar na festa</button>
@@ -665,16 +683,11 @@ body.modo-print .fundo,body.modo-print #neve,body.modo-album #neve{display:none}
       <button class="btn" type="submit">Ver</button>
     </form>
     <div id="n-res" class="origem" aria-live="polite"></div>
-    <h3>Brinde da mesa</h3>
-    <p class="dica">Juntamos o significado dos nomes de quem entrou na festa num brinde.</p>
-    <button class="btn sec" type="button" id="b-brinde">Gerar brinde</button>
-    <div id="brinde" class="brinde" aria-live="polite"></div>
-    <div class="linha" id="brinde-acoes" hidden><a class="btn wa" id="brinde-wa" target="_blank" rel="noopener">Mandar no WhatsApp</a></div>
   </section>
 
   <footer class="rodape">
     <a class="btn wa" id="b-convidar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2-.2-.2-.5-.3z"/></svg>Convidar a família no WhatsApp</a>
-    <p class="priv">Privacidade: fotos e recados ficam num banco só da festa e aparecem na TV e para quem tem o link da família. Você pode apagar os seus no mural. Peça licença antes de postar foto de criança de outra família. Depois do Natal, o organizador apaga tudo.</p>
+    <p class="priv">Privacidade: fotos e recados ficam num banco só da festa e aparecem na TV e para quem tem o link da família. Você pode apagar os seus no mural. A foto de perfil é opcional e vira o seu enfeite na árvore da TV e no seu cartão; dá para trocar ou tirar quando quiser. Peça licença antes de postar foto de criança de outra família. Depois do Natal, o organizador apaga tudo.</p>
     <p class="mini">Natal Del Rio · versão <span id="versao"></span> · <a href="?modo=tv">Modo TV</a> · <a href="?modo=album">Álbum</a></p>
   </footer>
 
@@ -1379,7 +1392,7 @@ const PALAVROES = ['porra', 'caralho', 'merda', 'puta', 'puto', 'foda', 'fodase'
    ====================================================================== */
 (function () {
 'use strict';
-const VERSAO = '1.2.0';
+const VERSAO = '1.3.0';
 const ANO = 2026;
 const TAG = '#NatalDelRio2026';
 const LEGENDA = '¡Feliz Navidad! 🎄 Natal da família Del Rio ' + ANO + ' ' + TAG;
@@ -1547,7 +1560,11 @@ class Remoto {
     return j;
   }
   sync(desde) { return this.rpc('natal_sync', { p_desde: desde || null }); }
-  entrar(p) { return this.rpc('natal_entrar', { p_token: p.token, p_nome: p.nome, p_sobrenome: p.sobrenome, p_emoji: p.emoji, p_origens: p.origens }); }
+  entrar(p) {
+    const corpo = { p_token: p.token, p_nome: p.nome, p_sobrenome: p.sobrenome, p_emoji: p.emoji, p_origens: p.origens };
+    if (p.avatar !== undefined) corpo.p_avatar = p.avatar; // sem isso, o banco mantém a foto que já tem
+    return this.rpc('natal_entrar', corpo);
+  }
   postar(token, tipo, texto, foto, pontos) { return this.rpc('natal_postar', { p_token: token, p_tipo: tipo, p_texto: texto || '', p_foto: foto || null, p_pontos: pontos == null ? null : pontos }); }
   apagar(token, id) { return this.rpc('natal_apagar', { p_token: token, p_id: id }); }
   moderar(pin, alvo, id, oculto) { return this.rpc('natal_moderar', { p_pin: pin, p_alvo: alvo, p_id: id, p_oculto: oculto }); }
@@ -1586,7 +1603,7 @@ class Local {
     const f = (x) => Date.parse(x.atualizado) > t;
     return {
       agora: this.agora(),
-      pessoas: d.pessoas.filter(f).map((p) => ({ id: p.id, nome: p.nome, sobrenome: p.sobrenome, emoji: p.emoji, origens: p.origens, oculto: p.oculto, criado: p.criado, atualizado: p.atualizado })),
+      pessoas: d.pessoas.filter(f).map((p) => ({ id: p.id, nome: p.nome, sobrenome: p.sobrenome, emoji: p.emoji, avatar: p.avatar || null, origens: p.origens, oculto: p.oculto, criado: p.criado, atualizado: p.atualizado })),
       posts: d.posts.filter(f).map((p) => (p.oculto ? Object.assign({}, p, { texto: '', foto: null }) : p))
     };
   }
@@ -1596,6 +1613,8 @@ class Local {
     const at = this.agora();
     if (!x) { x = { id: ++d.seq, token: p.token, criado: at, oculto: false }; d.pessoas.push(x); }
     Object.assign(x, { nome: p.nome, sobrenome: p.sobrenome, emoji: p.emoji, origens: p.origens, atualizado: at });
+    if (p.avatar !== undefined) x.avatar = p.avatar || null; // undefined mantém, '' tira
+
     d.posts.forEach((q) => { if (q.pessoa_id === x.id) { q.autor = (x.nome + ' ' + x.sobrenome).trim(); q.emoji = x.emoji; q.atualizado = at; } });
     this.salvar(d);
     return { id: x.id, atualizado: at };
@@ -1631,9 +1650,10 @@ class Local {
   async moderar(pin, alvo, id, oculto) {
     const d = this.db();
     const at = this.agora();
-    const lista = alvo === 'pessoa' ? d.pessoas : d.posts;
+    const lista = alvo === 'pessoa' || alvo === 'avatar' ? d.pessoas : d.posts;
     const x = lista.find((z) => z.id === id);
     if (!x) return false;
+    if (alvo === 'avatar') { x.avatar = null; x.atualizado = at; this.salvar(d); return true; }
     x.oculto = oculto !== false; x.atualizado = at;
     if (alvo === 'pessoa' && x.oculto) d.posts.forEach((q) => { if (q.pessoa_id === id) { q.oculto = true; q.atualizado = at; } });
     this.salvar(d);
@@ -1655,7 +1675,7 @@ function blobParaDataUrl(b) {
 }
 
 /* ---------------- estado e sincronização ---------------- */
-const S = { cfg: null, be: null, eu: null, pessoas: new Map(), posts: new Map(), desde: null, pronto: false, online: null, ouvintes: [], sinc: false };
+const S = { cfg: null, be: null, eu: null, euAvatar: null, pessoas: new Map(), posts: new Map(), desde: null, pronto: false, online: null, ouvintes: [], sinc: false };
 function chaveEu() { return 'eu.' + (S.cfg ? S.cfg.s : 'demo'); }
 function emitir(ev) { S.ouvintes.forEach((f) => { try { f(ev); } catch (e) { console.error(e); } }); }
 async function sincronizar() {
@@ -1972,6 +1992,44 @@ function imgPost(p, mini) {
   return i;
 }
 
+/* ---------------- foto de perfil (opcional) ---------------- */
+const AVATAR_PX = 384;
+const SVGX = 'http://www.w3.org/1999/xlink';
+let ENTRADA = { novo: null, tirar: false }; // foto escolhida (ou retirada) no formulário de entrada
+// quadrado central da foto já endireitada (EXIF), 384 px: serve para a bola da árvore e para o cartão
+async function prepararAvatar(arquivo) {
+  const p = await prepararFoto(arquivo, [900, 64]);
+  const im = p.img, lado = Math.min(im.naturalWidth, im.naturalHeight);
+  const sx = (im.naturalWidth - lado) / 2, sy = (im.naturalHeight - lado) * 0.3; // rosto costuma ficar na metade de cima
+  const c = document.createElement('canvas');
+  c.width = c.height = AVATAR_PX;
+  c.getContext('2d').drawImage(im, sx, sy, lado, lado, 0, 0, AVATAR_PX, AVATAR_PX);
+  URL.revokeObjectURL(p.url);
+  const blob = await new Promise((ok, erro) => c.toBlob((b) => (b ? ok(b) : erro(new Error('Falha ao preparar a foto.'))), 'image/jpeg', 0.84));
+  const url = URL.createObjectURL(blob);
+  return { blob, url, img: await carregarImagem(url) };
+}
+function urlAvatar(p) {
+  if (!p || !p.avatar || !S.be) return '';
+  if (S.eu && p.id === S.eu.id && S.euAvatar) return S.euAvatar.url; // a minha já está no aparelho
+  return S.be.url(p.avatar, false) || '';
+}
+// foto redonda se a pessoa tem; senão, o enfeite (emoji)
+function elAvatar(p) {
+  const u = urlAvatar(p);
+  if (!u) return h('span', { text: p.emoji || '🎄' });
+  const i = h('img', { class: 'av-img', src: u, alt: '', decoding: 'async' });
+  i.onerror = () => i.replaceWith(h('span', { text: p.emoji || '🎄' }));
+  return i;
+}
+function restaurarAvatarEu() {
+  S.euAvatar = null;
+  if (!S.eu || !S.eu.avatar) return;
+  const u = S.be.url(S.eu.avatar, false);
+  if (!u) return;
+  carregarImagem(u, S.be.tipo === 'remoto').then((img) => { S.euAvatar = { img, url: u }; renderCartao(); }).catch(() => { /* fica o enfeite */ });
+}
+
 /* ---------------- cartão (canvas) ---------------- */
 const ESTILOS = {
   rojo: { f1: '#c41d27', f2: '#560a10', tinta: '#fff4e0', dest: '#f1bf00', sub: 'rgba(255,244,224,.82)', pad: 'rgba(241,191,0,.11)', neve: true, centro: '#aa151b' },
@@ -2078,10 +2136,21 @@ function desenharCartao(cv, o) {
     x.fillStyle = '#f1bf00'; x.fillRect(W / 2 - R, meio - R * 0.16, R * 2, R * 0.32); x.restore();
     x.fillStyle = '#d9b04a'; x.fillRect(W / 2 - R * 0.18, meio - R - R * 0.2, R * 0.36, R * 0.24);
     x.strokeStyle = '#d9b04a'; x.lineWidth = 6; x.beginPath(); x.arc(W / 2, meio - R - R * 0.26, R * 0.1, Math.PI, 0); x.stroke();
-    x.beginPath(); x.arc(W / 2, meio, R * 0.5, 0, Math.PI * 2); x.fillStyle = 'rgba(255,250,240,.92)'; x.fill();
-    x.font = Math.round(R * 0.62) + 'px ' + FONTE_EMOJI; x.textBaseline = 'middle'; x.fillStyle = '#000';
-    x.fillText(o.emoji || '🎄', W / 2, meio + R * 0.04);
-    x.textBaseline = 'alphabetic';
+    if (o.avatar && o.avatar.naturalWidth) { // a foto da pessoa preenche a bola
+      const rf = R * 0.76, ra = o.avatar;
+      x.save(); x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 24; x.shadowOffsetY = 8;
+      x.beginPath(); x.arc(W / 2, meio, rf + 11, 0, Math.PI * 2); x.fillStyle = '#fffaf0'; x.fill(); x.restore();
+      x.save(); x.beginPath(); x.arc(W / 2, meio, rf, 0, Math.PI * 2); x.clip();
+      const lado = Math.min(ra.naturalWidth, ra.naturalHeight);
+      x.drawImage(ra, (ra.naturalWidth - lado) / 2, (ra.naturalHeight - lado) / 2, lado, lado, W / 2 - rf, meio - rf, rf * 2, rf * 2);
+      x.restore();
+      x.beginPath(); x.arc(W / 2, meio, rf + 11, 0, Math.PI * 2); x.strokeStyle = '#f1bf00'; x.lineWidth = 5; x.stroke();
+    } else { // sem foto: o enfeite escolhido
+      x.beginPath(); x.arc(W / 2, meio, R * 0.5, 0, Math.PI * 2); x.fillStyle = 'rgba(255,250,240,.92)'; x.fill();
+      x.font = Math.round(R * 0.62) + 'px ' + FONTE_EMOJI; x.textBaseline = 'middle'; x.fillStyle = '#000';
+      x.fillText(o.emoji || '🎄', W / 2, meio + R * 0.04);
+      x.textBaseline = 'alphabetic';
+    }
   }
   // nome e origem
   x.fillStyle = E.tinta; x.font = '900 ' + (story ? 64 : 54) + 'px Nunito, Arial, sans-serif';
@@ -2227,6 +2296,21 @@ function iniciarCelular() {
     if (!b) return;
     $$('button', box).forEach((x) => x.setAttribute('aria-checked', x === b ? 'true' : 'false'));
   });
+  // foto de perfil (opcional)
+  const escolherFoto = () => $('#i-foto').click();
+  $('#i-foto-c').onclick = escolherFoto;
+  $('#i-foto-b').onclick = escolherFoto;
+  $('#i-foto').onchange = async () => {
+    const f = $('#i-foto').files && $('#i-foto').files[0];
+    $('#i-foto').value = '';
+    if (!f) return;
+    const bt = $('#i-foto-b');
+    bt.disabled = true; bt.textContent = 'Preparando…';
+    try { ENTRADA = { novo: await prepararAvatar(f), tirar: false }; } catch (e) { aviso(e.message, true); }
+    bt.disabled = false;
+    atualizarCampoFoto();
+  };
+  $('#i-foto-x').onclick = () => { ENTRADA = { novo: null, tirar: true }; atualizarCampoFoto(); };
   // prévia ao digitar
   let tPrev = 0;
   const prev = () => { clearTimeout(tPrev); tPrev = setTimeout(() => blocoOrigem($('#previa'), $('#i-nome').value, $('#i-sobre').value, true), 220); };
@@ -2259,17 +2343,12 @@ function iniciarCelular() {
       blocoOrigem($('#n-res'), '', v, false);
     }
   });
-  $('#b-brinde').onclick = () => {
-    const txt = gerarBrinde();
-    $('#brinde').textContent = txt || 'Ainda não há nomes suficientes. Chame mais gente para entrar na festa!';
-    $('#brinde-acoes').hidden = !txt;
-    if (txt) $('#brinde-wa').href = 'https://wa.me/?text=' + encodeURIComponent(txt + '\n\n' + TAG);
-  };
   // convite
   const conv = linkConvite();
   $('#b-convidar').href = 'https://wa.me/?text=' + encodeURIComponent('🎄 Entra aqui no Natal Del Rio! Manda foto, recado e descobre a origem do seu sobrenome: ' + (conv || location.href.split('#')[0]));
   // estado
   S.eu = LS.get(chaveEu(), null);
+  restaurarAvatarEu();
   if (S.eu) mostrarPerfil(); else $('#entrar').hidden = false;
   if (S.be.tipo === 'local') $('#banner-demo').hidden = false;
   S.ouvintes.push(atualizarStatus, renderMural, renderNuvemCel, renderRetro);
@@ -2300,13 +2379,38 @@ function emojiEscolhido() {
   const b = $('#i-emoji button[aria-checked="true"]');
   return b ? b.getAttribute('data-v') : '🎄';
 }
+// devolve '' se tudo certo, ou o motivo de a foto não ter ido (a pessoa entra do mesmo jeito)
 async function registrar(nome, sobrenome, emoji) {
   const token = (S.eu && S.eu.token) || aleatorio(16);
   const p = { token, nome, sobrenome, emoji, origens: codigosOrigem(sobrenome) };
-  const r = await S.be.entrar(p);
-  S.eu = Object.assign(p, { id: r.id });
+  const nova = ENTRADA.novo, tirar = ENTRADA.tirar;
+  let falha = '';
+  if (nova) {
+    try { p.avatar = await S.be.enviarFoto(nova.blob, 'a-' + aleatorio(10) + '.jpg'); } catch (e) { falha = e.message; }
+  } else if (tirar) p.avatar = '';
+  let r;
+  try { r = await S.be.entrar(p); } catch (e) {
+    if (p.avatar !== undefined && (e.status === 404 || /natal_entrar|schema cache/i.test(e.message))) { // banco ainda sem o SQL v1.3
+      delete p.avatar; falha = 'o banco da festa precisa do SQL novo (veja o LEIA-ME)';
+      r = await S.be.entrar(p);
+    } else throw e;
+  }
+  const antiga = S.eu ? S.eu.avatar || null : null;
+  S.eu = Object.assign({}, p, { id: r.id, avatar: p.avatar === undefined ? antiga : (p.avatar || null) });
+  if (p.avatar) S.euAvatar = nova; else if (p.avatar === '') S.euAvatar = null;
+  ENTRADA = { novo: null, tirar: false };
   LS.set(chaveEu(), S.eu);
   sincronizar();
+  return falha;
+}
+function atualizarCampoFoto() {
+  const url = ENTRADA.novo ? ENTRADA.novo.url : (!ENTRADA.tirar && S.eu && S.eu.avatar ? urlAvatar(S.eu) : '');
+  const c = $('#i-foto-c');
+  c.textContent = '';
+  c.classList.toggle('cheia', !!url);
+  c.append(url ? h('img', { src: url, alt: 'Sua foto' }) : h('span', { text: '📷' }));
+  $('#i-foto-b').textContent = url ? 'Trocar a foto' : 'Tirar ou escolher foto';
+  $('#i-foto-x').hidden = !url;
 }
 async function enviarEntrada(e) {
   e.preventDefault();
@@ -2317,9 +2421,10 @@ async function enviarEntrada(e) {
   const btn = $('#f-entrar button[type=submit]');
   btn.disabled = true; btn.textContent = 'Entrando…';
   try {
-    await registrar(nome, sob, emojiEscolhido());
+    const falhaFoto = await registrar(nome, sob, emojiEscolhido());
     mostrarPerfil();
-    aviso(S.be.tipo === 'local' ? 'Pronto! Você entrou na festa 🎄' : 'Seu enfeite já está na árvore da TV! 🎄');
+    if (falhaFoto) aviso('Você entrou, mas a foto não foi: ' + falhaFoto + '. Toque em “Editar” para tentar de novo.', true);
+    else aviso(S.be.tipo === 'local' ? 'Pronto! Você entrou na festa 🎄' : 'Seu enfeite já está na árvore da TV! 🎄');
     $('#perfil').scrollIntoView({ behavior: reduzido ? 'auto' : 'smooth' });
   } catch (err) {
     aviso(err.message, true);
@@ -2329,7 +2434,8 @@ function mostrarPerfil() {
   $('#entrar').hidden = true;
   $('#perfil').hidden = false;
   $('#p-nome').textContent = primeiro(S.eu.nome);
-  $('#p-emoji').textContent = S.eu.emoji || '🎄';
+  $('#p-emoji').textContent = '';
+  $('#p-emoji').append(elAvatar(S.eu));
   blocoOrigem($('#p-origem'), S.eu.nome, S.eu.sobrenome, true);
   if (!CARTAO.editado) $('#c-texto').value = textoPadraoCartao();
   renderCartao();
@@ -2340,6 +2446,8 @@ function editarPerfil() {
   $('#i-nome').value = S.eu.nome;
   $('#i-sobre').value = S.eu.sobrenome;
   $$('#i-emoji button').forEach((b) => b.setAttribute('aria-checked', b.getAttribute('data-v') === S.eu.emoji ? 'true' : 'false'));
+  ENTRADA = { novo: null, tirar: false };
+  atualizarCampoFoto();
   $('#f-entrar button[type=submit]').textContent = 'Salvar';
   blocoOrigem($('#previa'), S.eu.nome, S.eu.sobrenome, true);
   $('#entrar').scrollIntoView({ behavior: reduzido ? 'auto' : 'smooth' });
@@ -2782,9 +2890,10 @@ function renderCartao() {
       else if (n && n.sig) { origemTxt = n.rot + ': “' + sigCurto(n) + '”'; }
     }
     try {
-      desenharCartao(cv, { estilo: CARTAO.estilo, formato: CARTAO.formato, texto: $('#c-texto').value.trim(), foto: CARTAO.foto, legenda: CARTAO.legenda, nome: eu ? (eu.nome + ' ' + eu.sobrenome).trim() : 'Família Del Rio', origemTxt: origemTxt || (eu ? '' : 'Todo rio deságua aqui'), origemCod, emoji: eu ? eu.emoji : '🎄' });
+      desenharCartao(cv, { estilo: CARTAO.estilo, formato: CARTAO.formato, texto: $('#c-texto').value.trim(), foto: CARTAO.foto, legenda: CARTAO.legenda, nome: eu ? (eu.nome + ' ' + eu.sobrenome).trim() : 'Família Del Rio', origemTxt: origemTxt || (eu ? '' : 'Todo rio deságua aqui'), origemCod, emoji: eu ? eu.emoji : '🎄', avatar: S.euAvatar ? S.euAvatar.img : null });
       cv.toBlob((b) => { if (b) CARTAO.arquivo = new File([b], 'natal-del-rio-' + ANO + '.jpg', { type: 'image/jpeg' }); }, 'image/jpeg', 0.92);
     } catch (e) {
+      if (S.euAvatar && !CARTAO.foto) { S.euAvatar = null; renderCartao(); return; } // foto de perfil que o navegador não deixa usar no cartão: cai para o enfeite
       aviso('Não consegui montar o cartão com essa foto. Tente outra.', true);
       CARTAO.foto = null;
     }
@@ -2831,16 +2940,6 @@ function copiarVelho(txt, ok) {
   try { document.execCommand('copy'); ok(); } catch (e) { aviso(txt); }
   t.remove();
 }
-function gerarBrinde() {
-  const gente = pessoasVis().slice();
-  if (S.eu && !gente.some((p) => p.id === S.eu.id)) gente.push(S.eu);
-  const c = embaralhar(gente.map((p) => ({ p, n: nomeDe(p.nome) })).filter((x) => x.n && x.n.sig), Date.now()).slice(0, 5);
-  if (!c.length) return '';
-  const itens = c.map((x) => '“' + sigCurto(x.n) + '” (' + primeiro(x.p.nome) + ')');
-  const lista = itens.length > 1 ? itens.slice(0, -1).join(', ') + ' e ' + itens[itens.length - 1] : itens[0];
-  return 'Que neste Natal não falte nada do que os nossos nomes prometem: ' + lista + '. E que todos os rios continuem desaguando nesta mesa. ¡Salud! 🥂';
-}
-
 /* ======================================================================
    TV
    ====================================================================== */
@@ -3078,7 +3177,7 @@ function proximoSpot() {
     const n = nomeDe(p.nome);
     caixa = h('div', { class: 'caixa' },
       h('span', { class: 'tag', text: ehDelRio(p.sobrenome) ? 'Mais um Del Rio na árvore!' : 'Novo enfeite na árvore!' }),
-      h('div', { class: 'orn', text: p.emoji || '🎄' }),
+      h('div', { class: 'orn' }, elAvatar(p)),
       h('h2', { text: 'Bem-vindo(a), ' + (p.nome + ' ' + p.sobrenome).trim() + '!' }),
       h('p', { class: 'sub', text: [n && n.sig ? n.rot + ': “' + sigCurto(n) + '”' : '', o ? o.rot + ': “' + o.curto + '”, ' + (PAISES[o.pais] || PAISES.xx).n : ''].filter(Boolean).join(' · ') || 'Todo rio deságua aqui.' }));
   } else if (item.tipo === 'foto') {
@@ -3124,7 +3223,7 @@ function desenharArvore() {
   const agora = Date.now();
   const destId = TV.destaque.ate > agora ? TV.destaque.id : 0;
   $('#arv-n').textContent = gente.length ? gente.length + (gente.length === 1 ? ' enfeite' : ' enfeites') : '';
-  const ass = gente.map((p) => p.id + '|' + p.nome + '|' + p.sobrenome + '|' + p.emoji).join(';') + '#' + destId;
+  const ass = gente.map((p) => p.id + '|' + p.nome + '|' + p.sobrenome + '|' + p.emoji + '|' + (p.avatar || '')).join(';') + '#' + destId;
   if (ass === TV.assinArv) return;
   TV.assinArv = ass;
   clearTimeout(TV.timerArv);
@@ -3223,7 +3322,17 @@ function desenharArvore() {
     if (dest) g.append(sv('circle', { class: 'anel', cx: v[0], cy: v[1], r: r + 3 }));
     const em = sv('text', { x: v[0], y: v[1] + r * 0.36, 'text-anchor': 'middle', 'font-size': r * 1.0 });
     em.textContent = p.emoji || '🎄';
-    g.append(em);
+    g.append(em); // com foto, ele fica por baixo: aparece se a imagem não carregar
+    const au = urlAvatar(p);
+    if (au) { // a foto da pessoa preenche a bola; o emoji é só para quem não pôs foto
+      const ra = r * 0.86, ci = 'av' + p.id;
+      defs.append(sv('clipPath', { id: ci }, sv('circle', { cx: v[0], cy: v[1], r: ra })));
+      const im = sv('image', { x: v[0] - ra, y: v[1] - ra, width: 2 * ra, height: 2 * ra, preserveAspectRatio: 'xMidYMid slice', 'clip-path': 'url(#' + ci + ')' });
+      im.setAttribute('href', au); im.setAttributeNS(SVGX, 'xlink:href', au);
+      g.append(im);
+      g.append(sv('circle', { cx: v[0], cy: v[1], r: ra, fill: 'none', stroke: ehDelRio(p.sobrenome) ? '#f1bf00' : 'rgba(255,244,224,.7)', 'stroke-width': Math.max(1.5, r * 0.1) }));
+      g.append(sv('ellipse', { cx: v[0] - r * 0.38, cy: v[1] - r * 0.5, rx: r * 0.28, ry: r * 0.14, fill: '#fff', opacity: '.32', transform: 'rotate(-35 ' + (v[0] - r * 0.38) + ' ' + (v[1] - r * 0.5) + ')' }));
+    }
     if (dest) { // quem acabou de entrar ganha o nome em destaque
       const f2 = Math.min(fonte + 6, 26);
       ctxMedida.font = '900 ' + f2 + 'px Nunito, system-ui, sans-serif';
@@ -3327,28 +3436,23 @@ function cenaNomes(el) {
   el.append(wrap);
   let pag = 0;
   const paginas = Math.ceil(gente.length / 6);
+  if (!paginas) { wrap.remove(); cenaVazia(el, 'O que significam os nossos nomes', 'Entre pelo QR code: o significado do seu nome aparece aqui.'); return null; }
   function mostra() {
     grid.innerHTML = '';
-    if (pag >= paginas) { // última página: brinde
-      const b = gerarBrinde();
-      grid.style.display = 'block';
-      grid.append(h('div', { class: 'brinde-tv' }, h('div', null, h('small', { text: 'BRINDE DA MESA' }), h('p', { text: b || 'Que todos os rios continuem desaguando nesta mesa. ¡Salud!' }))));
-    } else {
-      grid.style.display = '';
-      gente.slice(pag * 6, pag * 6 + 6).forEach((p) => {
-        const n = nomeDe(p.nome);
-        const o = origemPrincipal(p.sobrenome);
-        const t = traducaoLivre(p.nome, p.sobrenome);
-        grid.append(h('div', { class: 'nome-card' },
-          h('div', { class: 'top' }, h('span', { text: p.emoji || '🎄' }), h('div', { text: (p.nome + ' ' + p.sobrenome).trim() })),
-          n && n.sig ? h('div', { class: 'l' }, h('b', { text: n.rot + ': ' }), '“' + n.sig + '”') : null,
-          o ? h('div', { class: 'l' }, h('b', { text: o.rot + ': ' }), '“' + o.curto + '” · ' + (PAISES[o.pais] || PAISES.xx).n) : null,
-          t ? h('q', { text: t }) : null));
-      });
-    }
-    pag = (pag + 1) % (paginas + 1);
+    gente.slice(pag * 6, pag * 6 + 6).forEach((p) => {
+      const n = nomeDe(p.nome);
+      const o = origemPrincipal(p.sobrenome);
+      const t = traducaoLivre(p.nome, p.sobrenome);
+      grid.append(h('div', { class: 'nome-card' },
+        h('div', { class: 'top' }, elAvatar(p), h('div', { text: (p.nome + ' ' + p.sobrenome).trim() })),
+        n && n.sig ? h('div', { class: 'l' }, h('b', { text: n.rot + ': ' }), '“' + n.sig + '”') : null,
+        o ? h('div', { class: 'l' }, h('b', { text: o.rot + ': ' }), '“' + o.curto + '” · ' + (PAISES[o.pais] || PAISES.xx).n) : null,
+        t ? h('q', { text: t }) : null));
+    });
+    pag = (pag + 1) % paginas;
   }
   mostra();
+  if (paginas < 2) return null;
   const t = setInterval(mostra, 6500);
   return () => clearInterval(t);
 }
@@ -3541,20 +3645,20 @@ function telaConfig(obrigatoria) {
 function telaModeracao() {
   const pinIn = h('input', { type: 'password', inputmode: 'numeric', placeholder: 'PIN de moderação', value: sessionStorage.getItem('natal.pin') || '', style: 'max-width:320px' });
   const lista = h('div', { class: 'mod-lista' });
-  function linha(alvo, item, desc, img) {
-    const b = h('button', { class: 'btn ' + (item.oculto ? 'sec' : ''), type: 'button', text: item.oculto ? 'Mostrar' : 'Ocultar' });
+  function linha(alvo, item, desc, img, fixo) { // fixo: rótulo de um botão de ação única (ex.: tirar a foto)
+    const b = h('button', { class: 'btn ' + (!fixo && item.oculto ? 'sec' : ''), type: 'button', text: fixo || (item.oculto ? 'Mostrar' : 'Ocultar') });
     b.onclick = async () => {
       const pin = pinIn.value.trim();
       if (S.be.tipo === 'remoto' && !pin) { aviso('Digite o PIN.', true); pinIn.focus(); return; }
       b.disabled = true;
       try {
-        await S.be.moderar(pin, alvo, item.id, !item.oculto);
+        await S.be.moderar(pin, alvo, item.id, fixo ? true : !item.oculto);
         try { sessionStorage.setItem('natal.pin', pin); } catch (e) { /* sem sessão */ }
         await sincronizar();
         telaModeracao();
       } catch (e) { toastTV(e.message); b.disabled = false; }
     };
-    return h('div', { class: item.oculto ? 'oc' : '' }, h('div', null, img || null, desc), b);
+    return h('div', { class: !fixo && item.oculto ? 'oc' : '' }, h('div', null, img || null, desc), b);
   }
   Array.from(S.posts.values()).sort((a, b) => b.id - a.id).slice(0, 60).forEach((p) => {
     if (p.tipo === 'quiz') return;
@@ -3562,6 +3666,7 @@ function telaModeracao() {
   });
   Array.from(S.pessoas.values()).sort((a, b) => b.id - a.id).slice(0, 60).forEach((p) => {
     lista.append(linha('pessoa', p, '👤 ' + (p.nome + ' ' + p.sobrenome).trim() + ' (pessoa e todos os envios)'));
+    if (p.avatar && !p.oculto) lista.append(linha('avatar', p, 'Foto de perfil de ' + (p.nome + ' ' + p.sobrenome).trim(), elAvatar(p), 'Tirar a foto'));
   });
   sobrepor(h('div', null, h('h2', { text: 'Moderação' }),
     h('p', { text: 'Ocultar tira da TV e dos celulares na hora. Dá para desfazer.' }),
@@ -3569,6 +3674,23 @@ function telaModeracao() {
 }
 
 /* exemplos para o modo demonstração */
+// rostinho desenhado (não é foto de ninguém), só para ver a árvore com fotos misturadas a enfeites
+function avatarExemplo(i) {
+  const c = document.createElement('canvas');
+  c.width = c.height = AVATAR_PX;
+  const x = c.getContext('2d'), S2 = AVATAR_PX;
+  const fundo = ['#2e6b4f', '#c41d27', '#3b5fa8', '#e0a526', '#7b3f98'][i % 5];
+  const pele = ['#f1c9a5', '#c68e63', '#8d5a3b', '#f5d6b8', '#e2b48a'][i % 5];
+  const cabelo = ['#2b1a12', '#5a3825', '#101010', '#b5651d', '#d9d2c5'][(i * 2 + 1) % 5];
+  x.fillStyle = fundo; x.fillRect(0, 0, S2, S2);
+  x.fillStyle = cabelo; x.beginPath(); x.arc(S2 / 2, S2 * 0.46, S2 * 0.3, 0, Math.PI * 2); x.fill();
+  x.fillStyle = pele; x.beginPath(); x.ellipse(S2 / 2, S2 * 0.5, S2 * 0.24, S2 * 0.28, 0, 0, Math.PI * 2); x.fill();
+  x.fillStyle = cabelo; x.beginPath(); x.ellipse(S2 / 2, S2 * 0.31, S2 * 0.25, S2 * 0.13, 0, Math.PI, 0); x.fill();
+  x.fillStyle = '#222'; [S2 * 0.42, S2 * 0.58].forEach((px) => { x.beginPath(); x.arc(px, S2 * 0.5, S2 * 0.025, 0, Math.PI * 2); x.fill(); });
+  x.strokeStyle = '#8a3b3b'; x.lineWidth = 6; x.lineCap = 'round'; x.beginPath(); x.arc(S2 / 2, S2 * 0.58, S2 * 0.08, 0.15 * Math.PI, 0.85 * Math.PI); x.stroke();
+  x.fillStyle = i % 2 ? '#c41d27' : '#16402f'; x.beginPath(); x.ellipse(S2 / 2, S2 * 1.02, S2 * 0.36, S2 * 0.2, 0, Math.PI, 0); x.fill();
+  return new Promise((ok) => c.toBlob(ok, 'image/jpeg', 0.84));
+}
 async function carregarExemplos() {
   const be = S.be;
   if (!be || be.tipo !== 'local') return;
@@ -3589,7 +3711,8 @@ async function carregarExemplos() {
     const g = gente[i];
     const t = 'exemplo' + aleatorio(8);
     tokens.push(t);
-    await be.entrar({ token: t, nome: g[0], sobrenome: g[1], emoji: g[2], origens: codigosOrigem(g[1]) });
+    const av = [0, 1, 3, 5, 6].indexOf(i) >= 0 ? await be.enviarFoto(await avatarExemplo(i), 'a-' + aleatorio(10) + '.jpg') : undefined;
+    await be.entrar({ token: t, nome: g[0], sobrenome: g[1], emoji: g[2], origens: codigosOrigem(g[1]), avatar: av });
     if (g[3]) await be.postar(t, 'mensagem', g[3]);
     await be.postar(t, 'palavra', pals[i]);
     if (i < pals.length - gente.length) await be.postar(t, 'palavra', pals[i + gente.length]);
@@ -3734,7 +3857,7 @@ function partida() {
   else if (MODO === 'album') { if (!S.be) S.be = new Local(); iniciarAlbum(); }
   else iniciarCelular();
 }
-window.NATAL = { S, origens, nomeDe, traducaoLivre, codificar, decodificar, palavras, versao: VERSAO, foto: { lerOrientacaoExif, reduzir, orientacaoAutomatica, prepararFoto, carregarImagem } }; // para testes
+window.NATAL = { S, origens, nomeDe, traducaoLivre, codificar, decodificar, palavras, versao: VERSAO, foto: { lerOrientacaoExif, reduzir, orientacaoAutomatica, prepararFoto, carregarImagem, prepararAvatar } }; // para testes
 partida();
 })();
 </script>
