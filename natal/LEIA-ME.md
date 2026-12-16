@@ -1,0 +1,145 @@
+# Natal Del Rio 2026 — guia rápido
+
+Uma página só (`index.html`). Cada pessoa escaneia o QR code, digita nome e sobrenome e já vê a origem do sobrenome. Daí manda foto, recado, palavra para a nuvem e joga o quiz. Tudo aparece na TV na hora. O cartão pronto vai para o Instagram e o WhatsApp.
+
+**Tempo total de preparo:** cerca de 30 minutos, uma vez.
+
+---
+
+## 0. Ver antes de montar (2 min)
+
+Abra `index.html` no notebook (dois cliques). Ela abre em **modo demonstração**: nada sai do aparelho.
+
+- Versão do celular: o próprio `index.html`
+- Versão da TV: acrescente `?modo=tv&demo=1` no fim do endereço → tecla **K** → **Carregar exemplos**
+
+Os exemplos usam nomes fictícios.
+
+---
+
+## 1. Banco da festa (Supabase grátis, 10 min)
+
+O banco leva fotos e recados dos celulares até a TV.
+
+1. Crie uma conta em supabase.com.
+2. Crie um **projeto novo** só para a festa. Não use projeto de trabalho. Região: São Paulo.
+3. Abra **SQL Editor → New query**. Cole **todo** o arquivo `supabase-natal.sql` e clique em **Run**.
+4. No resultado aparecem dois códigos. Guarde os dois:
+   - `codigo_da_sala` → vai no QR code
+   - `pin_de_moderacao` → só para você, no notebook
+5. Abra a tela de chaves do projeto (botão **Connect** ou **Project Settings → API Keys**). Copie:
+   - **Project URL** (`https://xxxx.supabase.co`)
+   - a chave **publishable** (`sb_publishable_…`). Se só existir a chave **anon public**, ela também serve, mas o QR fica mais denso.
+
+> ⚠️ **Nunca** use a chave `secret` ou `service_role`. Ela dá acesso total ao banco.
+
+Pode rodar o SQL de novo sem medo: ele não apaga nada e mantém o mesmo código e PIN.
+
+---
+
+## 2. Publicar a página (5 min, grátis)
+
+A página precisa de um endereço `https://`. Ela não tem nenhuma chave dentro: a configuração vai só no QR code.
+
+**Opção A — Netlify Drop (mais simples)**
+1. Crie uma pasta com **só** o `index.html`.
+2. Acesse app.netlify.com/drop e arraste a pasta.
+3. Copie o endereço gerado (`https://algum-nome.netlify.app`).
+
+**Opção B — Cloudflare Pages**: Workers & Pages → Create → Pages → Upload assets → envie a mesma pasta.
+
+Quem abrir o endereço **sem** o QR cai no modo demonstração e não vê nada da festa.
+
+---
+
+## 3. Notebook na TV (5 min)
+
+1. Ligue o notebook na TV pelo HDMI e na tomada.
+2. Desligue a suspensão da tela do notebook.
+3. No Chrome ou no Edge, abra `https://SEU-ENDERECO/?modo=tv`.
+4. Preencha a configuração: Project URL, chave publishable e código da sala. O endereço da página já vem preenchido.
+5. Clique em **Testar e salvar**. Depois, em **Começar a festa na TV**. A tela cheia liga sozinha.
+
+| Tecla | O que faz |
+|---|---|
+| ← → | troca de cena |
+| P | pausa as cenas |
+| M | moderação (pede o PIN) |
+| S | liga/desliga o som |
+| F | tela cheia |
+| K | configuração |
+| C | testa a celebração da meia-noite |
+| H | ajuda |
+
+À meia-noite do dia 25, a TV faz a contagem, solta confete e toca "Noite Feliz" em sinos.
+
+---
+
+## 4. QR code nas mesas
+
+No notebook **já configurado**: tecla **H → Imprimir QR para a mesa**. São 4 cartões por folha A4.
+
+Imprima desse notebook: o QR carrega a configuração da festa.
+
+---
+
+## 5. Ensaio no dia 24 (10 min, obrigatório)
+
+Faça com **um iPhone e um Android**:
+
+- [ ] Escanear o QR da TV e o QR impresso
+- [ ] Entrar com nome e sobrenome e ver a origem
+- [ ] Mandar uma foto e um recado e ver os dois na TV
+- [ ] Compartilhar o cartão no Instagram Stories
+- [ ] Compartilhar o cartão no Status do WhatsApp
+- [ ] Ocultar um envio na TV (tecla **M** + PIN)
+
+Se o menu de compartilhar não mostrar o Instagram, use **Baixar imagem** e poste pela galeria.
+
+---
+
+## 6. Depois da festa (privacidade)
+
+1. No notebook, abra `?modo=album` → **Baixar todas as fotos**.
+2. Guarde as fotos e mande para a família.
+3. Apague o projeto no Supabase: **Project Settings → General → Delete project**. Assim nomes, recados e fotos saem da internet.
+
+---
+
+## Segurança: o que está protegido e o que não está
+
+| Item | Situação |
+|---|---|
+| Ler o banco direto | Bloqueado. Só funcionam as funções da festa. |
+| Postar sem o QR | Bloqueado. Exige o código da sala. |
+| Ocultar envios | Só com o PIN. Errar o PIN custa 1 segundo por tentativa. |
+| Excesso de envios | Limite de 6 envios a cada 20 s e 200 por pessoa. Máximo de 300 pessoas. |
+| Palavrões | Filtro simples no celular. A moderação na TV resolve o resto. |
+| Fotos | Ficam num link público com nome aleatório. Quem tiver o link consegue ver. |
+| Foto do QR nas redes | **Não publique.** Quem tiver o QR consegue postar na TV. |
+
+---
+
+## Sobre o conteúdo
+
+- **Sobrenomes:** dicionário próprio com 346 verbetes (423 grafias). Os textos seguem a etimologia tradicional.
+- **Nomes:** dicionário com 152 verbetes (384 grafias).
+- Quando o sobrenome não está no dicionário, a página mostra uma **pista** pelo formato (ex.: "-ez" espanhol). Isso é **hipótese**, e a página avisa.
+- O texto "Del Rio" explica a origem do **sobrenome**. Não é a genealogia da família. A história do ramo da família quem conta é a família, pelo botão **Contar uma memória**.
+- Para incluir um sobrenome, abra o `index.html` num editor de texto, procure `SOBRENOMES_TXT` e acrescente uma linha neste formato:
+  `sobrenome|código do país|tradução curta|texto|marcas`
+  - Marcas: `a` = de água, `n` = de Natal, `d` = origem debatida.
+
+---
+
+## Problemas comuns
+
+| Sintoma | O que fazer |
+|---|---|
+| "O código da festa não confere" | Confira o código da sala na tecla K |
+| O celular abriu em modo demonstração | A pessoa abriu o link sem o QR. Peça para escanear o QR. |
+| A foto não chega na TV | Teste o Wi-Fi da casa. A foto é reduzida no celular antes do envio. |
+| A TV parou de atualizar | Confira a internet do notebook. Ela volta sozinha. |
+| O QR não lê de longe | Aproxime o celular ou use o QR impresso |
+
+Versão 1.0.0 · Natal 2026
