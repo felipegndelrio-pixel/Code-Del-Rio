@@ -49,7 +49,7 @@ create table if not exists public.natal_pessoas (
 create table if not exists public.natal_posts (
   id bigint generated always as identity primary key,
   pessoa_id bigint not null references public.natal_pessoas (id) on delete cascade,
-  tipo text not null check (tipo in ('mensagem', 'foto', 'palavra', 'quiz', 'memoria')),
+  tipo text not null check (tipo in ('mensagem', 'foto', 'palavra', 'quiz', 'memoria', 'retro_bom', 'retro_manter', 'retro_mudar')),
   autor text not null check (char_length(autor) between 1 and 101),
   emoji text not null default '🎄',
   texto text not null default '' check (char_length(texto) <= 400),
@@ -59,6 +59,12 @@ create table if not exists public.natal_posts (
   criado timestamptz not null default now(),
   atualizado timestamptz not null default now()
 );
+
+-- Atualização de uma versão anterior (sem a retrospectiva): troca a regra dos tipos aceitos.
+-- Em um banco novo isso não muda nada; pode rodar quantas vezes quiser.
+alter table public.natal_posts drop constraint if exists natal_posts_tipo_check;
+alter table public.natal_posts add constraint natal_posts_tipo_check
+  check (tipo in ('mensagem', 'foto', 'palavra', 'quiz', 'memoria', 'retro_bom', 'retro_manter', 'retro_mudar'));
 
 create index if not exists natal_posts_atualizado on public.natal_posts (atualizado);
 create index if not exists natal_posts_pessoa on public.natal_posts (pessoa_id, criado);
@@ -194,16 +200,17 @@ begin
   if v_p.oculto then
     raise exception 'Envio bloqueado pela moderação';
   end if;
-  if p_tipo not in ('mensagem', 'foto', 'palavra', 'quiz', 'memoria') then
+  if p_tipo not in ('mensagem', 'foto', 'palavra', 'quiz', 'memoria', 'retro_bom', 'retro_manter', 'retro_mudar') then
     raise exception 'Tipo de envio inválido';
   end if;
 
   v_max := case p_tipo when 'palavra' then 24 when 'quiz' then 20 when 'foto' then 140
-                       when 'memoria' then 400 else 280 end;
+                       when 'memoria' then 400 when 'retro_bom' then 200 when 'retro_manter' then 200
+                       when 'retro_mudar' then 200 else 280 end;
   if char_length(v_texto) > v_max then
     raise exception 'Texto longo demais (máximo % caracteres)', v_max;
   end if;
-  if p_tipo in ('mensagem', 'palavra', 'memoria') and v_texto = '' then
+  if p_tipo in ('mensagem', 'palavra', 'memoria', 'retro_bom', 'retro_manter', 'retro_mudar') and v_texto = '' then
     raise exception 'Escreva algo antes de enviar';
   end if;
   if p_tipo = 'foto' and (p_foto is null or p_foto !~ ('^' || p_sala || '/[a-z0-9-]{8,64}\.jpg$')) then

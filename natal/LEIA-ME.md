@@ -1,6 +1,6 @@
 # Natal Del Rio 2026 — guia rápido
 
-Uma página só (`index.html`). Cada pessoa escaneia o QR code, digita nome e sobrenome e já vê a origem do sobrenome. Daí manda foto, recado, palavra para a nuvem e joga o quiz. Tudo aparece na TV na hora. O cartão pronto vai para o Instagram e o WhatsApp.
+Uma página só (`index.html`). Cada pessoa escaneia o QR code, digita nome e sobrenome e já vê a origem do sobrenome. Daí manda foto, recado, palavra para a nuvem, responde a **retrospectiva** (o que foi bom, o que manter, o que mudar) e joga o quiz. Tudo aparece na TV na hora. O cartão pronto vai para o Instagram e o WhatsApp.
 
 **Tempo total de preparo:** cerca de 30 minutos, uma vez.
 
@@ -34,6 +34,8 @@ O banco leva fotos e recados dos celulares até a TV.
 > ⚠️ **Nunca** use a chave `secret` ou `service_role`. Ela dá acesso total ao banco.
 
 Pode rodar o SQL de novo sem medo: ele não apaga nada e mantém o mesmo código e PIN.
+
+> 🔄 **Já criou o projeto com a versão 1.0?** Rode o `supabase-natal.sql` **de novo** (cole tudo no SQL Editor → Run). Sem isso o banco recusa as respostas da Retrospectiva. Foi testado: a atualização mantém sala, PIN e o que já foi enviado.
 
 ---
 
@@ -73,6 +75,15 @@ Quem abrir o endereço **sem** o QR cai no modo demonstração e não vê nada d
 
 À meia-noite do dia 25, a TV faz a contagem, solta confete e toca "Noite Feliz" em sinos.
 
+### Como a TV funciona ao vivo
+
+- **A árvore fica sempre na tela** (à esquerda), com um enfeite por pessoa e o **nome** embaixo. Quem entra ganha o enfeite na hora, com o nome em destaque por alguns segundos.
+- **O QR e os contadores** (pessoas, fotos, recados, palavras) ficam sempre à direita.
+- **No meio, as cenas se alternam:** fotos, nuvem de palavras, recados, retrospectiva, nomes, quiz, raízes e curiosidades da Espanha.
+- **Tudo que chega pula para a tela:** palavra nova → cena da nuvem, com a palavra destacada; resposta da retrospectiva → cena da retrospectiva; foto, recado, memória e pessoa nova → aviso grande no meio; quiz → placar.
+- A TV consulta o banco a cada **2 segundos**; os celulares, a cada 5.
+- **Capacidade da árvore:** testada com até 30 pessoas, todas com o nome na tela. Quanto mais gente, menor a letra. Acima de cerca de 30 a 35 (depende do tamanho dos nomes), ficam na árvore as pessoas mais recentes e o contador mostra o total. Os nomes repetidos ganham a inicial do sobrenome (ex.: "Pedro S.").
+
 ---
 
 ## 4. QR code nas mesas
@@ -90,6 +101,9 @@ Faça com **um iPhone e um Android**:
 - [ ] Escanear o QR da TV e o QR impresso
 - [ ] Entrar com nome e sobrenome e ver a origem
 - [ ] Mandar uma foto e um recado e ver os dois na TV
+- [ ] Mandar uma palavra e ver na nuvem da TV (ela aparece em poucos segundos)
+- [ ] Responder a retrospectiva nas 3 categorias e ver na TV
+- [ ] Ver o enfeite com o nome de quem entrou aparecer na árvore
 - [ ] Compartilhar o cartão no Instagram Stories
 - [ ] Compartilhar o cartão no Status do WhatsApp
 - [ ] Ocultar um envio na TV (tecla **M** + PIN)
@@ -113,7 +127,7 @@ Se o menu de compartilhar não mostrar o Instagram, use **Baixar imagem** e post
 | Ler o banco direto | Bloqueado. Só funcionam as funções da festa. |
 | Postar sem o QR | Bloqueado. Exige o código da sala. |
 | Ocultar envios | Só com o PIN. Errar o PIN custa 1 segundo por tentativa. |
-| Excesso de envios | Limite de 6 envios a cada 20 s e 200 por pessoa. Máximo de 300 pessoas. |
+| Excesso de envios | Limite de 6 envios a cada 20 s e 200 por pessoa. Máximo de 300 pessoas. Respostas da retrospectiva: até 200 caracteres. |
 | Palavrões | Filtro simples no celular. A moderação na TV resolve o resto. |
 | Fotos | Ficam num link público com nome aleatório. Quem tiver o link consegue ver. |
 | Foto do QR nas redes | **Não publique.** Quem tiver o QR consegue postar na TV. |
@@ -140,6 +154,8 @@ Se o menu de compartilhar não mostrar o Instagram, use **Baixar imagem** e post
 | O celular abriu em modo demonstração | A pessoa abriu o link sem o QR. Peça para escanear o QR. |
 | A foto não chega na TV | Teste o Wi-Fi da casa. A foto é reduzida no celular antes do envio. |
 | A TV parou de atualizar | Confira a internet do notebook. Ela volta sozinha. |
+| A retrospectiva dá erro ao enviar | Você criou o banco com a v1.0. Rode o `supabase-natal.sql` de novo. |
+| A nuvem aparece "apagada" | É o exemplo (palavras cinza-escuras). Some assim que alguém manda a primeira palavra. |
 | O QR não lê de longe | Aproxime o celular ou use o QR impresso |
 
-Versão 1.0.0 · Natal 2026
+Versão 1.1.0 · Natal 2026
