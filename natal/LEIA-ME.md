@@ -23,13 +23,14 @@ O banco leva fotos e recados dos celulares até a TV.
 
 1. Crie uma conta em supabase.com.
 2. Crie um **projeto novo** só para a festa. Não use projeto de trabalho. Região: São Paulo.
+   - ⏳ **Projeto grátis parado por cerca de 1 semana é pausado** (o Supabase avisa por e-mail antes). Crie o projeto **no máximo 3 dias antes** da festa e, depois de pronto, use a página (ensaio) para gerar atividade. Se pausar: botão **Restore project** no painel.
 3. Abra **SQL Editor → New query**. Cole **todo** o arquivo `supabase-natal.sql` e clique em **Run**.
 4. No resultado aparecem dois códigos. Guarde os dois:
    - `codigo_da_sala` → vai no QR code
    - `pin_de_moderacao` → só para você, no notebook
-5. Abra a tela de chaves do projeto (botão **Connect** ou **Project Settings → API Keys**). Copie:
-   - **Project URL** (`https://xxxx.supabase.co`)
-   - a chave **publishable** (`sb_publishable_…`). Se só existir a chave **anon public**, ela também serve, mas o QR fica mais denso.
+5. Copie duas coisas do painel:
+   - **Project URL** (`https://xxxx.supabase.co`): botão **Connect** ou **Project Settings → API**.
+   - a chave **publishable** (`sb_publishable_…`): **Project Settings → API Keys**, aba **Publishable and secret API keys**. Se o projeto só tiver a chave **anon public** (aba *Legacy*), ela também serve, mas o QR fica mais denso.
 
 > ⚠️ **Nunca** use a chave `secret` ou `service_role`. Ela dá acesso total ao banco.
 
@@ -49,6 +50,8 @@ A página precisa de um endereço `https://`. Ela não tem nenhuma chave dentro:
 1. Crie uma pasta com **só** o `index.html`.
 2. Acesse app.netlify.com/drop e arraste a pasta.
 3. Copie o endereço gerado (`https://algum-nome.netlify.app`).
+4. ⚠️ **Entre ou crie uma conta Netlify e "reivindique" o site** (botão de claim/sign up que aparece na tela). Site solto, sem conta, pode ser apagado em cerca de 1 hora.
+5. Para atualizar depois: no painel do site, **Deploys** → arraste a pasta de novo (o endereço não muda).
 
 **Opção B — Cloudflare Pages**: Workers & Pages → Create → Pages → Upload assets → envie a mesma pasta.
 
@@ -201,4 +204,4 @@ A página foi feita para funcionar do iPhone 6 ao mais recente e de Androids de 
 | O botão de baixar não baixa (iPhone) | É o esperado. Toque e segure na imagem que abriu e escolha **Salvar nas Fotos**. |
 | O QR não lê de longe | Aproxime o celular ou use o QR impresso |
 
-Versão 1.3.0 · Natal 2026
+Versão 1.3.1 · Natal 2026

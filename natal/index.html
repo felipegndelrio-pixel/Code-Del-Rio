@@ -1392,7 +1392,7 @@ const PALAVROES = ['porra', 'caralho', 'merda', 'puta', 'puto', 'foda', 'fodase'
    ====================================================================== */
 (function () {
 'use strict';
-const VERSAO = '1.3.0';
+const VERSAO = '1.3.1';
 const ANO = 2026;
 const TAG = '#NatalDelRio2026';
 const LEGENDA = '¡Feliz Navidad! 🎄 Natal da família Del Rio ' + ANO + ' ' + TAG;
@@ -1451,10 +1451,14 @@ function aleatorio(n) {
   (window.crypto || window.msCrypto).getRandomValues(a);
   return Array.prototype.map.call(a, (b) => ('0' + b.toString(16)).slice(-2)).join('');
 }
+// Sem localStorage (moldura isolada, modo privado antigo, navegador embutido): guarda na memória da aba, para a página funcionar mesmo assim
+let LS_OK = true;
+try { localStorage.setItem('natal.__t', '1'); localStorage.removeItem('natal.__t'); } catch (e) { LS_OK = false; }
+const MEM = {};
 const LS = {
-  get(k, d) { try { const v = localStorage.getItem('natal.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem('natal.' + k, JSON.stringify(v)); return true; } catch (e) { return false; } },
-  del(k) { try { localStorage.removeItem('natal.' + k); } catch (e) { /* sem armazenamento */ } }
+  get(k, d) { try { if (!LS_OK) return k in MEM ? JSON.parse(MEM[k]) : d; const v = localStorage.getItem('natal.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { if (!LS_OK) { MEM[k] = JSON.stringify(v); return true; } localStorage.setItem('natal.' + k, JSON.stringify(v)); return true; } catch (e) { return false; } },
+  del(k) { try { if (!LS_OK) delete MEM[k]; else localStorage.removeItem('natal.' + k); } catch (e) { /* sem armazenamento */ } }
 };
 function aviso(msg, erro) {
   const box = $('#toasts');
@@ -3845,7 +3849,7 @@ function partida() {
   if (doHash) {
     LS.set('cfg', doHash);
     LS.del('tvdemo');
-    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* sem history */ }
+    if (LS_OK) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* sem history */ } } // sem armazenamento, o hash fica na barra para a recarga funcionar
   }
   const cfg = LS.get('cfg', null);
   if (params.get('demo') === '1') S.be = new Local(); // só nesta aba, sem apagar a configuração
