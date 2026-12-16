@@ -530,7 +530,7 @@ body.modo-print .fundo,body.modo-print #neve,body.modo-album #neve{display:none}
       <button class="tile t-foto" type="button" data-abrir="foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="4"/></svg>Foto<small>da festa para a TV</small></button>
       <button class="tile t-msg" type="button" data-abrir="mensagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>Recado<small>para a família</small></button>
       <button class="tile t-pal" type="button" data-abrir="palavra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a5 5 0 0 1-.6-10A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/></svg>Palavra<small>para a nuvem</small></button>
-      <button class="tile t-quiz" type="button" data-abrir="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01"/></svg>Quiz<small>Espanha e Natal</small></button>
+      <button class="tile t-quiz" type="button" data-abrir="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01"/></svg>Quiz<small>10 perguntas de Natal</small></button>
       <button class="tile t-retro" type="button" data-abrir="retro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>Retrospectiva<small>bom · manter · mudar</small></button>
       <button class="tile t-mem" type="button" data-abrir="memoria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg>Memória<small>uma história da família</small></button>
     </div>
@@ -1299,16 +1299,16 @@ const FATOS_TV = [
 ];
 
 const QUIZ = [
-  ['Como se diz “Feliz Natal” em espanhol?', ['¡Feliz Navidad!', 'Buon Natale!', 'Joyeux Noël!', 'Merry Christmas!'], 0, 'Na Catalunha se diz “Bon Nadal”, na Galícia “Bo Nadal” e no País Basco “Eguberri on”.'],
-  ['O que quer dizer o sobrenome “Del Rio”?', ['Do rio', 'Do rei', 'Da rua', 'Do riso'], 0, 'É um sobrenome toponímico: nasceu de onde a família morava — perto de um rio.'],
-  ['Na Espanha, quem tradicionalmente traz os presentes das crianças?', ['Os Reis Magos', 'A Befana', 'Um duende', 'Só o Papai Noel'], 0, 'Os presentes chegam no dia 6 de janeiro. Na noite de 5 há desfiles: as Cabalgatas de Reyes.'],
-  ['Como os espanhóis chamam a noite de 24 de dezembro?', ['Nochebuena', 'Nochevieja', 'Noche de San Juan', 'Noche Blanca'], 0, 'Nochevieja é a noite de 31 de dezembro — a das 12 uvas.'],
-  ['O que se come nas 12 badaladas da meia-noite do Ano-Novo espanhol?', ['12 uvas', '12 castanhas', '12 azeitonas', '12 nozes'], 0, 'Uma uva a cada badalada. Quem consegue terminar a tempo tem sorte nos 12 meses.'],
-  ['Qual doce de amêndoa e mel é a estrela do Natal espanhol?', ['Turrón', 'Panetone', 'Brigadeiro', 'Stollen'], 0, 'Os turrones mais famosos vêm de Jijona (o macio) e de Alicante (o duro).'],
-  ['Quais são as cores da bandeira da Espanha?', ['Vermelho e amarelo', 'Verde e branco', 'Azul e branco', 'Vermelho e verde'], 0, 'O desenho nasceu em 1785, para os navios serem vistos de longe no mar.'],
-  ['Na Espanha, o dia 28 de dezembro é o dia de…', ['Pregar peças', 'Ir à praia', 'Trocar presentes', 'Comer turrón'], 0, 'É o Dia dos Santos Inocentes — o “1º de abril” espanhol.'],
-  ['O grande sorteio de Natal da Espanha, em 22 de dezembro, é chamado de…', ['El Gordo', 'La Bolita', 'El Grande', 'La Suerte'], 0, 'Crianças do Colégio San Ildefonso cantam os números premiados ao vivo.'],
-  ['Qual é a capital da Espanha?', ['Madri', 'Barcelona', 'Sevilha', 'Lisboa'], 0, 'Madri é a capital desde o século XVI. Lisboa é a capital de Portugal!']
+  ['Em que dia do ano é celebrado o Natal?', ['25 de dezembro', '1º de janeiro', '12 de outubro', '21 de dezembro'], 0, 'A grande ceia costuma ser na noite do dia 24, e o Natal é no dia 25.'],
+  ['Quem é o velhinho de roupa vermelha e barba branca que traz presentes?', ['Papai Noel', 'Pinóquio', 'Peter Pan', 'Merlin'], 0, 'Em Portugal ele é o Pai Natal; em inglês, Santa Claus.'],
+  ['Que animal puxa o trenó do Papai Noel?', ['Renas', 'Cavalos', 'Elefantes', 'Burros'], 0, 'A mais famosa é a Rena Rudolph, a do nariz vermelho que brilha.'],
+  ['Por onde o Papai Noel entra nas casas, segundo a história?', ['Pela chaminé', 'Pela garagem', 'Pela janela do carro', 'Pelo encanamento'], 0, 'Por isso as crianças deixam meias e sapatinhos perto da lareira.'],
+  ['O que costuma ficar no topo da árvore de Natal?', ['Uma estrela', 'Uma melancia', 'Um guarda-chuva', 'Um chapéu de festa'], 0, 'A estrela lembra a que guiou os Reis Magos até o Menino Jesus.'],
+  ['O Natal celebra o nascimento de…', ['Jesus', 'Moisés', 'São Pedro', 'Abraão'], 0, 'Por isso o presépio mostra o Menino Jesus na manjedoura.'],
+  ['Qual destas músicas é de Natal?', ['Noite Feliz', 'Parabéns pra Você', 'Cai, Cai, Balão', 'Marcha Soldado'], 0, 'Noite Feliz (“Stille Nacht”) nasceu na Áustria, em 1818, e hoje é cantada no mundo todo.'],
+  ['Que pão doce com frutas cristalizadas é a cara do Natal no Brasil?', ['Panetone', 'Pão de queijo', 'Bolo de fubá', 'Pão francês'], 0, 'O panetone nasceu em Milão, na Itália, e virou tradição na nossa mesa.'],
+  ['Que presentes os Reis Magos levaram ao Menino Jesus?', ['Ouro, incenso e mirra', 'Ouro, prata e bronze', 'Pão, vinho e mel', 'Seda, sal e pimenta'], 0, 'Na Espanha, as crianças ganham presentes dos Reis Magos no dia 6 de janeiro.'],
+  ['Como se diz “Feliz Natal” em inglês?', ['Merry Christmas', 'Happy Birthday', 'Good Morning', 'Happy New Year'], 0, 'Em espanhol é “¡Feliz Navidad!”. Dá para cantar nas duas línguas.']
 ];
 
 const PROMPTS_MSG = ['Sou grato(a) por…', 'Meu desejo para 2027 é…', 'Uma lembrança da família:', '¡Feliz Navidad, família!', 'Amo vocês porque…'];
@@ -1333,7 +1333,7 @@ const PALAVROES = ['porra', 'caralho', 'merda', 'puta', 'puto', 'foda', 'fodase'
    ====================================================================== */
 (function () {
 'use strict';
-const VERSAO = '1.1.0';
+const VERSAO = '1.1.1';
 const ANO = 2026;
 const TAG = '#NatalDelRio2026';
 const LEGENDA = '¡Feliz Navidad! 🎄 Natal da família Del Rio ' + ANO + ' ' + TAG;
@@ -2364,7 +2364,9 @@ function folhaQuiz() {
   function pergunta() {
     area.innerHTML = '';
     const q = QUIZ[i];
-    const ordem = embaralhar([0, 1, 2, 3], i * 97 + 13);
+    // a resposta certa muda de lugar de forma bem distribuída (nunca sempre no mesmo botão)
+    const ordem = embaralhar([1, 2, 3], i * 97 + 13);
+    ordem.splice([2, 0, 3, 1, 2, 3, 0, 1, 3, 2][i % 10], 0, 0);
     const barra = h('div', { class: 'quiz-barra' }, h('i', { style: 'width:' + (i / QUIZ.length * 100) + '%' }));
     const op = h('div', { class: 'quiz-op' });
     const fato = h('div', { class: 'quiz-fato', hidden: true });
@@ -2379,7 +2381,7 @@ function folhaQuiz() {
       if (certo) acertos++;
       $$('button', op).forEach((x) => { if (+x.getAttribute('data-k') === q[2]) x.classList.add('certo'); });
       if (!certo) b.classList.add('errado');
-      fato.textContent = (certo ? '¡Muy bien! ' : 'Quase! ') + q[3];
+      fato.textContent = (certo ? 'Acertou! 🎉 ' : 'Quase! 🙂 ') + q[3];
       fato.hidden = false; prox.hidden = false;
       prox.focus({ preventScroll: true });
       prox.scrollIntoView({ block: 'nearest', behavior: reduzido ? 'auto' : 'smooth' });
@@ -2393,13 +2395,13 @@ function folhaQuiz() {
     const st = h('p', { class: 'dica', style: 'text-align:center', text: 'Enviando placar para a TV…' });
     area.append(h('p', { class: 'placar-final', text: pts + ' pts' }), h('p', { style: 'text-align:center;font-weight:800', text: acertos + ' de ' + QUIZ.length + ' acertos' }), st,
       h('div', { class: 'linha' },
-        h('button', { class: 'btn ouro', type: 'button', text: 'Fazer cartão do quiz', onclick: () => { $('#c-texto').value = 'Fiz ' + pts + ' pontos no Quiz Del Rio. ¿Y tú?'; CARTAO.editado = true; renderCartao(); fecharFolha(); irCartao(); } }),
+        h('button', { class: 'btn ouro', type: 'button', text: 'Fazer cartão do quiz', onclick: () => { $('#c-texto').value = 'Fiz ' + pts + ' pontos no Quiz de Natal da família Del Rio. E você? 🎄'; CARTAO.editado = true; renderCartao(); fecharFolha(); irCartao(); } }),
         h('button', { class: 'btn sec', type: 'button', text: 'Jogar de novo', onclick: folhaQuiz })));
     try { await postar('quiz', acertos + '/' + QUIZ.length, null, pts); st.textContent = 'Placar na TV! Fica valendo o seu melhor resultado.'; }
     catch (err) { st.textContent = err.message; }
   }
   pergunta();
-  abrirFolha('Quiz Espanha e Natal', area);
+  abrirFolha('Quiz de Natal', area);
 }
 
 /* mural */
@@ -2697,7 +2699,7 @@ const CENAS = [
   { id: 'msgs', t: 'Recados da família', s: 'escreva o seu pelo celular', dur: () => Math.min(Math.ceil(recados().length / 2), 4) * 9000, tem: () => recados().length > 0, r: cenaMsgs },
   { id: 'retro', t: 'Retrospectiva ' + ANO, s: 'o que foi bom · manter · mudar', dur: () => Math.min(42000, Math.max(21000, paginasRetro() * 7000)), tem: () => true, r: cenaRetro },
   { id: 'nomes', t: 'Quem está na mesa', s: 'o que significam os nossos nomes', dur: () => Math.min(48000, 6500 * (Math.ceil(pessoasVis().length / 6) + 1)), tem: () => pessoasVis().length > 0, r: cenaNomes },
-  { id: 'quiz', t: 'Placar do quiz', s: 'Espanha e Natal', dur: () => 15000, tem: () => rankingQuiz().length > 0, r: cenaQuiz },
+  { id: 'quiz', t: 'Placar do quiz', s: 'quem sabe mais de Natal?', dur: () => 15000, tem: () => rankingQuiz().length > 0, r: cenaQuiz },
   { id: 'raizes', t: 'Raízes da nossa mesa', s: 'de onde vêm os nossos sobrenomes', dur: () => 16000, tem: () => pessoasVis().length > 0, r: cenaRaizes },
   { id: 'sabias', t: '¿Sabías que…?', s: 'Espanha, Natal e Del Rio', dur: () => 24000, tem: () => true, r: cenaSabias }
 ];
@@ -3217,10 +3219,10 @@ function cenaQuiz(el) {
   function desenha() {
     const d = destAtivo('quiz');
     caixa.innerHTML = '';
-    caixa.append(h('h3', { text: 'Quem sabe mais de Espanha e Natal?' }));
+    caixa.append(h('h3', { text: 'Quem sabe mais de Natal?' }));
     const grid = h('div', { class: 'rank' });
     rankingQuiz().slice(0, 7).forEach((q, i) => grid.append(h('div', { class: d && d.id === q.id ? 'novo' : null }, h('span', { class: 'pos', text: String(i + 1) }), h('span', { class: 'em', text: q.emoji || '🎄' }), h('span', { class: 'nm', text: q.autor }), h('span', { class: 'pt', text: q.pontos + ' pts' }))));
-    caixa.append(grid, h('div', { class: 'conv', text: 'Ainda não jogou? Toque em “Quiz” no celular — são 10 perguntas rapidinhas.' }));
+    caixa.append(grid, h('div', { class: 'conv', text: 'Ainda não jogou? Toque em “Quiz” no celular — 10 perguntas fáceis de Natal.' }));
   }
   desenha();
   TV.atualiza = desenha;

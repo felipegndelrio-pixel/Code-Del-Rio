@@ -1,6 +1,6 @@
 # Natal Del Rio 2026 — guia rápido
 
-Uma página só (`index.html`). Cada pessoa escaneia o QR code, digita nome e sobrenome e já vê a origem do sobrenome. Daí manda foto, recado, palavra para a nuvem, responde a **retrospectiva** (o que foi bom, o que manter, o que mudar) e joga o quiz. Tudo aparece na TV na hora. O cartão pronto vai para o Instagram e o WhatsApp.
+Uma página só (`index.html`). Cada pessoa escaneia o QR code, digita nome e sobrenome e já vê a origem do sobrenome. Daí manda foto, recado, palavra para a nuvem, responde a **retrospectiva** (o que foi bom, o que manter, o que mudar) e joga o **Quiz de Natal** (10 perguntas fáceis, para criança e avô). Tudo aparece na TV na hora. O cartão pronto vai para o Instagram e o WhatsApp.
 
 **Tempo total de preparo:** cerca de 30 minutos, uma vez.
 
@@ -158,4 +158,4 @@ Se o menu de compartilhar não mostrar o Instagram, use **Baixar imagem** e post
 | A nuvem aparece "apagada" | É o exemplo (palavras cinza-escuras). Some assim que alguém manda a primeira palavra. |
 | O QR não lê de longe | Aproxime o celular ou use o QR impresso |
 
-Versão 1.1.0 · Natal 2026
+Versão 1.1.1 · Natal 2026
