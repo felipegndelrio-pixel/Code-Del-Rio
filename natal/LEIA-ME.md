@@ -1,6 +1,6 @@
 # Natal Del Rio 2026 — guia rápido
 
-Uma página só (`index.html`). Cada pessoa escaneia o QR code, digita nome e sobrenome e já vê a origem do sobrenome. Se quiser, põe uma **foto de perfil**: ela vira a bola dela na árvore da TV e aparece no cartão. Daí manda foto, recado, palavra para a nuvem, responde a **retrospectiva** (o que foi bom, o que manter, o que mudar) e joga o **Quiz de Natal** (10 perguntas fáceis, para criança e avô). Tudo aparece na TV na hora. O cartão pronto vai para o Instagram e o WhatsApp.
+Uma página só (`index.html`). Cada pessoa escaneia o QR code, digita nome e sobrenome e já vê a origem do sobrenome. Se quiser, põe uma **foto de perfil**: ela vira a bola dela na árvore da TV e aparece no cartão. Daí manda foto, recado, palavra para a nuvem, responde a **retrospectiva** (o que foi bom, o que manter, o que mudar) e joga o **Quiz de Natal** (10 perguntas fáceis, para criança e avô). Tudo aparece na TV na hora. O cartão pronto vai para o Instagram e o WhatsApp, já com uma **frase de inspiração** feita para a pessoa (renovar votos, confiança, esperança, gratidão ou união), a partir do significado do nome, do sobrenome e do que ela fez na festa.
 
 **Tempo total de preparo:** cerca de 30 minutos, uma vez.
 
@@ -107,6 +107,8 @@ Faça com **um iPhone e um Android**:
 - [ ] Entrar com nome e sobrenome e ver a origem
 - [ ] Entrar **com foto de perfil** e ver a foto dentro da bola da árvore (e outra pessoa **sem foto**, com o emoji)
 - [ ] Ver a foto de perfil no cartão antes de compartilhar
+- [ ] No cartão, tocar nos 5 temas da frase de inspiração e em **Outra frase**; conferir se o nome da pessoa aparece com o significado certo
+- [ ] Tocar em **Copiar legenda** e colar no WhatsApp: deve vir a frase + a legenda da festa
 - [ ] Mandar uma foto e um recado e ver os dois na TV
 - [ ] Mandar uma palavra e ver na nuvem da TV (ela aparece em poucos segundos)
 - [ ] Responder a retrospectiva nas 3 categorias e ver na TV
@@ -186,6 +188,7 @@ A página foi feita para funcionar do iPhone 6 ao mais recente e de Androids de 
 - Para incluir um sobrenome, abra o `index.html` num editor de texto, procure `SOBRENOMES_TXT` e acrescente uma linha neste formato:
   `sobrenome|código do país|tradução curta|texto|marcas`
   - Marcas: `a` = de água, `n` = de Natal, `d` = origem debatida.
+- **Frases de inspiração do cartão:** não vêm de internet nem de inteligência artificial. São 137 modelos escritos para a festa (5 temas), preenchidos no próprio celular com o significado do nome e do sobrenome (dos dicionários acima) e com o que a pessoa fez na festa (palavra da nuvem, respostas da retrospectiva, recado, foto, quiz). Quando a origem do nome ou do sobrenome é **debatida**, a frase diz “segundo a tradição…”. Para mudar ou acrescentar frases, procure `FRASES` no `index.html`.
 
 ---
 
@@ -200,8 +203,9 @@ A página foi feita para funcionar do iPhone 6 ao mais recente e de Androids de 
 | A retrospectiva dá erro ao enviar | Você criou o banco com a v1.0. Rode o `supabase-natal.sql` de novo. |
 | A nuvem aparece "apagada" | É o exemplo (palavras cinza-escuras). Some assim que alguém manda a primeira palavra. |
 | A foto de perfil não aparece (a pessoa entrou, mas a foto não foi) | O banco está na versão antiga. Rode o `supabase-natal.sql` de novo (seção 1). |
+| A frase do cartão não fala do meu nome | O nome ou sobrenome não está no dicionário da festa (152 nomes e 346 sobrenomes). Vem uma frase geral de inspiração; a pessoa pode editar o texto à mão. |
 | A foto sai deitada | Atualize a página e mande de novo. Se repetir, avise: é a rotação da câmera daquele aparelho. |
 | O botão de baixar não baixa (iPhone) | É o esperado. Toque e segure na imagem que abriu e escolha **Salvar nas Fotos**. |
 | O QR não lê de longe | Aproxime o celular ou use o QR impresso |
 
-Versão 1.3.1 · Natal 2026
+Versão 1.4.0 · Natal 2026

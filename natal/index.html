@@ -172,6 +172,12 @@ input:focus,textarea:focus{border-color:var(--gualda);outline:none}
 .seg{display:flex;gap:6px;padding:5px;border-radius:14px;background:rgba(0,0,0,.3);margin-top:8px;flex-wrap:wrap}
 .seg button{flex:1 1 auto;min-height:46px;border:0;border-radius:10px;background:transparent;font-weight:900;font-size:16px;color:var(--suave);padding:6px 10px}
 .seg button[aria-pressed=true]{background:var(--crema);color:#2a0a0e}
+.tons button{font-size:15px;padding:6px 8px}
+@media(max-width:360px){.tons button{font-size:14px;padding:6px 5px}}
+#c-texto{overflow:hidden}
+.outra{width:100%;margin-top:10px;min-height:48px;font-size:16px;padding:10px 18px}
+.outra svg{width:20px;height:20px}
+.dica-frase{margin:8px 0 14px;line-height:1.35}
 .passos{margin:12px 0 0;padding:12px 14px 12px 36px;border-radius:14px;background:var(--card);color:var(--suave);font-size:15px}
 .passos li+li{margin-top:4px}
 
@@ -638,6 +644,16 @@ body.modo-print .fundo,body.modo-print #neve,body.modo-album #neve{display:none}
       <button type="button" data-v="story" aria-pressed="true">Stories e Status</button>
       <button type="button" data-v="feed" aria-pressed="false">Feed</button>
     </div>
+    <span class="mini">Frase de inspiração com o seu nome</span>
+    <div class="seg tons" id="c-tons" role="group" aria-label="Tema da frase">
+      <button type="button" data-v="votos" aria-pressed="false">Renovar votos</button>
+      <button type="button" data-v="conf" aria-pressed="false">Confiança</button>
+      <button type="button" data-v="esp" aria-pressed="false">Esperança</button>
+      <button type="button" data-v="grat" aria-pressed="false">Gratidão</button>
+      <button type="button" data-v="uniao" aria-pressed="false">União</button>
+    </div>
+    <button id="c-outra" class="btn sec outra" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>Outra frase</button>
+    <p class="mini dica-frase">Feita com o significado do seu nome e do seu sobrenome e com o que você fez na festa. Pode editar à vontade.</p>
     <label for="c-texto">Frase do cartão</label>
     <textarea id="c-texto" maxlength="140" rows="3"></textarea>
     <div class="contador" id="c-cont"></div>
@@ -1387,12 +1403,200 @@ const SUGESTOES_PAL = ['Família', 'Amor', 'Gratidão', 'Saudade', 'Paz', 'Uniã
 const EMOJIS = ['🎄', '🎅', '🤶', '⭐', '🦌', '⛄', '🎁', '🔔', '🍷', '🕯️', '❄️', '🍪'];
 const PALAVROES = ['porra', 'caralho', 'merda', 'puta', 'puto', 'foda', 'fodase', 'buceta', 'viado', 'arrombado', 'cacete', 'bosta', 'pqp', 'fdp', 'vsf', 'cuzao', 'otario', 'idiota', 'imbecil', 'mierda', 'joder', 'gilipollas', 'cabron', 'coño', 'cono'];
 /* ======================================================================
+   Frases de inspiração do cartão (v1.4.0) — dados.
+   Motor offline: sem internet, sem IA externa, sem chave.
+   Formato de cada modelo: ['códigos', 'texto com {espaços}'].
+   Códigos (todos precisam existir para o modelo ser usado):
+     M  significado do nome       R  significado do sobrenome (dicionário)   S  sobrenome
+     D  sobrenome Del Rio         A  sobrenome ligado à água (marca a)       T  nome ligado ao Natal (marca n)
+     P  palavra que a pessoa mandou para a nuvem
+     Kb "foi bom"  Km "manter"  Kc "mudar" (retrospectiva da pessoa)
+     V  o que a pessoa fez hoje na festa (recado, foto, quiz…)
+   Espaços: {A} próximo ano · {M} {Mc} significado do nome entre aspas · {R} significado do sobrenome entre aspas
+     {S} sobrenome · {NQ} {SQ} aberturas (viram "segundo a tradição…" quando a origem é debatida)
+     {P} {Kb} {Km} {Kc} textos da pessoa entre aspas · {V} ações do dia
+   Regras de redação: português neutro (sem "obrigado/a", "grato/a"); sem emoji (a imagem
+   do cartão usa fonte própria); nada de repetir "¡Feliz Navidad!" nem a hashtag (o cartão já imprime).
+   ====================================================================== */
+const FRASE_TONS = [
+  { k: 'votos', rot: 'Renovar votos' },
+  { k: 'conf', rot: 'Confiança' },
+  { k: 'esp', rot: 'Esperança' },
+  { k: 'grat', rot: 'Gratidão' },
+  { k: 'uniao', rot: 'União' }
+];
+const FRASE_ABRE = {
+  nome: { ok: ['Meu nome quer dizer', 'Meu nome significa'], deb: ['Diz a tradição que meu nome quer dizer', 'Pela tradição, meu nome significa'] },
+  sob: { ok: ['Meu sobrenome, %S, quer dizer', 'Meu sobrenome, %S, significa'], deb: ['Diz a tradição que %S quer dizer', 'Pela tradição, %S significa'] }
+};
+// significados do dicionário que não servem como frase de inspiração (descrição técnica ou tom triste)
+const FRASE_NOME_NAO = /^(forma |nome criado|ligado a |do santuário|da família|são tiago)/i;
+const FRASE_NOME_CHAVE_NAO = { dolores: 1 };
+const FRASE_SOB_NAO = /^(d[eao]s? [A-ZÀ-Ý]|origem antiga)/; // “de Barbosa”, “da Almeida”: é só o lugar, não um significado
+const FRASE_VERBOS = {
+  mensagem: 'escrevi um recado',
+  memoria: 'contei uma memória',
+  foto: 'compartilhei uma foto',
+  palavra: 'deixei uma palavra na nuvem',
+  retro: 'olhei o ano que passou',
+  quiz: 'joguei o quiz'
+};
+const FRASES = {
+  votos: [
+    ['', 'Renovo meus votos: mais abraço, menos pressa e a família sempre em primeiro lugar.'],
+    ['', 'Neste Natal renovo meus votos: ouvir mais, reclamar menos e chegar perto de quem amo.'],
+    ['', 'Meus votos para {A}: perdoar mais rápido, agradecer mais alto e abraçar por mais tempo.'],
+    ['', 'Renovo o voto de estar presente: à mesa, na conversa e nos dias comuns.'],
+    ['', 'Voto renovado: ser quem dá, primeiro, a palavra de paz.'],
+    ['', 'Que os votos de hoje virem hábito amanhã: um telefonema, um abraço, um perdão.'],
+    ['', 'Renovo meus votos: mais mesa cheia, mais risada e muito menos pressa.'],
+    ['', 'Prometo cuidar de quem está perto e visitar quem está longe. Votos renovados.'],
+    ['M', '{NQ} {M}. Renovo o voto de viver à altura desse nome em {A}.'],
+    ['M', 'Todo nome é um voto de quem nos deu. O meu quer dizer {M}, e eu o renovo hoje.'],
+    ['M', '{NQ} {M}. Que eu renove, em {A}, tudo o que ele promete.'],
+    ['M', 'Renovo meus votos com o nome que carrego: {M}.'],
+    ['M', '{Mc}: é o que meu nome promete. Meu voto é cumprir, abraço por abraço.'],
+    ['M', '{NQ} {M}. Meu voto para {A}: ser assim com quem eu amo.'],
+    ['R', '{SQ} {R}. Renovo o voto de honrar a raiz da família.'],
+    ['R', 'Carrego um sobrenome de raiz: {S}, {R}. Meu voto é levar a família aonde eu for.'],
+    ['R', '{SQ} {R}. Que eu honre essa raiz em cada abraço de {A}.'],
+    ['S', 'Voto de família: cuidar de quem veio antes e de quem vem depois. Sou {S} e levo isso comigo.'],
+    ['M R', '{NQ} {M}. {SQ} {R}. Que {A} honre os dois.'],
+    ['M R', 'Nome e sobrenome são promessas: {M} e {R}. Renovo as duas em {A}.'],
+    ['D', 'Todo rio nasce de muitas nascentes. Renovo o voto de ser nascente de paz na família Del Rio.'],
+    ['D', 'Sou Del Rio: do rio. Renovo o voto de correr junto com a família, sem nunca secar.'],
+    ['D', 'Um Del Rio nunca corre sozinho. Renovo o voto de seguir junto, até o mar.'],
+    ['D', 'Todo rio faz curvas, mas lembra a nascente. Renovo meu voto de voltar sempre à família.'],
+    ['A', 'Meu sobrenome tem água na origem. Renovo o voto de seguir em frente, como todo rio.'],
+    ['T', 'Meu nome tem Natal na história. Todo ano renovo o voto de ser presença.'],
+    ['P', 'Minha palavra para a nuvem foi {P}. É esse o meu voto para {A}.'],
+    ['P', 'Escolhi {P} como palavra da nossa nuvem. Renovo esse voto em cada dia de {A}.'],
+    ['Km', 'Voto de manter: {Km}. O que é bom a gente cuida.'],
+    ['Kc', 'Voto de mudança para {A}: {Kc}.'],
+    ['V', 'Hoje eu {V}. Renovo o voto de estar assim, presente, o ano todo.']
+  ],
+  conf: [
+    ['', 'Confio no que vem: a mesa cheia, a casa aberta e o abraço de quem me ama.'],
+    ['', 'Confiança não é ter certeza do caminho. É ter quem caminhe comigo.'],
+    ['', 'Confio: o que for difícil em {A} a gente atravessa junto.'],
+    ['', 'Que a confiança seja a minha bússola em {A}: um passo de cada vez, com a família no mapa.'],
+    ['', 'Confiar também é um jeito de agradecer. Sigo em frente com o coração em paz.'],
+    ['', 'A gente não controla o ano que vem, mas escolhe com quem atravessa. Confio.'],
+    ['', 'Quem planta confiança colhe família. Eu planto em {A}.'],
+    ['', 'Respiro fundo e confio: tudo o que é bom ainda está por chegar.'],
+    ['M', '{NQ} {M}. Levo esse nome comigo e confio no que vem.'],
+    ['M', '{NQ} {M}. Cada vez que me chamam, lembro de seguir com confiança.'],
+    ['M', 'Todo nome é um começo de história. O meu quer dizer {M}, e eu confio no próximo capítulo.'],
+    ['M', '{NQ} {M}. Com um nome assim, eu confio: {A} vai ser bom.'],
+    ['R', '{SQ} {R}. Venho de uma raiz firme e confio no caminho.'],
+    ['R', 'Sou {S}, {R}. Quem tem raiz confia em seguir em frente.'],
+    ['R', '{SQ} {R}. Quem sabe de onde vem confia mais no aonde vai.'],
+    ['S', 'Sou {S}, e a família me ensinou a confiar mesmo sem ver o fim do caminho.'],
+    ['S', 'Levo meu sobrenome, {S}, como quem leva uma bússola: confio no caminho.'],
+    ['M R', '{NQ} {M}. {SQ} {R}. Com raiz e nome assim, eu confio.'],
+    ['D', 'Todo rio confia no mar antes de vê-lo. Eu confio como Del Rio: seguindo.'],
+    ['D', 'Rio não pergunta se o mar existe: segue. Sou Del Rio e sigo confiando.'],
+    ['D', 'Um Del Rio confia como o rio: seguindo, mesmo sem ver o mar.'],
+    ['D', 'Tem curva, tem pedra, tem queda... e o rio chega. Confio como Del Rio.'],
+    ['A', 'Meu sobrenome tem água na origem: sei seguir mesmo sem ver o mar. Confio.'],
+    ['T', 'Meu nome tem Natal na história, e todo Natal lembra: o melhor ainda vai chegar.'],
+    ['P', 'Minha palavra foi {P}. Levo ela comigo para {A}, com confiança.'],
+    ['P', 'Entre todas as palavras, escolhi {P}. É nela que eu confio para {A}.'],
+    ['Kb', 'O que foi bom: {Kb}. Se foi bom este ano, confio que será em {A}.'],
+    ['V', 'Hoje eu {V}. Estar junto me dá confiança para o que vem.']
+  ],
+  esp: [
+    ['', 'Esperança é plantar no Natal o que a gente quer colher o ano todo.'],
+    ['', 'Tenho esperança: o próximo ano vem com mais abraço, mais notícia boa e mais gente à mesa.'],
+    ['', 'Que {A} chegue devagar, com a casa cheia e o coração leve.'],
+    ['', 'Esperança é acender uma luz e acreditar nela. Acendo a minha neste Natal.'],
+    ['', 'Todo Natal diz a mesma coisa: ainda dá tempo de recomeçar. Eu aceito.'],
+    ['', 'Espero, sem pressa e com fé, os melhores dias da família.'],
+    ['', 'A esperança é a estrela do Natal: aponta o caminho mesmo de longe.'],
+    ['', 'O melhor de {A} ainda não aconteceu. Sigo esperando, de braços abertos.'],
+    ['M', '{NQ} {M}. Que {A} seja um ano à altura desse nome.'],
+    ['M', '{NQ} {M}. Em {A}, abro a porta para tudo o que for bom.'],
+    ['M', 'Todo nome nasce de uma esperança. O meu quer dizer {M}. Que ela se renove em {A}.'],
+    ['M', '{NQ} {M}. É com esperança que levo esse nome para {A}.'],
+    ['R', '{SQ} {R}. Quem tem raiz espera o futuro de braços abertos.'],
+    ['R', '{SQ} {R}. Que a raiz que me trouxe até aqui floresça em {A}.'],
+    ['R', 'Sou {S}: {R}. Que {A} floresça onde a família plantou.'],
+    ['S', 'Sou {S}, e espero o melhor para a família em {A}.'],
+    ['M R', '{NQ} {M}. {SQ} {R}. Dois motivos para esperar {A} com carinho.'],
+    ['D', 'Todo rio espera o mar. Sou Del Rio e espero {A} com a mesma teimosia boa.'],
+    ['D', 'Rio que segue acaba no mar. Sou Del Rio, e a esperança é seguir.'],
+    ['D', 'Todo rio começa como um fio de água. A esperança Del Rio também.'],
+    ['D', 'Chova ou faça sol, o rio segue. A esperança Del Rio também.'],
+    ['A', 'Meu sobrenome tem água na origem, e água sempre dá um jeito de chegar. Esperança!'],
+    ['T', 'Meu nome tem Natal na história. Natal é isto: esperança que nasce de novo.'],
+    ['P', 'A palavra que deixei na nuvem foi {P}. É dela que nasce a minha esperança.'],
+    ['P', 'Deixei {P} na nuvem do Natal, e a esperança já ficou mais perto.'],
+    ['Kb', 'O que foi bom este ano: {Kb}. Espero repetir em {A}.'],
+    ['V', 'Hoje eu {V}. Ver a família junta é o que me dá esperança.']
+  ],
+  grat: [
+    ['', 'Gratidão pela mesa, pela casa cheia e por cada pessoa que veio.'],
+    ['', 'Agradeço o que veio e o que ficou: família, saúde e histórias para contar.'],
+    ['', 'Gratidão é lembrar que o que importa já está aqui: gente que me ama.'],
+    ['', 'Gratidão por quem cozinhou, por quem chegou cedo e por quem veio de longe.'],
+    ['', 'Gratidão: o ano teve altos e baixos, mas teve vocês.'],
+    ['', 'Só tenho a agradecer: pelos que estão e pelos que moram no meu coração.'],
+    ['', 'Agradecer em voz alta é o melhor presente de Natal.'],
+    ['', 'Neste Natal, meu pedido é um só: nunca esquecer de agradecer.'],
+    ['M', '{NQ} {M}. Gratidão por quem me deu esse nome e por quem o diz com carinho.'],
+    ['M', '{NQ} {M}. Agradeço a cada pessoa que me chama por ele.'],
+    ['M', '{Mc}: meu nome diz muito. Gratidão por quem me chama assim, com carinho, nesta família.'],
+    ['M', 'Todo nome é um presente. O meu quer dizer {M}. Gratidão!'],
+    ['R', '{SQ} {R}. Gratidão a quem veio antes de mim e abriu o caminho.'],
+    ['R', 'Gratidão à família {S}, {R}. É por ela que estou aqui, nesta mesa.'],
+    ['R', 'Gratidão pela raiz: {S}, {R}. Sem ela, eu não chegava até esta mesa.'],
+    ['S', 'Sou {S}, e agradeço a cada abraço que a família me deu neste ano.'],
+    ['M R', '{NQ} {M}. {SQ} {R}. Gratidão pelos dois.'],
+    ['D', 'Gratidão ao rio que nos trouxe até aqui. Sou Del Rio e agradeço cada curva.'],
+    ['D', 'Todo rio agradece a nascente. Eu agradeço a quem me trouxe até a família Del Rio.'],
+    ['D', 'Del Rio é o rio que a gente carrega: gratidão por cada nascente que chegou até nós.'],
+    ['A', 'Meu sobrenome tem água na origem. Gratidão por tudo o que corre e chega até a mesa.'],
+    ['T', 'Meu nome tem Natal na história. Gratidão por viver essa data em família.'],
+    ['P', 'Minha palavra foi {P}. E a minha gratidão, essa não cabe em palavra.'],
+    ['P', 'Entre todas as palavras, deixei {P}. Gratidão por dividir a nuvem com vocês.'],
+    ['Kb', 'O que foi bom: {Kb}. Gratidão por cada instante.'],
+    ['V', 'Hoje eu {V}. Gratidão por viver tudo isso com vocês.']
+  ],
+  uniao: [
+    ['', 'Família é o lugar onde a gente chega do jeito que é e sai com o coração cheio.'],
+    ['', 'Nenhuma mesa é grande demais quando tem amor. Cabe mais um.'],
+    ['', 'Juntos a gente aguenta mais, ri mais e lembra melhor.'],
+    ['', 'Que a nossa mesa nunca fique vazia de amor.'],
+    ['', 'Somos muitos, somos diferentes e somos uma família só.'],
+    ['', 'Distância pequena, abraço grande: é assim que a nossa família funciona.'],
+    ['', 'O melhor presente de Natal é estar junto. O resto a gente embrulha depois.'],
+    ['', 'Cada um de nós é um pedaço do mesmo lar.'],
+    ['M', '{NQ} {M}. Mas o que me define mesmo é a família que me acompanha.'],
+    ['M', '{NQ} {M}. Dentro desta família, ele ganha ainda mais sentido.'],
+    ['M', 'Cada nome desta mesa conta uma história. O meu quer dizer {M}. E o seu?'],
+    ['M', 'Na família, cada nome é um tijolo da mesma casa. O meu quer dizer {M}.'],
+    ['R', '{SQ} {R}. A raiz é uma só, e a gente cresce junto.'],
+    ['R', 'Sobrenome é fio que liga a gente: o meu é {S}, {R}.'],
+    ['S', 'Levo o sobrenome {S} com carinho e a família em cada abraço.'],
+    ['M R', '{NQ} {M}. {SQ} {R}. Os dois cabem nesta mesa.'],
+    ['D', 'Todo rio é feito de muitas águas. A família Del Rio também: cada um é uma gota.'],
+    ['D', 'Os rios se encontram no mar, e os Del Rio, na mesa de Natal.'],
+    ['D', 'Um rio sozinho é riacho. Junto, vira mar. Somos Del Rio.'],
+    ['A', 'Meu sobrenome tem água na origem, e água sempre encontra outra água: a gente se junta.'],
+    ['T', 'Meu nome tem Natal na história, e o Natal é sempre melhor com todos juntos.'],
+    ['P', 'Minha palavra foi {P}. Na nuvem, ela ficou ao lado das suas: junto fica mais bonito.'],
+    ['P', 'Na nuvem de palavras da família, a minha foi {P}. E a sua?'],
+    ['Kb', 'O que foi bom: {Kb}. Com essa família, tudo vale mais.'],
+    ['V', 'Hoje eu {V}. É bom ter com quem dividir.']
+  ]
+};
+/* ======================================================================
    Natal Del Rio — aplicação (celular, TV, impressão e álbum)
    Sem dependências além do gerador de QR (MIT) embutido acima.
    ====================================================================== */
 (function () {
 'use strict';
-const VERSAO = '1.3.1';
+const VERSAO = '1.4.0';
 const ANO = 2026;
 const TAG = '#NatalDelRio2026';
 const LEGENDA = '¡Feliz Navidad! 🎄 Natal da família Del Rio ' + ANO + ' ' + TAG;
@@ -2106,13 +2310,22 @@ function desenharCartao(cv, o) {
   x.fillStyle = E.tinta; x.font = '900 ' + (story ? 96 : 80) + 'px Fraunces, Georgia, serif'; x.fillText('Natal Del Rio', W / 2, L.titulo);
   x.fillStyle = E.sub; x.font = '800 ' + (story ? 36 : 32) + 'px Nunito, Arial, sans-serif'; x.fillText('Família Del Rio & agregados · ' + ANO, W / 2, L.sub);
   // mensagem
-  x.font = 'italic 800 ' + L.msgFonte + 'px Fraunces, Georgia, serif';
-  const linhas = o.texto ? quebrar(x, o.texto, 900, L.msgMax) : [];
+  let fs = L.msgFonte, linhas = [];
+  if (o.texto) { // encolhe a letra (até 72%) para a frase caber inteira; só corta com "…" se mesmo assim passar
+    for (;;) {
+      x.font = 'italic 800 ' + fs + 'px Fraunces, Georgia, serif';
+      linhas = quebrar(x, o.texto, 900, 99);
+      if (linhas.length <= L.msgMax || fs <= L.msgFonte * 0.72) break;
+      fs -= 2;
+    }
+    if (linhas.length > L.msgMax) linhas = quebrar(x, o.texto, 900, L.msgMax);
+  }
+  const lh = Math.round(fs * L.msgLh / L.msgFonte);
   const ultimaBase = L.nome - (story ? 105 : 82);
-  const primeiraBase = ultimaBase - (linhas.length - 1) * L.msgLh;
+  const primeiraBase = ultimaBase - (linhas.length - 1) * lh;
   x.fillStyle = E.tinta;
-  linhas.forEach((l, i) => x.fillText(l, W / 2, primeiraBase + i * L.msgLh));
-  const baseCentro = (linhas.length ? primeiraBase - L.msgFonte : ultimaBase) - L.gap;
+  linhas.forEach((l, i) => x.fillText(l, W / 2, primeiraBase + i * lh));
+  const baseCentro = (linhas.length ? primeiraBase - fs : ultimaBase) - L.gap;
   const alt = baseCentro - L.topoFoto;
   const meio = L.topoFoto + alt / 2;
   if (o.foto && alt > 120) {
@@ -2277,7 +2490,7 @@ function qrSVG(texto, cor) {
    CELULAR
    ====================================================================== */
 const ICONE_CAM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="4"/></svg>';
-const CARTAO = { estilo: 'rojo', formato: 'story', texto: '', foto: null, legenda: '', arquivo: null, timer: 0, editado: false };
+const CARTAO = { estilo: 'rojo', formato: 'story', texto: '', foto: null, legenda: '', arquivo: null, timer: 0, editado: false, tom: '', auto: false, vistas: [] };
 
 function iniciarCelular() {
   document.body.classList.add('modo-cel');
@@ -2355,14 +2568,15 @@ function iniciarCelular() {
   restaurarAvatarEu();
   if (S.eu) mostrarPerfil(); else $('#entrar').hidden = false;
   if (S.be.tipo === 'local') $('#banner-demo').hidden = false;
-  S.ouvintes.push(atualizarStatus, renderMural, renderNuvemCel, renderRetro);
+  S.ouvintes.push(atualizarStatus, renderMural, renderNuvemCel, renderRetro, frasePosSync);
   atualizarStatus();
   renderMural();
   renderNuvemCel();
   renderRetro();
   iniciarSync(5000);
   setInterval(() => { renderMural(); renderRetro(true); }, 60000);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { renderCartao(); renderMural(true); renderNuvemCel(true); });
+  window.addEventListener('resize', ajustarAltura);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { ajustarAltura(); renderCartao(); renderMural(true); renderNuvemCel(true); });
 }
 function rolarCarrossel(dir) {
   const c = $('#r-trad');
@@ -2441,8 +2655,8 @@ function mostrarPerfil() {
   $('#p-emoji').textContent = '';
   $('#p-emoji').append(elAvatar(S.eu));
   blocoOrigem($('#p-origem'), S.eu.nome, S.eu.sobrenome, true);
-  if (!CARTAO.editado) $('#c-texto').value = textoPadraoCartao();
-  renderCartao();
+  if (!CARTAO.editado) novaFrase(CARTAO.tom || tomPadrao(), true);
+  else renderCartao();
 }
 function editarPerfil() {
   $('#perfil').hidden = true;
@@ -2844,6 +3058,120 @@ async function cartaoDoPost(p) {
 
 /* cartão */
 function textoPadraoCartao() { return 'Que a nossa mesa nunca fique vazia de amor. Feliz Natal!'; }
+
+/* frases de inspiração: motor offline (modelos em 4-frases.js). Usa o significado do nome, o do sobrenome e o que a pessoa fez na festa */
+const LIM_FRASE = 112; // a letra do cartão encolhe um pouco acima disso; o campo aceita 140
+function notaLimpa(t) { // texto que a pessoa escreveu na retrospectiva, pronto para ir entre aspas
+  let x = String(t || '').replace(/\s+/g, ' ').trim();
+  if (/:$/.test(x)) return ''; // deixou só o começo sugerido ("Uma conquista da família:")
+  x = x.replace(/[\s.!?…;,]+$/, '');
+  return x.length < 4 || x.length > 36 || temPalavrao(x) ? '' : x;
+}
+function contextoFrase() {
+  const c = { A: String(ANO + 1), tem: {}, v: {}, nomeDeb: false, sobDeb: false, srot: '', dr: false };
+  const eu = S.eu;
+  if (!eu) return c;
+  const n = nomeDe(eu.nome);
+  const m = n && n.sig ? sigCurto(n) : '';
+  if (m.length >= 3 && !FRASE_NOME_NAO.test(m) && !FRASE_NOME_CHAVE_NAO[chave(n.rot)]) {
+    c.tem.M = true; c.v.M = '“' + m + '”'; c.v.Mc = '“' + cap1(m) + '”';
+    c.nomeDeb = n.marcas.indexOf('d') >= 0;
+  }
+  if (n && n.sig && n.marcas.indexOf('n') >= 0) c.tem.T = true;
+  const sob = String(eu.sobrenome || '').replace(/\s+/g, ' ').trim();
+  const o = sob ? origemPrincipal(sob) : null;
+  c.dr = !!sob && ehDelRio(sob);
+  if (o && o.curto && !FRASE_SOB_NAO.test(o.curto)) {
+    c.tem.R = true; c.v.R = '“' + o.curto + '”'; c.srot = o.rot; c.sobDeb = o.marcas.indexOf('d') >= 0;
+  }
+  if (sob) { c.tem.S = true; c.v.S = o ? o.rot : sob.split(' ').pop(); }
+  c.tem.D = c.dr;
+  c.tem.A = !c.dr && !!o && o.marcas.indexOf('a') >= 0;
+  if (eu.id != null) { // o que a pessoa já fez na festa (visiveis() vem do mais novo para o mais antigo)
+    const meus = visiveis().filter((p) => p.pessoa_id === eu.id);
+    const pal = meus.find((p) => p.tipo === 'palavra' && p.texto && p.texto.trim().length <= 24 && !temPalavrao(p.texto));
+    if (pal) { c.tem.P = true; c.v.P = '“' + cap1(pal.texto.trim()) + '”'; }
+    [['bom', 'Kb'], ['manter', 'Km'], ['mudar', 'Kc']].forEach((a) => {
+      const p = meus.find((q) => q.tipo === 'retro_' + a[0] && notaLimpa(q.texto));
+      if (p) { c.tem[a[1]] = true; c.v[a[1]] = '“' + notaLimpa(p.texto) + '”'; }
+    });
+    const feitos = [];
+    meus.forEach((p) => { const k = /^retro_/.test(p.tipo) ? 'retro' : p.tipo; if (FRASE_VERBOS[k] && feitos.indexOf(k) < 0) feitos.push(k); });
+    if (feitos.length) { c.tem.V = true; c.v.V = feitos.slice(0, 2).map((k) => FRASE_VERBOS[k]).join(' e '); }
+  }
+  return c;
+}
+function preencherFrase(modelo, c, rnd) {
+  const pick = (a) => a[Math.floor(rnd() * a.length)];
+  let falta = false;
+  const t = modelo.replace(/\{(\w+)\}/g, (m, k) => {
+    let v;
+    if (k === 'A') v = c.A;
+    else if (k === 'NQ') v = pick(FRASE_ABRE.nome[c.nomeDeb ? 'deb' : 'ok']);
+    else if (k === 'SQ') v = pick(FRASE_ABRE.sob[c.sobDeb ? 'deb' : 'ok']).replace('%S', c.srot);
+    else v = c.v[k];
+    if (v == null) { falta = true; return m; }
+    return v;
+  });
+  if (falta) return '';
+  return t.replace(/([?!]”)[,;]/g, '$1').replace(/([?!]”)\./g, '$1').replace(/\s{2,}/g, ' ').trim(); // “…?”. vira “…?”
+}
+// devolve { id, texto }. "vistas" = ids que a pessoa acabou de ver (evita repetir). "rnd" e "ctx" só mudam nos testes
+function gerarFrase(tom, rnd, vistas, ctx) {
+  rnd = rnd || Math.random;
+  const c = ctx || contextoFrase();
+  const cands = [];
+  (FRASES[tom] || FRASES.uniao).forEach((m, i) => {
+    const cod = m[0] ? m[0].split(' ') : [];
+    if (!cod.every((k) => c.tem[k])) return;
+    if (cod.indexOf('M') >= 0 && c.nomeDeb && m[1].indexOf('{NQ}') < 0) return; // origem debatida: só com "diz a tradição"
+    if (cod.indexOf('R') >= 0 && c.sobDeb && m[1].indexOf('{SQ}') < 0) return;
+    const texto = preencherFrase(m[1], c, rnd);
+    if (!texto || texto.length > LIM_FRASE) return;
+    cands.push({ id: tom + i, texto, peso: cod.some((k) => k === 'M' || k.charAt(0) === 'K' || k === 'P' || k === 'V') ? 5 : cod.length ? 3 : 1 }); // nome e histórico da pessoa saem mais; frase genérica só quando não há dado
+  });
+  if (!cands.length) return { id: 'base', texto: 'Que a nossa mesa nunca fique vazia de amor.' };
+  let pool = cands.filter((x) => !vistas || vistas.indexOf(x.id) < 0);
+  if (!pool.length) pool = cands;
+  let r = rnd() * pool.reduce((t, x) => t + x.peso, 0), esc = pool[pool.length - 1];
+  for (let i = 0; i < pool.length; i++) { r -= pool[i].peso; if (r < 0) { esc = pool[i]; break; } }
+  return esc;
+}
+function tomPadrao() { // cada pessoa começa num tema diferente (sempre o mesmo para o mesmo nome)
+  const eu = S.eu;
+  const k = chave(eu ? eu.nome + eu.sobrenome : 'natal');
+  let x = 0;
+  for (let i = 0; i < k.length; i++) x = (x * 31 + k.charCodeAt(i)) >>> 0;
+  return FRASE_TONS[x % FRASE_TONS.length].k;
+}
+function ajustarAltura() { // o campo cresce até mostrar a frase inteira (celular estreito quebra em mais linhas)
+  const t = $('#c-texto');
+  t.style.height = 'auto';
+  if (t.scrollHeight > 0) t.style.height = (t.scrollHeight + (t.offsetHeight - t.clientHeight)) + 'px';
+}
+function atualizarContador() { $('#c-cont').textContent = $('#c-texto').value.length + '/140'; ajustarAltura(); }
+function marcarTom(k) { $$('#c-tons button').forEach((b) => b.setAttribute('aria-pressed', b.getAttribute('data-v') === k ? 'true' : 'false')); }
+function novaFrase(tom, auto) {
+  CARTAO.tom = tom || CARTAO.tom || tomPadrao();
+  const f = gerarFrase(CARTAO.tom, null, CARTAO.vistas);
+  CARTAO.vistas.push(f.id);
+  if (CARTAO.vistas.length > 8) CARTAO.vistas.shift();
+  CARTAO.auto = !!auto; // true = frase de entrada, que ainda pode ser refeita quando o histórico chegar
+  CARTAO.editado = false;
+  $('#c-texto').value = f.texto;
+  atualizarContador();
+  marcarTom(CARTAO.tom);
+  renderCartao();
+}
+function frasePosSync(ev) { // a pessoa voltou à festa: o histórico dela chegou depois da primeira frase
+  if (!ev.inicial || !CARTAO.auto || CARTAO.editado || !S.eu) return;
+  const c = contextoFrase();
+  if (c.tem.P || c.tem.Kb || c.tem.Km || c.tem.Kc || c.tem.V) novaFrase(CARTAO.tom, true);
+}
+function legendaCompleta() { // frase do cartão + legenda padrão: pronto para colar no Instagram e no WhatsApp
+  const t = $('#c-texto').value.trim();
+  return (t ? t + '\n\n' : '') + LEGENDA;
+}
 function irCartao() { setTimeout(() => $('#cartao').scrollIntoView({ behavior: reduzido ? 'auto' : 'smooth' }), 80); }
 function usarFotoNoCartao(img, legenda) {
   CARTAO.foto = img;
@@ -2864,9 +3192,13 @@ function iniciarCartao() {
   seg('c-formato', 'formato');
   const ta = $('#c-texto');
   ta.value = textoPadraoCartao();
-  const cont = () => { $('#c-cont').textContent = ta.value.length + '/140'; };
-  cont();
-  ta.addEventListener('input', () => { CARTAO.editado = true; cont(); renderCartao(); });
+  atualizarContador();
+  ta.addEventListener('input', () => { CARTAO.editado = true; CARTAO.auto = false; marcarTom(''); atualizarContador(); renderCartao(); });
+  $('#c-tons').addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (b) novaFrase(b.getAttribute('data-v'), false);
+  });
+  $('#c-outra').onclick = () => novaFrase(CARTAO.tom || tomPadrao(), false);
   $('#c-foto-b').onclick = () => $('#c-foto').click();
   $('#c-foto-x').onclick = () => { CARTAO.foto = null; CARTAO.legenda = ''; $('#c-foto-x').hidden = true; $('#c-foto-b').textContent = 'Colocar foto'; renderCartao(); };
   $('#c-foto').onchange = async () => {
@@ -2877,7 +3209,7 @@ function iniciarCartao() {
   };
   $('#c-compartilhar').onclick = compartilharCartao;
   $('#c-baixar').onclick = () => { if (CARTAO.arquivo && baixar(CARTAO.arquivo)) aviso('Imagem salva. Agora poste pela galeria.'); };
-  $('#c-legenda').onclick = () => copiar(LEGENDA);
+  $('#c-legenda').onclick = () => copiar(legendaCompleta());
   renderCartao();
 }
 function renderCartao() {
@@ -3861,7 +4193,7 @@ function partida() {
   else if (MODO === 'album') { if (!S.be) S.be = new Local(); iniciarAlbum(); }
   else iniciarCelular();
 }
-window.NATAL = { S, origens, nomeDe, traducaoLivre, codificar, decodificar, palavras, versao: VERSAO, foto: { lerOrientacaoExif, reduzir, orientacaoAutomatica, prepararFoto, carregarImagem, prepararAvatar } }; // para testes
+window.NATAL = { S, origens, nomeDe, traducaoLivre, frase: { gerar: gerarFrase, contexto: contextoFrase, tons: FRASE_TONS, modelos: FRASES, lim: LIM_FRASE, nova: novaFrase, quebrar }, codificar, decodificar, palavras, versao: VERSAO, foto: { lerOrientacaoExif, reduzir, orientacaoAutomatica, prepararFoto, carregarImagem, prepararAvatar } }; // para testes
 partida();
 })();
 </script>
