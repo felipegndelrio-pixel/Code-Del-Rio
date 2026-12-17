@@ -1,6 +1,6 @@
 # Natal Del Rio 2026 — guia rápido
 
-Uma página só (`index.html`). Cada pessoa escaneia o QR code, digita nome e sobrenome e já vê a origem do sobrenome. Se quiser, põe uma **foto de perfil**: ela vira a bola dela na árvore da TV e aparece no cartão. Daí manda foto, recado, palavra para a nuvem, responde a **retrospectiva** (o que foi bom, o que manter, o que mudar) e joga o **Quiz de Natal** (10 perguntas fáceis, para criança e avô). Tudo aparece na TV na hora. O cartão pronto vai para o Instagram e o WhatsApp, já com uma **frase de inspiração** feita para a pessoa (renovar votos, confiança, esperança, gratidão ou união), a partir do significado do nome, do sobrenome e do que ela fez na festa.
+Uma página só (`index.html`). Cada pessoa escaneia o QR code, digita nome e sobrenome e já vê a origem do sobrenome. Se quiser, põe uma **foto de perfil**: ela vira a bola dela na árvore da TV e aparece no cartão. Daí manda foto, recado, palavra para a nuvem, responde a **retrospectiva** (o que foi bom, o que manter, o que mudar) e joga o **Quiz de Natal** (10 perguntas fáceis, para criança e avô). Tudo aparece na TV na hora. O cartão pronto vai para o Instagram e o WhatsApp, já com uma **frase de inspiração** feita para a pessoa (renovar votos, confiança, esperança, gratidão ou união), a partir do significado do nome, do sobrenome e do que ela fez na festa. O cartão pode ser **para alguém** (vovó, tio, um amigo) e pode trazer o **“Feliz Natal” na língua da família**. Na TV e no celular, um **Papai Noel animado** comemora cada pessoa que chega, com **sininhos**.
 
 **Tempo total de preparo:** cerca de 30 minutos, uma vez.
 
@@ -72,18 +72,27 @@ Quem abrir o endereço **sem** o QR cai no modo demonstração e não vê nada d
 | ← → | troca de cena |
 | P | pausa as cenas |
 | M | moderação (pede o PIN) |
-| S | liga/desliga o som |
+| S | liga/desliga o som (sininhos) |
+| − / + | diminui/aumenta a imagem, se a TV cortar as bordas (0 volta ao normal) |
+| N | o Papai Noel passa de trenó agora |
 | F | tela cheia |
 | K | configuração |
 | C | testa a celebração da meia-noite |
 | H | ajuda |
 
-À meia-noite do dia 25, a TV faz a contagem, solta confete e toca "Noite Feliz" em sinos.
+À meia-noite do dia 25, a TV faz a contagem, solta confete, toca "Noite Feliz" em sinos e o Papai Noel comemora.
+
+**Som:** os sininhos são gerados pela própria página (não há arquivo de áudio). O navegador só libera o som depois de um clique: é para isso que existe o botão **Começar a festa na TV**.
+
+**A TV cortou as bordas?** Algumas TVs "comem" a beirada da imagem. Aperte **−** até tudo aparecer. A escolha fica salva nesse notebook. A página se ajusta sozinha a qualquer resolução (testada de 960×540 a 3840×2160).
 
 ### Como a TV funciona ao vivo
 
 - **A árvore fica sempre na tela** (à esquerda), com uma bola por pessoa e o **nome** embaixo. Quem pôs foto de perfil tem a **foto dentro da bola** (anel dourado para os Del Rio); quem não pôs fica com o enfeite escolhido (emoji). Quem entra ganha o enfeite na hora, com o nome em destaque por alguns segundos.
-- **O QR e os contadores** (pessoas, fotos, recados, palavras) ficam sempre à direita.
+- **Papai Noel animado** no canto de baixo, à esquerda. A cada pessoa que entra, ele vibra, toca os sininhos e o balão diz "Ana chegou!". Se várias entram juntas, vira um aviso só ("Caio, Bia e mais 2 chegaram!").
+- **Presentes embaixo da árvore:** começam com 3 e ganham mais um a cada 2 envios, até 12. Cheio, um presente pula a cada envio novo.
+- **Trenó:** de tempos em tempos (ou com a tecla **N**), o Papai Noel cruza o céu da TV com guizos.
+- **O QR e os contadores** (pessoas, fotos, recados, palavras) ficam sempre à direita. O QR ganhou um gorro de Papai Noel ao lado, sem cobrir o código (leitura testada).
 - **No meio, as cenas se alternam:** fotos, nuvem de palavras, recados, retrospectiva, nomes, quiz, raízes e curiosidades da Espanha.
 - **Tudo que chega pula para a tela:** palavra nova → cena da nuvem, com a palavra destacada; resposta da retrospectiva → cena da retrospectiva; foto, recado, memória e pessoa nova → aviso grande no meio; quiz → placar.
 - A TV consulta o banco a cada **2 segundos**; os celulares, a cada 5.
@@ -116,6 +125,10 @@ Faça com **um iPhone e um Android**:
 - [ ] Compartilhar o cartão no Instagram Stories
 - [ ] Compartilhar o cartão no Status do WhatsApp
 - [ ] Ocultar um envio na TV (tecla **M** + PIN)
+- [ ] Ver o Papai Noel vibrar na TV e o balão "Fulano chegou!" quando alguém entra; ouvir os sininhos
+- [ ] No celular, tocar no Papai Noel do topo (ele vibra)
+- [ ] No cartão, testar **Para alguém** e o **“Feliz Natal” na língua da sua família** (ligar e desligar)
+- [ ] Ver se a TV mostra as bordas inteiras (se cortar: tecla **−**)
 
 Se o menu de compartilhar não mostrar o Instagram, use **Baixar imagem** e poste pela galeria. No iPhone antigo, a imagem abre numa tela: toque e segure → **Salvar nas Fotos**.
 
@@ -133,6 +146,8 @@ A página foi feita para funcionar do iPhone 6 ao mais recente e de Androids de 
 | Android | 7.0 em diante (Chrome 70+), Samsung Internet, Chrome atual | Meta. Testado no motor Chromium 70. |
 | Mais antigo que isso | Android 6 ou iOS 11 e abaixo | Deve abrir, com visual simplificado. Não garantido. |
 
+**Smart TV sem notebook:** o caminho recomendado continua sendo o notebook no HDMI. O navegador da própria TV deve abrir a página se o motor dele for Chromium 55 ou mais novo (em geral, Samsung de 2018 em diante e LG de 2020 em diante). **Isso não foi testado em TV real:** teste antes do dia 24. Em TV mais antiga, a página mostra um aviso pedindo o notebook no HDMI.
+
 **O que a página faz sozinha nos aparelhos antigos**
 
 - **Foto de câmera girada:** celular antigo desenha a foto deitada. A página lê a orientação da foto e endireita antes de enviar.
@@ -147,6 +162,7 @@ A página foi feita para funcionar do iPhone 6 ao mais recente e de Androids de 
 - Larguras de 320 a 600 px sem corte nem rolagem lateral.
 - Celular com processador 6× mais lento (simulado): sem erro, a entrada na festa leva 2 a 3 s.
 - Salvar imagem em iPhone, Instagram embutido e Android: fluxo correto.
+- v1.5: Papai Noel, presentes, trenó, balão de chegada, cartão "Para alguém" e saudação na língua da família testados também no motor Chromium 70, sem erro. O QR com gorro foi lido por um leitor de QR na TV e no cartão impresso.
 
 **Não verificado: confira no ensaio do dia 24**
 
@@ -189,6 +205,9 @@ A página foi feita para funcionar do iPhone 6 ao mais recente e de Androids de 
   `sobrenome|código do país|tradução curta|texto|marcas`
   - Marcas: `a` = de água, `n` = de Natal, `d` = origem debatida.
 - **Frases de inspiração do cartão:** não vêm de internet nem de inteligência artificial. São 137 modelos escritos para a festa (5 temas), preenchidos no próprio celular com o significado do nome e do sobrenome (dos dicionários acima) e com o que a pessoa fez na festa (palavra da nuvem, respostas da retrospectiva, recado, foto, quiz). Quando a origem do nome ou do sobrenome é **debatida**, a frase diz “segundo a tradição…”. Para mudar ou acrescentar frases, procure `FRASES` no `index.html`.
+- **Cartão “Para alguém”:** a pessoa escreve o nome de quem vai receber (ex.: "vovó Carmen") e, se quiser, o sobrenome. A frase passa a falar com essa pessoa, com o significado do nome dela (37 modelos próprios, `FRASES_PARA`). O cartão mostra "Para vovó Carmen" e é assinado por quem enviou.
+- **“Feliz Natal” na língua da família (só no cartão):** 44 línguas. Liga sozinho **só** quando o sobrenome está no dicionário da festa (ex.: Rossi → "Buon Natale!"). Quando há apenas uma pista pelo formato do sobrenome, a página sugere a língua, mas deixa **desligado**. Sobrenome desconhecido: a pessoa escolhe a língua na lista ou deixa sem. Dá para desligar a qualquer momento. A TV e o título continuam só Del Rio ("¡Feliz Navidad!").
+- **Traduções do “Feliz Natal”:** a validar com quem fala cada língua antes da festa. Em hebraico, "Chag Sameach!" quer dizer "boas festas" (é o cumprimento usual).
 
 ---
 
@@ -207,5 +226,8 @@ A página foi feita para funcionar do iPhone 6 ao mais recente e de Androids de 
 | A foto sai deitada | Atualize a página e mande de novo. Se repetir, avise: é a rotação da câmera daquele aparelho. |
 | O botão de baixar não baixa (iPhone) | É o esperado. Toque e segure na imagem que abriu e escolha **Salvar nas Fotos**. |
 | O QR não lê de longe | Aproxime o celular ou use o QR impresso |
+| A TV corta as bordas da imagem | Aperte **−** até tudo aparecer (**+** aumenta, **0** volta ao normal). Fica salvo nesse notebook. |
+| Não sai som na TV | Clique em **Começar a festa na TV** (o navegador só libera o som depois de um clique). Confira a tecla **S** e o volume do notebook e da TV. |
+| O cartão saiu com a língua errada | No cartão, troque a língua na lista ou desmarque **“Feliz Natal” na língua da sua família**. |
 
-Versão 1.4.0 · Natal 2026
+Versão 1.5.0 · Natal 2026

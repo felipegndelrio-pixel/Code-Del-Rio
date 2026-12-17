@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23aa151b'/%3E%3Cpolygon fill='%23f1bf00' points='50,10 61.5,22.3 78.3,21.7 77.7,38.5 90,50 77.7,61.5 78.3,78.3 61.5,77.7 50,90 38.5,77.7 21.7,78.3 22.3,61.5 10,50 22.3,38.5 21.7,21.7 38.5,22.3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;0,9..144,900;1,9..144,600;1,9..144,800&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;0,9..144,900;1,9..144,600;1,9..144,800&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --noche:#16070b;--vino:#3a0c14;--vino2:#52121c;--rojo:#aa151b;--rojo2:#d42a35;--rojoclaro:#ff6b6b;
@@ -22,6 +22,7 @@
   --linha:rgba(241,191,0,.24);--card:rgba(255,244,224,.06);--card2:rgba(255,244,224,.1);
   --fd:'Fraunces',Georgia,'Times New Roman',serif;
   --fb:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --fs:'Dancing Script',Georgia,'Times New Roman',serif;
   --azulejo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23f1bf00' stroke-opacity='.1' stroke-width='1.3'%3E%3Crect x='22' y='22' width='28' height='28'/%3E%3Crect x='22' y='22' width='28' height='28' transform='rotate(45 36 36)'/%3E%3Cpath d='M0 36h9M63 36h9M36 0v9M36 63v9'/%3E%3Ccircle cx='0' cy='0' r='6'/%3E%3Ccircle cx='72' cy='0' r='6'/%3E%3Ccircle cx='0' cy='72' r='6'/%3E%3Ccircle cx='72' cy='72' r='6'/%3E%3C/g%3E%3C/svg%3E");
 }
 *{box-sizing:border-box;min-width:0}
@@ -45,12 +46,51 @@ img{max-width:100%;display:block}
 /* ---------- Celular ---------- */
 #cel{max-width:640px;margin:0 auto;padding:0 16px 110px;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 .faixa{height:8px;background:linear-gradient(var(--rojo) 0 25%,var(--gualda) 25% 75%,var(--rojo) 75%);margin:0 -16px}
-.hero{text-align:center;padding:26px 4px 18px;padding-top:calc(26px + env(safe-area-inset-top))}
-.hero .estrela{width:92px;height:92px;margin:0 auto 8px;filter:drop-shadow(0 0 18px rgba(241,191,0,.55));animation:brilho 4s ease-in-out infinite}
+.hero{position:relative;text-align:center;padding:26px 4px 18px;padding-top:calc(26px + env(safe-area-inset-top))}
+.hero-cena{display:flex;align-items:flex-end;justify-content:center;gap:12px;margin:0 auto 8px}
+.hero .estrela{width:92px;height:92px;flex:none;filter:drop-shadow(0 0 18px rgba(241,191,0,.55));animation:brilho 4s ease-in-out infinite}
 @keyframes brilho{50%{filter:drop-shadow(0 0 30px rgba(241,191,0,.9));transform:rotate(22.5deg) scale(1.04)}}
-.hero .sobre{font:italic 800 26px/1.1 var(--fd);color:var(--gualda);margin:0}
+.pres-mini{display:block;width:70px;height:64px;flex:none;margin-bottom:2px}
+.pres-mini svg{display:block;width:100%;height:100%;overflow:visible}
+.noel-cel{position:relative;display:block;width:88px;height:106px;flex:none;padding:0;border:0;background:none;color:inherit;margin-bottom:-4px}
+.noel-cel .noel{width:100%;height:100%;filter:drop-shadow(0 8px 12px rgba(0,0,0,.4))}
+.noel-cel .balao{right:58px;bottom:84px}
+.som{position:absolute;top:10px;top:calc(10px + env(safe-area-inset-top));right:0;width:46px;height:46px;border-radius:50%;border:1px solid var(--linha);background:var(--card);font-size:21px;line-height:1;padding:0;display:grid;place-items:center}
+.som[aria-pressed=false]{opacity:.6}
+.hero .sobre{font:700 40px/1.05 var(--fs);color:var(--gualda);margin:0}
 .hero h1{font:900 52px/1 var(--fd);margin:6px 0 8px;letter-spacing:-.5px}
-.hero h1 em{font-style:italic;color:var(--gualda)}
+.hero h1 em{font-family:var(--fs);font-style:normal;font-weight:700;font-size:1.1em;letter-spacing:0;color:var(--gualda)}
+
+/* ---------- Papai Noel (SVG feito à mão; partes animadas giram em pivôs próprios) ---------- */
+.noel{display:block;overflow:visible}
+.noel .respira{animation:n-respira 2.8s ease-in-out infinite}
+@keyframes n-respira{50%{transform:translateY(-3px) scale(1.012,.994)}}
+.noel .braco{animation:n-acena 4.4s ease-in-out infinite}
+@keyframes n-acena{0%,56%,100%{transform:rotate(0)}8%,24%,40%{transform:rotate(-18deg)}16%,32%,48%{transform:rotate(10deg)}}
+.noel .olhos{animation:n-pisca 5.2s infinite}
+@keyframes n-pisca{0%,45%,49%,100%{transform:scaleY(1)}47%{transform:scaleY(.08)}}
+.noel .gorro{animation:n-gorro 3.6s ease-in-out infinite}
+@keyframes n-gorro{50%{transform:rotate(-3.5deg)}}
+.noel.festa .vibra{animation:n-vibra .13s linear infinite}
+@keyframes n-vibra{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(-2.5px,-1px) rotate(-2.2deg)}50%{transform:translate(2.5px,0) rotate(1.8deg)}75%{transform:translate(-1px,1px) rotate(-1deg)}}
+.noel.festa .braco{animation:n-acena2 .42s ease-in-out infinite alternate}
+@keyframes n-acena2{from{transform:rotate(-24deg)}to{transform:rotate(14deg)}}
+.noel.festa .boca{animation:n-fala .2s ease-in-out infinite alternate}
+@keyframes n-fala{to{transform:scaleY(1.8)}}
+.noel.festa .gorro{animation:n-gorro2 .3s ease-in-out infinite alternate}
+@keyframes n-gorro2{from{transform:rotate(-6deg)}to{transform:rotate(4deg)}}
+.balao{position:absolute;z-index:3;padding:8px 14px;border-radius:16px 16px 4px 16px;background:#fffaf0;color:#a3121a;font:700 22px/1 var(--fs);white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.35);animation:pop .35s cubic-bezier(.3,1.4,.5,1) both;pointer-events:none}
+/* comemoração no celular, quando a pessoa entra */
+.festa-cel{position:fixed;top:0;right:0;bottom:0;left:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden;background:radial-gradient(90% 60% at 50% 100%,rgba(170,21,27,.75),rgba(22,7,11,.82));animation:fade .3s both;cursor:pointer}
+.festa-cel.sai{animation:somir .35s both}
+@keyframes somir{to{opacity:0}}
+.festa-cel canvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
+.festa-cel .noel{position:relative;width:76vw;max-width:300px;height:91.2vw;max-height:360px;margin-bottom:-8px;animation:n-sobe .8s cubic-bezier(.3,1.35,.5,1) both;filter:drop-shadow(0 -6px 30px rgba(241,191,0,.35))}
+@keyframes n-sobe{from{transform:translateY(105%)}}
+.festa-cel .balao2{position:relative;max-width:88vw;margin:0 18px 16px;padding:16px 22px 14px;border-radius:24px;background:#fffaf0;color:#2a0a0e;text-align:center;font:900 21px/1.25 var(--fb);box-shadow:0 16px 40px rgba(0,0,0,.45);animation:pop .5s .5s cubic-bezier(.3,1.4,.5,1) both}
+.festa-cel .balao2 b{display:block;font:700 46px/1 var(--fs);color:var(--rojo);margin-bottom:6px}
+.festa-cel .balao2 small{display:block;margin-top:6px;font:800 16px/1.3 var(--fb);color:#7a0f15}
+.festa-cel .balao2::after{content:"";position:absolute;left:50%;bottom:-14px;margin-left:-14px;border:14px solid transparent;border-bottom:0;border-top-color:#fffaf0}
 .hero .sub{margin:0;color:var(--suave);font-weight:800}
 .hero .lema{margin:12px auto 0;max-width:30ch;color:var(--suave);font:italic 600 18px/1.35 var(--fd)}
 .status{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:6px 14px;border-radius:99px;background:var(--card);border:1px solid var(--linha);font-size:14px;font-weight:800;color:var(--suave)}
@@ -178,6 +218,13 @@ input:focus,textarea:focus{border-color:var(--gualda);outline:none}
 .outra{width:100%;margin-top:10px;min-height:48px;font-size:16px;padding:10px 18px}
 .outra svg{width:20px;height:20px}
 .dica-frase{margin:8px 0 14px;line-height:1.35}
+#c-dest{margin:2px 0 6px}
+.chk{display:flex;align-items:flex-start;gap:12px;margin:16px 0 0;font-weight:800;cursor:pointer;line-height:1.3}
+.chk input{width:26px;height:26px;margin:0;flex:none;accent-color:#f1bf00}
+select{display:block;width:100%;margin-top:6px;padding:12px 14px;min-height:50px;font-size:17px;border-radius:14px;border:2px solid rgba(255,244,224,.2);background:#2a0a0e;color:var(--crema)}
+select:focus{border-color:var(--gualda);outline:none}
+.lingua-box{margin:8px 0 4px 38px}
+.lingua-box .mini{display:block;margin-top:6px;line-height:1.35}
 .passos{margin:12px 0 0;padding:12px 14px 12px 36px;border-radius:14px;background:var(--card);color:var(--suave);font-size:15px}
 .passos li+li{margin-top:4px}
 
@@ -262,7 +309,7 @@ input:focus,textarea:focus{border-color:var(--gualda);outline:none}
 /* ---------- Modo TV (palco fixo 1920x1080, escalado) ---------- */
 body.modo-tv{overflow:hidden;background:#000;cursor:default}
 body.modo-tv .fundo,body.modo-tv #neve{display:none}
-#tv{position:fixed;top:0;right:0;bottom:0;left:0;background:#000}
+#tv{position:fixed;top:0;right:0;bottom:0;left:0;background:var(--azulejo),var(--noche)}
 .palco{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;overflow:hidden;color:var(--crema);font-family:var(--fb);
   background:radial-gradient(70% 60% at 30% 0%,rgba(170,21,27,.6),rgba(170,21,27,0) 65%),radial-gradient(60% 60% at 100% 100%,rgba(31,90,67,.45),rgba(31,90,67,0) 70%),var(--azulejo),var(--noche)}
 #tv-neve{position:absolute;top:0;right:0;bottom:0;left:0;width:1920px;height:1080px;pointer-events:none;z-index:5}
@@ -270,8 +317,9 @@ body.modo-tv .fundo,body.modo-tv #neve{display:none}
 .tv-top{position:absolute;left:56px;right:56px;top:34px;height:104px;display:flex;align-items:center;gap:22px;z-index:6}
 .tv-top .estrela{width:86px;height:86px;filter:drop-shadow(0 0 20px rgba(241,191,0,.7));animation:brilho 5s ease-in-out infinite}
 .tv-top h1{font:900 58px/1 var(--fd);margin:0;letter-spacing:-.5px}
-.tv-top h1 em{color:var(--gualda)}
+.tv-top h1 em{color:var(--gualda);font-family:var(--fs);font-style:normal;font-weight:700;font-size:1.1em;letter-spacing:0}
 .tv-top p{margin:6px 0 0;font:italic 700 26px/1 var(--fd);color:var(--suave)}
+.tv-top p .scr{font:700 36px/1 var(--fs);font-style:normal;color:var(--gualda)}
 .tv-cena-t{margin-left:auto;text-align:right}
 .tv-cena-t b{display:block;font:800 36px/1.1 var(--fd);color:var(--gualda)}
 .tv-cena-t span{font-size:24px;font-weight:800;color:var(--suave)}
@@ -293,8 +341,9 @@ body.modo-tv .fundo,body.modo-tv #neve{display:none}
 .tv-qr{position:absolute;right:56px;top:162px;width:440px;height:784px;z-index:6;display:flex;flex-direction:column;align-items:center;text-align:center;padding:26px 24px;border-radius:34px;background:linear-gradient(180deg,var(--rojo),#5e0b12);box-shadow:0 30px 60px rgba(0,0,0,.45);border:2px solid rgba(241,191,0,.5)}
 .tv-qr h2{font:900 42px/1.05 var(--fd);margin:0}
 .tv-qr h2 em{color:var(--gualda)}
-.qr-card{margin:18px 0 16px;padding:14px;border-radius:24px;background:#fff;box-shadow:0 0 0 8px rgba(241,191,0,.85)}
-.qr-card svg{display:block;width:308px;height:308px}
+.qr-card{position:relative;margin:40px 0 16px;padding:14px;border-radius:24px;background:#fff;box-shadow:0 0 0 8px rgba(241,191,0,.85)}
+.gorro-qr{position:absolute;left:-72px;top:-52px;width:104px;height:80px;transform:rotate(-58deg);pointer-events:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.qr-card svg.qr{display:block;width:308px;height:308px}
 .tv-qr ol{list-style:none;margin:0;padding:0;text-align:left;font-size:22px;font-weight:800;line-height:1.25}
 .tv-qr ol li{display:flex;gap:12px;align-items:center;margin:7px 0}
 .tv-qr ol li i{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--gualda);color:#2a0a0e;font-style:normal;font-weight:900}
@@ -435,7 +484,7 @@ body.modo-tv .fundo,body.modo-tv #neve{display:none}
 /* meia-noite */
 .meia{position:absolute;top:0;right:0;bottom:0;left:0;z-index:30;display:grid;place-items:center;background:radial-gradient(circle,rgba(170,21,27,.92),rgba(22,7,11,.97));text-align:center}
 .meia canvas{position:absolute;top:0;right:0;bottom:0;left:0;width:1920px;height:1080px}
-.meia h2{position:relative;font:900 170px/0.95 var(--fd);margin:0;color:var(--gualda);text-shadow:0 0 60px rgba(241,191,0,.6);animation:pop 1s both}
+.meia h2{position:relative;font:700 190px/1.05 var(--fs);margin:0;color:var(--gualda);text-shadow:0 0 60px rgba(241,191,0,.6);animation:pop 1s both}
 .meia p{position:relative;font:italic 800 70px var(--fd);margin:20px 0 0;animation:pop 1s .4s both}
 
 /* sobreposições do modo TV (início, configuração, moderação, ajuda) */
@@ -456,9 +505,29 @@ body.modo-tv .fundo,body.modo-tv #neve{display:none}
 .mod-lista>div>div{display:flex;align-items:center;gap:12px;min-width:0}
 .mod-lista>div.oc{opacity:.45}
 .mod-lista img{height:60px;border-radius:8px;flex:none}
-.tv-toasts{position:absolute;left:56px;bottom:104px;z-index:25;display:grid;gap:10px}
+.tv-toasts{position:absolute;left:250px;bottom:104px;z-index:25;display:grid;gap:10px}
 .tv-toast{padding:14px 24px;border-radius:18px;background:var(--crema);color:#2a0a0e;font:900 26px var(--fb);box-shadow:0 14px 30px rgba(0,0,0,.45);animation:sobe .4s both}
 .tv-dica{position:absolute;right:60px;bottom:96px;z-index:7;font-size:18px;font-weight:800;color:rgba(255,244,224,.35)}
+/* Papai Noel da TV: fica no canto, atrás da faixa AO VIVO; pula e vibra a cada pessoa que entra */
+.tv-noel{position:absolute;left:12px;bottom:18px;width:200px;height:240px;z-index:5;pointer-events:none;transition:transform .55s cubic-bezier(.3,1.5,.5,1)}
+.tv-noel .noel{width:200px;height:240px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))}
+.tv-noel.festa{transform:translateY(-52px) scale(1.06)}
+.tv-balao{position:absolute;left:214px;bottom:100px;z-index:7;max-width:470px;padding:16px 26px 18px;border-radius:30px 30px 30px 8px;background:#fffaf0;color:#2a0a0e;font:900 30px/1.2 var(--fb);box-shadow:0 18px 40px rgba(0,0,0,.45);transform-origin:0 100%;animation:pop .45s cubic-bezier(.3,1.4,.5,1) both}
+.tv-balao b{display:block;font:700 48px/1 var(--fs);color:var(--rojo);margin-bottom:4px}
+.tv-balao::after{content:"";position:absolute;left:-22px;bottom:14px;border:14px solid transparent;border-right:24px solid #fffaf0;border-left:0}
+.tv-treno{position:absolute;left:0;top:8px;width:520px;color:#f1bf00;z-index:5;pointer-events:none;filter:drop-shadow(0 0 12px rgba(241,191,0,.7));transform:translateX(1980px)}
+.tv-treno svg{display:block;width:520px;height:144px}
+.tv-treno.voa{animation:treno 14s linear both}
+.tv-treno.voa svg{animation:treno-sobe 1.1s ease-in-out infinite alternate}
+@keyframes treno{from{transform:translateX(1980px) translateY(20px)}to{transform:translateX(-600px) translateY(-10px)}}
+@keyframes treno-sobe{to{transform:translateY(-12px) rotate(-1.5deg)}}
+.arv-pres{position:absolute;left:0;top:0;width:640px;height:784px;pointer-events:none;overflow:visible}
+.presente.novo{animation:cai-pres 1.1s cubic-bezier(.3,1.45,.5,1) both}
+@keyframes cai-pres{from{transform:translateY(-460px)}}
+.presente.pula{animation:pula-pres .8s ease-out}
+@keyframes pula-pres{35%{transform:translateY(-30px)}70%{transform:translateY(0)}85%{transform:translateY(-8px)}}
+.meia-noel{position:absolute;left:70px;bottom:-40px;width:320px;height:384px}
+.meia-noel .noel{width:320px;height:384px}
 
 /* ---------- Impressão e álbum ---------- */
 body.modo-print{background:#fff;color:#2a0a0e}
@@ -468,6 +537,11 @@ body.modo-print .fundo,body.modo-print #neve,body.modo-album #neve{display:none}
 .cartao-mesa h2{font:900 26px/1 var(--fd);margin:4px 0;color:#aa151b}
 .cartao-mesa p{margin:4px 0;font:700 14px/1.3 var(--fb)}
 .cartao-mesa svg.qr{width:52mm;height:52mm;display:block;margin:4mm auto}
+.qr-wrap{position:relative;display:block;width:52mm;margin:8mm auto 4mm}
+.qr-wrap svg.qr{margin:0}
+.cartao-mesa .gorro-qr{width:19mm;height:14.5mm;left:-11mm;top:-12mm;transform:rotate(-40deg);filter:none}
+.cartao-mesa .feliz{font:700 24px/1.1 var(--fs);color:#aa151b}
+.cartao-mesa h2 em{font:700 1.14em/1 var(--fs);font-style:normal}
 .cartao-mesa .estrela{width:16mm;height:16mm;margin:0 auto}
 .acoes-print{text-align:center;padding:16px}
 @media print{.acoes-print{display:none}.folha{padding:0}@page{size:A4;margin:8mm}}
@@ -494,6 +568,7 @@ body.modo-print .fundo,body.modo-print #neve,body.modo-album #neve{display:none}
   .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 /* plano B do gap em flex (gerado por gen-sg.py) */
+.sg .hero-cena>*+*{margin-left:12px}
 .sg .status>*+*{margin-left:8px}
 .sg .btn>*+*{margin-left:10px}
 .sg .linha>*{margin:0 10px 10px 0}
@@ -512,6 +587,7 @@ body.modo-print .fundo,body.modo-print #neve,body.modo-album #neve{display:none}
 .sg .post .topo>*+*{margin-left:10px}
 .sg .post .acoes>*+*{margin-left:6px}
 .sg .seg>*+*{margin-left:6px}
+.sg .chk>*+*{margin-left:12px}
 .sg .carrossel>*+*{margin-left:12px}
 .sg .setas>*+*{margin-left:8px}
 .sg .foto-perfil>*+*{margin-left:14px}
@@ -541,6 +617,14 @@ body.modo-print .fundo,body.modo-print #neve,body.modo-album #neve{display:none}
 </style>
 </head>
 <body>
+<script>
+/* navegador antigo demais (TV ou celular de muitos anos atrás): avisa em vez de ficar uma tela vazia */
+(function () {
+  var ok = true;
+  try { new Function('async function f(){await 1}var g=()=>1;class C{}'); if (!('append' in document.documentElement)) ok = false; } catch (e) { ok = false; }
+  if (!ok) document.write('<div style="padding:28px;font:20px/1.5 Arial,sans-serif;color:#fff4e0;background:#16070b"><b style="color:#f1bf00">Este navegador é antigo demais para a página da festa.</b><br>No celular: atualize o navegador ou abra o link no Chrome ou no Safari.<br>Na TV: ligue o notebook na TV pelo cabo HDMI e abra o modo TV no notebook.</div>');
+})();
+</script>
 <div class="fundo" aria-hidden="true"></div>
 <canvas id="neve" aria-hidden="true"></canvas>
 
@@ -548,7 +632,12 @@ body.modo-print .fundo,body.modo-print #neve,body.modo-album #neve{display:none}
 <main id="cel" hidden>
   <div class="faixa" aria-hidden="true"></div>
   <header class="hero">
-    <svg class="estrela" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="ge" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#fff6c8"/><stop offset=".5" stop-color="#f1bf00"/><stop offset="1" stop-color="#c78f00"/></radialGradient></defs><polygon fill="url(#ge)" points="50,2 64.1,16.1 83.9,16.1 83.9,35.9 98,50 83.9,64.1 83.9,83.9 64.1,83.9 50,98 35.9,83.9 16.1,83.9 16.1,64.1 2,50 16.1,35.9 16.1,16.1 35.9,16.1"/><circle cx="50" cy="50" r="15" fill="#aa151b"/><circle cx="50" cy="50" r="7" fill="#f1bf00"/></svg>
+    <button type="button" class="som" id="b-som" aria-pressed="true" aria-label="Som dos sininhos: ligado">🔔</button>
+    <div class="hero-cena">
+      <span class="pres-mini" id="pres-mini" aria-hidden="true"></span>
+      <svg class="estrela" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="ge" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#fff6c8"/><stop offset=".5" stop-color="#f1bf00"/><stop offset="1" stop-color="#c78f00"/></radialGradient></defs><polygon fill="url(#ge)" points="50,2 64.1,16.1 83.9,16.1 83.9,35.9 98,50 83.9,64.1 83.9,83.9 64.1,83.9 50,98 35.9,83.9 16.1,83.9 16.1,64.1 2,50 16.1,35.9 16.1,16.1 35.9,16.1"/><circle cx="50" cy="50" r="15" fill="#aa151b"/><circle cx="50" cy="50" r="7" fill="#f1bf00"/></svg>
+      <button type="button" class="noel-cel" id="noel-cel" aria-label="Papai Noel: toque para ouvir os sininhos"></button>
+    </div>
     <p class="sobre">¡Feliz Navidad!</p>
     <h1>Natal <em>Del Rio</em></h1>
     <p class="sub">Família Del Rio &amp; agregados · 2026</p>
@@ -644,7 +733,18 @@ body.modo-print .fundo,body.modo-print #neve,body.modo-album #neve{display:none}
       <button type="button" data-v="story" aria-pressed="true">Stories e Status</button>
       <button type="button" data-v="feed" aria-pressed="false">Feed</button>
     </div>
-    <span class="mini">Frase de inspiração com o seu nome</span>
+    <span class="mini">Para quem é o cartão?</span>
+    <div class="seg" id="c-para" role="group" aria-label="Para quem é o cartão">
+      <button type="button" data-v="" aria-pressed="true">Para todos</button>
+      <button type="button" data-v="1" aria-pressed="false">Para alguém</button>
+    </div>
+    <div id="c-dest" hidden>
+      <label for="c-dest-nome">Nome de quem vai receber</label>
+      <input type="text" id="c-dest-nome" maxlength="24" placeholder="Ex.: vovó Carmen" autocomplete="off" spellcheck="false">
+      <label for="c-dest-sob">Sobrenome de quem recebe <span class="opc">(opcional)</span></label>
+      <input type="text" id="c-dest-sob" maxlength="40" placeholder="Ex.: Del Rio" autocomplete="off" spellcheck="false">
+    </div>
+    <span class="mini" id="c-tons-t">Frase de inspiração com o seu nome</span>
     <div class="seg tons" id="c-tons" role="group" aria-label="Tema da frase">
       <button type="button" data-v="votos" aria-pressed="false">Renovar votos</button>
       <button type="button" data-v="conf" aria-pressed="false">Confiança</button>
@@ -657,6 +757,11 @@ body.modo-print .fundo,body.modo-print #neve,body.modo-album #neve{display:none}
     <label for="c-texto">Frase do cartão</label>
     <textarea id="c-texto" maxlength="140" rows="3"></textarea>
     <div class="contador" id="c-cont"></div>
+    <label class="chk" for="c-saud"><input type="checkbox" id="c-saud"><span id="c-saud-t">“Feliz Natal” na língua da sua família</span></label>
+    <div class="lingua-box">
+      <select id="c-lingua" aria-label="Língua do Feliz Natal no cartão"></select>
+      <span class="mini" id="c-lingua-dica"></span>
+    </div>
     <div class="linha">
       <button id="c-foto-b" class="btn sec" type="button">Colocar foto</button>
       <button id="c-foto-x" class="btn sec" type="button" hidden>Tirar a foto</button>
@@ -728,11 +833,12 @@ body.modo-print .fundo,body.modo-print #neve,body.modo-album #neve{display:none}
   <div class="palco" id="palco">
     <div class="tv-faixa"></div>
     <canvas id="tv-neve" width="1920" height="1080"></canvas>
+    <div class="tv-treno" id="tv-treno" hidden></div>
     <header class="tv-top">
       <svg class="estrela" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="ge2" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#fff6c8"/><stop offset=".5" stop-color="#f1bf00"/><stop offset="1" stop-color="#c78f00"/></radialGradient></defs><polygon fill="url(#ge2)" points="50,2 64.1,16.1 83.9,16.1 83.9,35.9 98,50 83.9,64.1 83.9,83.9 64.1,83.9 50,98 35.9,83.9 16.1,83.9 16.1,64.1 2,50 16.1,35.9 16.1,16.1 35.9,16.1"/><circle cx="50" cy="50" r="15" fill="#aa151b"/><circle cx="50" cy="50" r="7" fill="#f1bf00"/></svg>
       <div>
         <h1>Natal <em>Del Rio</em></h1>
-        <p>¡Feliz Navidad! · Família Del Rio &amp; agregados</p>
+        <p><span class="scr">¡Feliz Navidad!</span> · Família Del Rio &amp; agregados</p>
       </div>
       <div class="tv-cena-t"><b id="tv-cena-t"></b><span id="tv-cena-s"></span></div>
       <div class="tv-relogio"><b id="tv-hora">--:--</b><span id="tv-conta"></span></div>
@@ -740,6 +846,7 @@ body.modo-print .fundo,body.modo-print #neve,body.modo-album #neve{display:none}
     <section class="tv-arvore" id="tv-arvore" aria-label="Árvore de Natal ao vivo">
       <div class="arv-t"><b>Nossa árvore</b><span id="arv-n"></span></div>
       <div id="arv-svg"></div>
+      <svg class="arv-pres" id="arv-pres" viewBox="0 0 640 784" aria-hidden="true"></svg>
     </section>
     <div class="tv-main">
       <div class="cena" id="cena"></div>
@@ -761,6 +868,8 @@ body.modo-print .fundo,body.modo-print #neve,body.modo-album #neve{display:none}
         <div><b id="st-pal">0</b><span>palavras</span></div>
       </div>
     </aside>
+    <div class="tv-noel" id="tv-noel" aria-hidden="true"></div>
+    <div class="tv-balao" id="tv-balao" role="status" hidden></div>
     <div class="tv-ticker"><div class="rot">AO VIVO</div><div class="rolo" id="ticker"></div></div>
     <div class="tv-toasts" id="tv-toasts"></div>
     <div class="tv-dica" id="tv-dica">H = ajuda</div>
@@ -1402,6 +1511,25 @@ const NUVEM_EXEMPLO = ['Família', 'Amor', 'Gratidão', 'Paz', 'Saudade', 'Uniã
 const SUGESTOES_PAL = ['Família', 'Amor', 'Gratidão', 'Saudade', 'Paz', 'União', 'Alegria', 'Fé', 'Saúde', 'Comida!', 'Abraço', 'Esperança'];
 const EMOJIS = ['🎄', '🎅', '🤶', '⭐', '🦌', '⛄', '🎁', '🔔', '🍷', '🕯️', '❄️', '🍪'];
 const PALAVROES = ['porra', 'caralho', 'merda', 'puta', 'puto', 'foda', 'fodase', 'buceta', 'viado', 'arrombado', 'cacete', 'bosta', 'pqp', 'fdp', 'vsf', 'cuzao', 'otario', 'idiota', 'imbecil', 'mierda', 'joder', 'gilipollas', 'cabron', 'coño', 'cono'];
+
+/* “Feliz Natal” na língua da família — só no cartão (a TV fica só com o Del Rio).
+   Saudações tradicionais de Natal; alfabetos não latinos aparecem no alfabeto original
+   (armênio e árabe vão transliterados, para não depender de fonte que o celular pode não ter). */
+const LINGUAS_NATAL = [
+  ['es', 'Espanhol', '¡Feliz Navidad!'], ['ca', 'Catalão', 'Bon Nadal!'], ['gl', 'Galego', 'Bo Nadal!'], ['eu', 'Basco', 'Eguberri on!'],
+  ['pt', 'Português', 'Feliz Natal!'], ['it', 'Italiano', 'Buon Natale!'], ['de', 'Alemão', 'Frohe Weihnachten!'], ['fr', 'Francês', 'Joyeux Noël !'],
+  ['en', 'Inglês', 'Merry Christmas!'], ['ga', 'Irlandês (gaélico)', 'Nollaig Shona!'], ['gd', 'Escocês (gaélico)', 'Nollaig Chridheil!'], ['cy', 'Galês', 'Nadolig Llawen!'],
+  ['nl', 'Holandês', 'Vrolijk kerstfeest!'], ['pl', 'Polonês', 'Wesołych Świąt!'], ['cs', 'Tcheco', 'Veselé Vánoce!'], ['sk', 'Eslovaco', 'Veselé Vianoce!'],
+  ['hu', 'Húngaro', 'Boldog karácsonyt!'], ['ro', 'Romeno', 'Crăciun fericit!'], ['hr', 'Croata', 'Sretan Božić!'], ['sr', 'Sérvio', 'Srećan Božić!'],
+  ['bg', 'Búlgaro', 'Весела Коледа!'], ['ru', 'Russo', 'С Рождеством!'], ['uk', 'Ucraniano', 'Веселого Різдва!'], ['lt', 'Lituano', 'Linksmų Kalėdų!'],
+  ['lv', 'Letão', 'Priecīgus Ziemassvētkus!'], ['et', 'Estoniano', 'Häid jõule!'], ['el', 'Grego', 'Καλά Χριστούγεννα!'], ['sv', 'Sueco', 'God Jul!'],
+  ['no', 'Norueguês', 'God jul!'], ['da', 'Dinamarquês', 'Glædelig jul!'], ['fi', 'Finlandês', 'Hyvää joulua!'], ['is', 'Islandês', 'Gleðileg jól!'],
+  ['hy', 'Armênio', 'Shnorhavor Surb Tsnund!'], ['ar', 'Árabe (Líbano, Síria…)', 'Milad Majid!'], ['he', 'Hebraico', 'Chag Sameach!'], ['tr', 'Turco', 'Mutlu Noeller!'],
+  ['ja', 'Japonês', 'メリークリスマス!'], ['zh', 'Chinês', '圣诞快乐!'], ['ko', 'Coreano', '메리 크리스마스!'], ['vi', 'Vietnamita', 'Giáng Sinh vui vẻ!'],
+  ['tl', 'Filipino (tagalo)', 'Maligayang Pasko!'], ['id', 'Indonésio', 'Selamat Hari Natal!'], ['sw', 'Suaíli', 'Krismasi Njema!'], ['ht', 'Crioulo haitiano', 'Jwaye Nwèl!']
+];
+// país de origem do sobrenome -> língua sugerida. “le” (Leste Europeu) e “no” (Escandinávia) têm várias línguas: a pessoa escolhe
+const PAIS_LINGUA = { es: 'es', pt: 'pt', br: 'pt', it: 'it', de: 'de', fr: 'fr', gb: 'en', ie: 'ga', nl: 'nl', pl: 'pl', jp: 'ja', lb: 'ar', il: 'he', am: 'hy' };
 /* ======================================================================
    Frases de inspiração do cartão (v1.4.0) — dados.
    Motor offline: sem internet, sem IA externa, sem chave.
@@ -1590,13 +1718,75 @@ const FRASES = {
     ['V', 'Hoje eu {V}. É bom ter com quem dividir.']
   ]
 };
+
+/* Cartão “Para alguém” (v1.5.0): frases dirigidas a quem recebe, em segunda pessoa e sem marca de gênero.
+   Espaços: {N} nome de quem recebe (como foi digitado) · {M} significado do nome dessa pessoa ·
+   {R} {S} significado e sobrenome dessa pessoa · {NQ} {SQ} aberturas · {A} próximo ano. Código D = quem recebe é Del Rio. */
+const FRASE_ABRE_PARA = {
+  nome: { ok: ['seu nome quer dizer', 'seu nome significa'], deb: ['diz a tradição que seu nome quer dizer', 'pela tradição, seu nome significa'] },
+  sob: { ok: ['seu sobrenome, %S, quer dizer', 'seu sobrenome, %S, significa'], deb: ['diz a tradição que %S quer dizer', 'pela tradição, %S significa'] }
+};
+// palavras de parentesco e tratamento: ficam no nome do cartão, mas não contam para achar o significado
+const PARENTESCO = ['vovo', 'vovoo', 'vo', 'avo', 'vozinha', 'vozinho', 'vovozinha', 'vovozinho', 'bisa', 'biso', 'bisavo', 'tia', 'tio', 'titia', 'titio', 'tiazinha', 'tiozinho',
+  'dinda', 'dindo', 'dindinha', 'madrinha', 'padrinho', 'mae', 'mamae', 'mainha', 'pai', 'papai', 'painho', 'irma', 'irmao', 'mana', 'mano', 'maninha', 'maninho',
+  'prima', 'primo', 'sogra', 'sogro', 'cunhada', 'cunhado', 'nora', 'genro', 'dona', 'seu', 'sr', 'sra', 'dr', 'dra', 'filha', 'filho', 'neta', 'neto',
+  'amiga', 'amigo', 'querida', 'querido', 'minha', 'meu', 'nossa', 'nosso'];
+const FRASES_PARA = {
+  votos: [
+    ['', '{N}, renovo hoje o meu carinho por você. Que {A} seja leve e cheio de encontros.'],
+    ['', '{N}, meu voto para {A}: estar mais perto de você, com mais abraço e menos pressa.'],
+    ['', 'Renovo o voto de sempre, {N}: cuidar de você e celebrar cada Natal ao seu lado.'],
+    ['', '{N}, que a gente renove a promessa de estar junto, na festa e nos dias comuns.'],
+    ['M', '{N}, {NQ} {M}. Que {A} confirme isso em cada dia seu.'],
+    ['M', '{N}, {NQ} {M}. Meu voto é que {A} seja assim para você.'],
+    ['R', '{N}, {SQ} {R}. Renovo o voto de honrar essa raiz com você.'],
+    ['D', '{N}, um Del Rio nunca corre sozinho. Renovo o voto de seguir junto com você.']
+  ],
+  conf: [
+    ['', '{N}, confio em você e no que vem por aí. {A} vai ser bonito.'],
+    ['', '{N}, pode contar comigo em {A}, como sempre.'],
+    ['', 'Com você por perto, {N}, qualquer caminho fica mais leve. Confio em você.'],
+    ['', '{N}, a gente não controla o ano que vem, mas atravessa junto. Confio em você.'],
+    ['M', '{N}, {NQ} {M}. Com um nome assim, {A} só pode ser bom.'],
+    ['R', '{N}, {SQ} {R}. Quem tem uma raiz assim segue em frente com confiança.'],
+    ['D', '{N}, um Del Rio confia como o rio: seguindo. Confio no seu caminho.']
+  ],
+  esp: [
+    ['', '{N}, que {A} traga tudo o que você espera, e mais um pouco.'],
+    ['', 'Que a luz deste Natal ilumine o seu {A}, {N}.'],
+    ['', '{N}, que não falte saúde, esperança e mesa cheia no seu {A}.'],
+    ['', '{N}, que os seus sonhos encontrem caminho em {A}.'],
+    ['M', '{N}, {NQ} {M}. Que {A} seja um ano à altura desse nome.'],
+    ['M', '{N}, {NQ} {M}. Que {A} traga motivos para lembrar disso todo dia.'],
+    ['R', '{N}, {SQ} {R}. Que essa raiz floresça no seu {A}.'],
+    ['D', '{N}, todo rio espera o mar. Que {A} leve você aonde você sonha.']
+  ],
+  grat: [
+    ['', 'Gratidão por ter você por perto, {N}. Você deixa este Natal mais bonito.'],
+    ['', '{N}, agradeço por cada Natal ao seu lado. Que venham muitos mais.'],
+    ['', '{N}, a sua presença é o melhor presente desta mesa.'],
+    ['', '{N}, gratidão pelos abraços, pelas conversas e por tudo o que você traz.'],
+    ['M', '{N}, {NQ} {M}. Gratidão por esse nome fazer parte da minha vida.'],
+    ['R', '{N}, {SQ} {R}. Gratidão pela raiz que trouxe você até esta mesa.'],
+    ['D', '{N}, todo rio agradece a nascente. Eu agradeço por ter você nesta família.']
+  ],
+  uniao: [
+    ['', '{N}, que a gente esteja sempre na mesma mesa, Natal após Natal.'],
+    ['', 'Lado a lado é melhor, {N}. Que {A} nos encontre ainda mais perto.'],
+    ['', '{N}, todo rio nasce de muitas nascentes. Você é uma das mais bonitas desta família.'],
+    ['', '{N}, cabe sempre mais um abraço nesta mesa, e o seu é especial.'],
+    ['M', '{N}, {NQ} {M}. Nesta família, ele ganha ainda mais sentido.'],
+    ['R', '{N}, {SQ} {R}. E toda raiz encontra lugar nesta mesa.'],
+    ['D', '{N}, os rios se encontram no mar, e os Del Rio, na mesa de Natal.']
+  ]
+};
 /* ======================================================================
    Natal Del Rio — aplicação (celular, TV, impressão e álbum)
    Sem dependências além do gerador de QR (MIT) embutido acima.
    ====================================================================== */
 (function () {
 'use strict';
-const VERSAO = '1.4.0';
+const VERSAO = '1.5.0';
 const ANO = 2026;
 const TAG = '#NatalDelRio2026';
 const LEGENDA = '¡Feliz Navidad! 🎄 Natal da família Del Rio ' + ANO + ' ' + TAG;
@@ -2245,6 +2435,14 @@ const ESTILOS = {
   nieve: { f1: '#fffaf0', f2: '#f1dcba', tinta: '#3a0c14', dest: '#aa151b', sub: 'rgba(58,12,20,.78)', pad: 'rgba(170,21,27,.08)', neve: false, centro: '#fffaf0' }
 };
 const FONTE_EMOJI = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+const FONTE_SCRIPT = '"Dancing Script", Georgia, "Times New Roman", serif';
+// a letra caligráfica precisa estar carregada antes de desenhar no canvas (o canvas não espera a fonte)
+function carregarFontesCartao(amostra) {
+  if (!document.fonts || !document.fonts.load) return Promise.resolve();
+  const t = '¡Feliz Navidad! Natal Del Rio Para ' + (amostra || '');
+  return Promise.all(['700 124px "Dancing Script"', '900 96px Fraunces', 'italic 800 54px Fraunces', '800 36px Nunito', '900 64px Nunito']
+    .map((f) => document.fonts.load(f, f.indexOf('Dancing') >= 0 ? t : 'Natal Del Rio').catch(() => null)));
+}
 function caminhoEstrela(x, cx, cy, R, r) {
   const p = estrelaPontos(cx, cy, R, r);
   x.beginPath();
@@ -2286,9 +2484,10 @@ function desenharCartao(cv, o) {
   if (cv.height !== H) cv.height = H;
   const x = cv.getContext('2d');
   const E = ESTILOS[o.estilo] || ESTILOS.rojo;
-  const L = story
-    ? { estrela: 200, titulo: 345, sub: 400, topoFoto: 450, nome: 1490, origem: 1545, feliz: 1715, tag: 1785, msgFonte: 54, msgLh: 66, msgMax: 4, gap: 46 }
-    : { estrela: 92, titulo: 205, sub: 252, topoFoto: 290, nome: 1080, origem: 1128, feliz: 1232, tag: 1290, msgFonte: 46, msgLh: 56, msgMax: 3, gap: 34 };
+  let L = story
+    ? { estrela: 196, titulo: 362, sub: 414, topoFoto: 462, nome: 1490, origem: 1545, feliz: 1715, tag: 1785, msgFonte: 54, msgLh: 66, msgMax: 4, gap: 46 }
+    : { estrela: 86, titulo: 222, sub: 266, topoFoto: 302, nome: 1080, origem: 1128, feliz: 1232, tag: 1290, msgFonte: 46, msgLh: 56, msgMax: 3, gap: 34 };
+  if (o.saud) L = Object.assign({}, L, story ? { feliz: 1702, saud: 1790, tag: 1858 } : { nome: 1058, origem: 1104, feliz: 1198, saud: 1260, tag: 1306 });
   x.textAlign = 'center';
   x.textBaseline = 'alphabetic';
   const g = x.createLinearGradient(0, 0, 0, H);
@@ -2307,7 +2506,17 @@ function desenharCartao(cv, o) {
   x.save(); x.shadowColor = 'rgba(241,191,0,.7)'; x.shadowBlur = 40;
   caminhoEstrela(x, W / 2, L.estrela, story ? 70 : 52, story ? 54 : 40); x.fillStyle = E.dest; x.fill(); x.restore();
   x.beginPath(); x.arc(W / 2, L.estrela, story ? 22 : 16, 0, Math.PI * 2); x.fillStyle = E.centro; x.fill();
-  x.fillStyle = E.tinta; x.font = '900 ' + (story ? 96 : 80) + 'px Fraunces, Georgia, serif'; x.fillText('Natal Del Rio', W / 2, L.titulo);
+  { // título: “Natal” na serifada e “Del Rio” na letra caligráfica dourada (igual ao topo da página)
+    const tf = story ? 96 : 80, sf = Math.round(tf * 1.16);
+    const f1 = '900 ' + tf + 'px Fraunces, Georgia, serif', f2 = '700 ' + sf + 'px ' + FONTE_SCRIPT;
+    x.font = f1; const w1 = x.measureText('Natal ').width;
+    x.font = f2; const w2 = x.measureText('Del Rio').width;
+    const X0 = (W - w1 - w2) / 2;
+    x.textAlign = 'left';
+    x.font = f1; x.fillStyle = E.tinta; x.fillText('Natal ', X0, L.titulo);
+    x.font = f2; x.fillStyle = E.dest; x.fillText('Del Rio', X0 + w1, L.titulo);
+    x.textAlign = 'center';
+  }
   x.fillStyle = E.sub; x.font = '800 ' + (story ? 36 : 32) + 'px Nunito, Arial, sans-serif'; x.fillText('Família Del Rio & agregados · ' + ANO, W / 2, L.sub);
   // mensagem
   let fs = L.msgFonte, linhas = [];
@@ -2325,7 +2534,15 @@ function desenharCartao(cv, o) {
   const primeiraBase = ultimaBase - (linhas.length - 1) * lh;
   x.fillStyle = E.tinta;
   linhas.forEach((l, i) => x.fillText(l, W / 2, primeiraBase + i * lh));
-  const baseCentro = (linhas.length ? primeiraBase - fs : ultimaBase) - L.gap;
+  let topoTexto = linhas.length ? primeiraBase - fs : ultimaBase;
+  if (o.para) { // cartão “Para alguém”: o nome de quem recebe, em letra caligráfica, logo acima da frase
+    const pf = story ? 76 : 62;
+    const pb = linhas.length ? primeiraBase - fs - (story ? 30 : 22) : ultimaBase;
+    x.fillStyle = E.dest; x.font = '700 ' + pf + 'px ' + FONTE_SCRIPT;
+    x.fillText(quebrar(x, 'Para ' + o.para, 940, 1)[0], W / 2, pb);
+    topoTexto = pb - Math.round(pf * 0.78);
+  }
+  const baseCentro = topoTexto - L.gap;
   const alt = baseCentro - L.topoFoto;
   const meio = L.topoFoto + alt / 2;
   if (o.foto && alt > 120) {
@@ -2344,7 +2561,9 @@ function desenharCartao(cv, o) {
     x.fillText(o.legenda || 'Natal ' + ANO, 0, fh / 2 - rodape / 2 + 14);
     x.restore();
   } else if (alt > 120) {
-    const R = Math.min(story ? 250 : 170, alt / 2 - 30);
+    // a bola com o gancho (1,36 R acima do centro) fica inteira entre o título e a frase
+    const R = Math.min(story ? 250 : 170, (alt - 40) / 2.36);
+    const meio = L.topoFoto + (alt - 2.36 * R) / 2 + 1.36 * R;
     x.save(); x.shadowColor = 'rgba(0,0,0,.4)'; x.shadowBlur = 40; x.shadowOffsetY = 14;
     const rg = x.createRadialGradient(W / 2 - R * 0.35, meio - R * 0.4, R * 0.1, W / 2, meio, R);
     rg.addColorStop(0, '#ff7b7b'); rg.addColorStop(0.55, '#c41d27'); rg.addColorStop(1, '#5a0b10');
@@ -2369,9 +2588,18 @@ function desenharCartao(cv, o) {
       x.textBaseline = 'alphabetic';
     }
   }
-  // nome e origem
-  x.fillStyle = E.tinta; x.font = '900 ' + (story ? 64 : 54) + 'px Nunito, Arial, sans-serif';
-  const nomeTxt = quebrar(x, o.nome || 'Família Del Rio', 960, 1)[0];
+  // nome e origem (no cartão “Para alguém”, quem manda assina: “Com carinho, …”)
+  // nome longo: encolhe a letra; se ainda não couber, assina mais curto (nome + último sobrenome, depois só o nome)
+  const opcoes = o.de ? ['Com carinho, ' + o.de, o.deCurto ? 'Com carinho, ' + o.deCurto : '', 'Com carinho, ' + primeiro(o.de)].filter(Boolean) : [o.nome || 'Família Del Rio'];
+  let nomeBase = opcoes[0], nf = story ? 64 : 54;
+  for (let i = 0; i < opcoes.length; i++) {
+    nomeBase = opcoes[i]; nf = story ? 64 : 54;
+    x.font = '900 ' + nf + 'px Nunito, Arial, sans-serif';
+    while (nf > (story ? 46 : 40) && x.measureText(nomeBase).width > 960) { nf -= 2; x.font = '900 ' + nf + 'px Nunito, Arial, sans-serif'; }
+    if (x.measureText(nomeBase).width <= 960) break;
+  }
+  x.fillStyle = E.tinta;
+  const nomeTxt = quebrar(x, nomeBase, 960, 1)[0];
   x.fillText(nomeTxt, W / 2, L.nome);
   x.font = '800 ' + (story ? 38 : 32) + 'px Nunito, Arial, sans-serif';
   let lin = o.origemTxt || '';
@@ -2387,8 +2615,18 @@ function desenharCartao(cv, o) {
     }
     x.textAlign = 'left'; x.fillStyle = E.dest; x.fillText(lin, X0, L.origem); x.textAlign = 'center';
   }
-  x.fillStyle = E.dest; x.font = 'italic 900 ' + (story ? 110 : 84) + 'px Fraunces, Georgia, serif';
+  x.fillStyle = E.dest; x.font = '700 ' + (story ? 124 : 96) + 'px ' + FONTE_SCRIPT;
   x.fillText('¡Feliz Navidad!', W / 2, L.feliz);
+  if (o.saud) { // “Feliz Natal” na língua da família (opcional): logo abaixo do ¡Feliz Navidad!
+    const latino = !/[^\u0000-\u024f\u1e00-\u1eff\u2019]/.test(o.saud);
+    let sf = story ? (latino ? 66 : 56) : (latino ? 50 : 42);
+    const fam = latino ? FONTE_SCRIPT : 'Georgia, "Times New Roman", serif';
+    const peso = latino ? '700 ' : '600 ';
+    x.font = peso + sf + 'px ' + fam;
+    while (sf > 30 && x.measureText(o.saud).width > 940) { sf -= 2; x.font = peso + sf + 'px ' + fam; }
+    x.fillStyle = E.tinta;
+    x.fillText(o.saud, W / 2, L.saud);
+  }
   x.fillStyle = E.sub; x.font = '900 ' + (story ? 36 : 30) + 'px Nunito, Arial, sans-serif';
   x.fillText(TAG, W / 2, L.tag);
 }
@@ -2486,17 +2724,145 @@ function qrSVG(texto, cor) {
   return '<svg class="qr" viewBox="-3 -3 ' + (n + 6) + ' ' + (n + 6) + '" shape-rendering="crispEdges" role="img" aria-label="QR code da festa"><rect x="-3" y="-3" width="' + (n + 6) + '" height="' + (n + 6) + '" fill="#fff"/><path d="' + d + '" fill="' + (cor || '#16070b') + '"/></svg>';
 }
 
+/* ---------------- Papai Noel, trenó, presentes e gorro (SVG desenhado aqui, sem imagem externa) ---------------- */
+let idSvg = 0;
+// as partes que mexem (braço, olhos, boca, gorro) ficam num grupo com o pivô na origem: gira certo em qualquer navegador
+const pivo = (x, y, cls, corpo) => '<g transform="translate(' + x + ' ' + y + ')"><g class="' + cls + '"><g transform="translate(' + (-x) + ' ' + (-y) + ')">' + corpo + '</g></g></g>';
+function noelSVG() {
+  const p = 'nz' + (++idSvg);
+  const L = '#4a0d12', casaco = 'url(#' + p + 'c)', pele = 'url(#' + p + 'p)', pelo = 'url(#' + p + 'b)', luva = '#1f7a4d';
+  const defs = '<defs>' +
+    '<linearGradient id="' + p + 'c" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#f0444a"/><stop offset=".55" stop-color="#c71f28"/><stop offset="1" stop-color="#8e1118"/></linearGradient>' +
+    '<radialGradient id="' + p + 'p" cx="45%" cy="38%" r="70%"><stop offset="0" stop-color="#ffe2cc"/><stop offset=".7" stop-color="#f7bf9c"/><stop offset="1" stop-color="#e9a07e"/></radialGradient>' +
+    '<radialGradient id="' + p + 'b" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset=".75" stop-color="#f4efe9"/><stop offset="1" stop-color="#ddd3c9"/></radialGradient>' +
+    '<radialGradient id="' + p + 'n" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#ffc4b5"/><stop offset="1" stop-color="#e0705f"/></radialGradient>' +
+    '<clipPath id="' + p + 'k"><path d="M30 240C27 200 45 160 100 157C155 160 173 200 170 240Z"/></clipPath></defs>';
+  const braco = pivo(150, 172, 'braco',
+    '<path d="M150 176C160 158 170 140 178 118" fill="none" stroke="' + L + '" stroke-width="29" stroke-linecap="round"/>' +
+    '<path d="M150 176C160 158 170 140 178 118" fill="none" stroke="' + casaco + '" stroke-width="25" stroke-linecap="round"/>' +
+    '<ellipse cx="175" cy="127.5" rx="17.5" ry="8.5" transform="rotate(26 175 127.5)" fill="' + pelo + '" stroke="#d6ccc2" stroke-width="1.5"/>' +
+    '<ellipse cx="184" cy="108" rx="13" ry="15" transform="rotate(20 184 108)" fill="' + luva + '" stroke="#0f3d27" stroke-width="2"/>' +
+    '<ellipse cx="171" cy="110" rx="5" ry="8" transform="rotate(-30 171 110)" fill="' + luva + '" stroke="#0f3d27" stroke-width="2"/>');
+  const corpo =
+    '<path d="M30 240C27 200 45 160 100 157C155 160 173 200 170 240Z" fill="' + casaco + '" stroke="' + L + '" stroke-width="2.5"/>' +
+    '<g clip-path="url(#' + p + 'k)">' +
+      '<rect x="20" y="204" width="160" height="17" fill="#2b1517"/>' +
+      '<rect x="88" y="160" width="24" height="90" rx="8" fill="' + pelo + '"/>' +
+      '<rect x="84" y="200" width="32" height="25" rx="5" fill="#2b1517" stroke="#f1bf00" stroke-width="4.5"/>' +
+      '<rect x="98" y="208" width="10" height="5" rx="1.5" fill="#f1bf00"/>' +
+      '<path d="M150 168C162 184 168 206 170 240L182 240L182 160Z" fill="rgba(60,0,8,.22)"/>' +
+    '</g>' +
+    '<path d="M54 176C42 190 42 204 52 208" fill="none" stroke="' + L + '" stroke-width="29" stroke-linecap="round"/>' +
+    '<path d="M54 176C42 190 42 204 52 208" fill="none" stroke="' + casaco + '" stroke-width="25" stroke-linecap="round"/>' +
+    '<ellipse cx="57" cy="209.5" rx="16.5" ry="8" transform="rotate(100 57 209.5)" fill="' + pelo + '" stroke="#d6ccc2" stroke-width="1.5"/>' +
+    '<ellipse cx="71" cy="210" rx="11" ry="12.5" fill="' + luva + '" stroke="#0f3d27" stroke-width="2"/>' +
+    '<ellipse cx="70" cy="198.5" rx="4.2" ry="6.5" transform="rotate(35 70 198.5)" fill="' + luva + '" stroke="#0f3d27" stroke-width="2"/>';
+  const cabeca =
+    '<circle cx="66" cy="104" r="8" fill="' + pele + '" stroke="#c98468" stroke-width="1.5"/>' +
+    '<circle cx="134" cy="104" r="8" fill="' + pele + '" stroke="#c98468" stroke-width="1.5"/>' +
+    '<ellipse cx="100" cy="100" rx="34" ry="35" fill="' + pele + '" stroke="#c98468" stroke-width="1.5"/>' +
+    '<path d="M64 104C60 124 62 146 72 162C80 174 90 180 100 182C110 180 120 174 128 162C138 146 140 124 136 104C130 116 124 122 116 124C110 128 104 128 100 128C96 128 90 128 84 124C76 122 70 116 64 104Z" fill="' + pelo + '" stroke="#d6ccc2" stroke-width="1.5"/>' +
+    '<path d="M74 150C80 158 88 162 92 160M108 160C114 162 122 158 126 150M88 170C94 174 106 174 112 170" stroke="#e2d9cf" stroke-width="2.5" fill="none" stroke-linecap="round"/>' +
+    '<ellipse cx="78" cy="110" rx="8" ry="5" fill="#ff7d7d" opacity=".5"/><ellipse cx="122" cy="110" rx="8" ry="5" fill="#ff7d7d" opacity=".5"/>' +
+    pivo(100, 95, 'olhos',
+      '<ellipse cx="87" cy="95" rx="3.8" ry="4.8" fill="#2a1414"/><circle cx="88.4" cy="93.4" r="1.3" fill="#fff"/>' +
+      '<ellipse cx="113" cy="95" rx="3.8" ry="4.8" fill="#2a1414"/><circle cx="114.4" cy="93.4" r="1.3" fill="#fff"/>') +
+    '<path d="M79 86C83 82 90 82 94 85" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+    '<path d="M106 85C110 82 117 82 121 86" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+    pivo(100, 126, 'boca', '<ellipse cx="100" cy="127" rx="6.5" ry="4.2" fill="#8a2323"/><ellipse cx="100" cy="129" rx="3.6" ry="1.8" fill="#e46b6b"/>') +
+    '<path d="M100 116C94 109 84 108 77 112C71 115 70 122 74 125C77 120 82 121 88 122C94 122 98 121 100 119Z" fill="' + pelo + '" stroke="#d6ccc2" stroke-width="1.3"/>' +
+    '<path d="M100 116C106 109 116 108 123 112C129 115 130 122 126 125C123 120 118 121 112 122C106 122 102 121 100 119Z" fill="' + pelo + '" stroke="#d6ccc2" stroke-width="1.3"/>' +
+    '<ellipse cx="100" cy="108" rx="7.5" ry="6.5" fill="url(#' + p + 'n)"/><ellipse cx="97.5" cy="105.5" rx="2.4" ry="1.6" fill="#fff" opacity=".55"/>';
+  const gorro = pivo(100, 80, 'gorro',
+    '<path d="M64 82C60 56 72 32 98 26C124 20 150 30 166 58C168 62 166 66 162 66C156 66 152 60 146 54C140 48 132 46 126 48C134 58 138 70 138 82Z" fill="' + casaco + '" stroke="' + L + '" stroke-width="2.5" stroke-linejoin="round"/>' +
+    '<path d="M80 42C90 34 104 32 116 34" stroke="rgba(255,255,255,.28)" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+    '<circle cx="164" cy="66" r="11" fill="' + pelo + '" stroke="#d6ccc2" stroke-width="1.5"/>') +
+    '<rect x="57" y="72" width="86" height="20" rx="10" fill="' + pelo + '" stroke="#d6ccc2" stroke-width="1.5"/>';
+  return '<svg class="noel" viewBox="0 0 200 240" aria-hidden="true">' + defs + pivo(100, 240, 'vibra', pivo(100, 240, 'respira', braco + corpo + cabeca + gorro)) + '</svg>';
+}
+function festaNoel(svg, ms) { // Papai Noel “vibra” por um tempo
+  if (!svg) return;
+  svg.classList.add('festa');
+  clearTimeout(svg._t);
+  svg._t = setTimeout(() => svg.classList.remove('festa'), ms || 2400);
+}
+function trenoSVG() { // silhueta dourada: três renas, o trenó e o Papai Noel acenando
+  const rena = (x, y, fase) => '<g transform="translate(' + x + ' ' + y + ')">' +
+    '<path d="' + (fase ? 'M-20 6L-37 10M-17 8L-27 21M20 5L37 13M23 7L31 21' : 'M-20 6L-31 18M-17 8L-36 13M20 5L33 19M23 7L39 9') + '" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/>' +
+    '<ellipse cx="0" cy="0" rx="28" ry="11.5"/><path d="M-20-5C-26-12-30-20-33-27L-24-31C-21-22-16-14-10-9Z"/>' +
+    '<ellipse cx="-34" cy="-29" rx="10" ry="6" transform="rotate(-24 -34 -29)"/><path d="M-27-33L-22-40L-23-31Z"/>' +
+    '<path d="M-31-34C-33-42-36-48-42-52M-34-44L-40-43M-36-48L-33-55M-27-35C-26-44-24-50-19-54M-25-45L-19-45" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/>' +
+    '<path d="M26-4L35-9L31 1Z"/></g>';
+  return '<svg viewBox="0 0 540 150" aria-hidden="true"><g fill="currentColor">' + rena(70, 78, 0) + rena(170, 82, 1) + rena(270, 78, 0) +
+    '<path d="M30 92C80 98 150 98 220 92C260 88 300 92 352 104" stroke="currentColor" stroke-width="2.2" fill="none" opacity=".85"/>' +
+    '<path d="M344 128C366 138 470 138 516 128C528 125 530 115 521 113" stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+    '<path d="M366 128L372 116M492 129L488 116" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>' +
+    '<path d="M350 96C350 84 362 80 370 86C380 94 384 104 404 106L486 106C500 106 506 96 506 82L506 66L522 64C526 90 516 118 486 118L380 118C360 118 350 110 350 96Z"/>' +
+    '<path d="M430 104C426 84 434 66 452 62C468 60 478 72 478 104Z"/><circle cx="455" cy="52" r="10"/>' +
+    '<path d="M446 45C448 32 460 26 472 30C480 33 486 40 490 48L484 50C478 43 470 41 466 42C468 46 468 50 466 52Z"/><circle cx="489" cy="50" r="4.5"/>' +
+    '<path d="M436 74C428 66 424 56 424 46" stroke="currentColor" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="424" cy="43" r="5.5"/>' +
+    '<path d="M478 102C474 82 482 64 496 60C504 58 510 64 508 72C514 80 514 96 508 104Z"/></g></svg>';
+}
+const PRES_CORES = [['#d42a35', '#f1bf00'], ['#f1bf00', '#c41d27'], ['#1f7a4d', '#f1bf00'], ['#fff4e0', '#c41d27'], ['#7a0f15', '#e9c46a'], ['#2e5fb8', '#fff4e0'], ['#7b3ea8', '#f1bf00'], ['#e86a2c', '#fff4e0']];
+function presenteSVG(x, yb, w, hh, k, extra) { // caixa com tampa, fita e laço; yb = chão
+  const c = PRES_CORES[k % PRES_CORES.length];
+  const tampa = Math.max(8, hh * 0.22), fita = Math.max(5, w * 0.16), id = 'pg' + (++idSvg);
+  return '<g class="presente' + (extra || '') + '">' +
+    '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient></defs>' +
+    '<ellipse cx="' + x + '" cy="' + (yb + 1) + '" rx="' + (w * 0.56) + '" ry="4" fill="rgba(0,0,0,.35)"/>' +
+    '<rect x="' + (x - w / 2) + '" y="' + (yb - hh + tampa) + '" width="' + w + '" height="' + (hh - tampa) + '" rx="3" fill="' + c[0] + '"/>' +
+    '<rect x="' + (x - w / 2) + '" y="' + (yb - hh + tampa) + '" width="' + w + '" height="' + (hh - tampa) + '" rx="3" fill="url(#' + id + ')"/>' +
+    '<rect x="' + (x - fita / 2) + '" y="' + (yb - hh) + '" width="' + fita + '" height="' + hh + '" fill="' + c[1] + '"/>' +
+    '<rect x="' + (x - w / 2 - 3) + '" y="' + (yb - hh) + '" width="' + (w + 6) + '" height="' + tampa + '" rx="3" fill="' + c[0] + '" stroke="rgba(0,0,0,.18)" stroke-width="1"/>' +
+    '<rect x="' + (x - fita / 2) + '" y="' + (yb - hh) + '" width="' + fita + '" height="' + tampa + '" fill="' + c[1] + '"/>' +
+    '<path d="M' + x + ' ' + (yb - hh) + 'c' + (-w * 0.32) + ' ' + (-w * 0.34) + ' ' + (-w * 0.46) + ' ' + (w * 0.02) + ' 0 0zM' + x + ' ' + (yb - hh) + 'c' + (w * 0.32) + ' ' + (-w * 0.34) + ' ' + (w * 0.46) + ' ' + (w * 0.02) + ' 0 0z" fill="' + c[1] + '" stroke="rgba(0,0,0,.25)" stroke-width="1"/>' +
+    '<circle cx="' + x + '" cy="' + (yb - hh) + '" r="' + Math.max(3, fita * 0.42) + '" fill="' + c[1] + '" stroke="rgba(0,0,0,.25)" stroke-width="1"/></g>';
+}
+function presentesMini() { // os três presentes ao lado da estrela, no topo do celular
+  return '<svg viewBox="0 0 70 64">' + presenteSVG(21, 61, 32, 34, 0) + presenteSVG(51, 61, 28, 44, 2) + presenteSVG(24, 27, 22, 18, 1) + '</svg>';
+}
+function gorroSVG() { // gorro de Papai Noel que “veste” o canto do QR (fica fora dos quadradinhos)
+  const p = 'gq' + (++idSvg);
+  return '<svg class="gorro-qr" viewBox="0 0 170 130" aria-hidden="true"><defs><linearGradient id="' + p + 'a" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#f0444a"/><stop offset="1" stop-color="#9c141c"/></linearGradient>' +
+    '<radialGradient id="' + p + 'b" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ddd3c9"/></radialGradient></defs>' +
+    '<path d="M18 100C14 62 34 28 72 18C108 10 140 26 156 58C158 64 154 70 148 68C140 66 136 58 128 52C120 46 110 46 104 50C114 64 120 82 122 100Z" fill="url(#' + p + 'a)" stroke="#4a0d12" stroke-width="3" stroke-linejoin="round"/>' +
+    '<path d="M40 44C54 30 72 24 92 24" stroke="rgba(255,255,255,.3)" stroke-width="6" fill="none" stroke-linecap="round"/>' +
+    '<circle cx="152" cy="68" r="14" fill="url(#' + p + 'b)" stroke="#cfc4b9" stroke-width="2"/>' +
+    '<rect x="6" y="92" width="126" height="28" rx="14" fill="url(#' + p + 'b)" stroke="#cfc4b9" stroke-width="2"/></svg>';
+}
+// confete em canvas (comemoração do celular); para sozinho
+function confete(cv, ms, n) {
+  if (reduzido || !cv || !cv.getContext) return;
+  const W = cv.width = cv.clientWidth || innerWidth, H = cv.height = cv.clientHeight || innerHeight;
+  const x = cv.getContext('2d');
+  const cores = ['#f1bf00', '#d42a35', '#fff4e0', '#2e8a62', '#ff6b6b', '#e9c46a'];
+  const ps = [];
+  for (let i = 0; i < (n || 90); i++) ps.push({ x: Math.random() * W, y: -Math.random() * H * 0.6, w: 6 + Math.random() * 7, h: 9 + Math.random() * 9, v: 2.4 + Math.random() * 3.2, a: Math.random() * 6, va: (Math.random() - 0.5) * 0.25, c: cores[i % cores.length] });
+  const fim = Date.now() + (ms || 2600);
+  (function quadro() {
+    if (!cv.isConnected) return;
+    x.clearRect(0, 0, W, H);
+    if (Date.now() > fim) return;
+    ps.forEach((p) => {
+      p.y += p.v; p.a += p.va; p.x += Math.sin(p.a) * 1.3;
+      x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); x.restore();
+    });
+    requestAnimationFrame(quadro);
+  })();
+}
+
 /* ======================================================================
    CELULAR
    ====================================================================== */
 const ICONE_CAM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="4"/></svg>';
-const CARTAO = { estilo: 'rojo', formato: 'story', texto: '', foto: null, legenda: '', arquivo: null, timer: 0, editado: false, tom: '', auto: false, vistas: [] };
+const CARTAO = { estilo: 'rojo', formato: 'story', texto: '', foto: null, legenda: '', arquivo: null, timer: 0, editado: false, tom: '', auto: false, vistas: [], para: false, ultimoId: '', sigPara: '', tDest: 0, avisouPal: false };
 
 function iniciarCelular() {
   document.body.classList.add('modo-cel');
   $('#cel').hidden = false;
   $('#versao').textContent = VERSAO;
   neve($('#neve'), 36);
+  iniciarNoelCel();
   // conteúdo fixo
   $('#r-delrio').innerHTML = DELRIO_TXT.map((p) => '<p>' + p + '</p>').join('');
   $('#r-tempo').innerHTML = TEMPO.map((t) => '<li><b>' + t[0] + '</b><span>' + t[1] + '</span></li>').join('');
@@ -2568,7 +2934,7 @@ function iniciarCelular() {
   restaurarAvatarEu();
   if (S.eu) mostrarPerfil(); else $('#entrar').hidden = false;
   if (S.be.tipo === 'local') $('#banner-demo').hidden = false;
-  S.ouvintes.push(atualizarStatus, renderMural, renderNuvemCel, renderRetro, frasePosSync);
+  S.ouvintes.push(atualizarStatus, renderMural, renderNuvemCel, renderRetro, frasePosSync, noelCelChegada);
   atualizarStatus();
   renderMural();
   renderNuvemCel();
@@ -2577,6 +2943,62 @@ function iniciarCelular() {
   setInterval(() => { renderMural(); renderRetro(true); }, 60000);
   window.addEventListener('resize', ajustarAltura);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { ajustarAltura(); renderCartao(); renderMural(true); renderNuvemCel(true); });
+}
+/* Papai Noel do celular: acena no topo; toque nele = sininhos. O botão 🔔 liga e desliga o som */
+function iniciarNoelCel() {
+  const b = $('#noel-cel');
+  if (!b) return;
+  b.innerHTML = noelSVG();
+  $('#pres-mini').innerHTML = presentesMini();
+  Som.on = LS.get('som', true) !== false;
+  marcarSom();
+  b.onclick = () => {
+    Som.iniciar();
+    Som.sininho();
+    festaNoel($('.noel', b), 1700);
+    const velho = $('.balao', b);
+    if (velho) velho.remove();
+    const bal = h('span', { class: 'balao', text: 'Ho ho ho!' });
+    b.append(bal);
+    setTimeout(() => bal.remove(), 1700);
+  };
+  $('#b-som').onclick = () => {
+    Som.on = !Som.on;
+    LS.set('som', Som.on);
+    marcarSom();
+    if (Som.on) { Som.iniciar(); Som.sino(1568, 0, 0.9, 0.12); }
+  };
+}
+function marcarSom() {
+  const s = $('#b-som');
+  if (!s) return;
+  s.textContent = Som.on ? '🔔' : '🔕';
+  s.setAttribute('aria-pressed', Som.on ? 'true' : 'false');
+  s.setAttribute('aria-label', 'Som dos sininhos: ' + (Som.on ? 'ligado' : 'desligado'));
+}
+function noelCelChegada(ev) { // alguém entrou na festa: o Papai Noel do topo dá uma sacudida (sem som, para não virar barulho)
+  if (!ev || ev.inicial || ev.erro || !ev.pessoas || !ev.pessoas.length) return;
+  if (!ev.pessoas.some((p) => !S.eu || p.id !== S.eu.id)) return;
+  festaNoel($('#noel-cel .noel'), 1800);
+}
+// comemoração de quem acabou de entrar: Papai Noel sobe, vibra e dá as boas-vindas (toque para fechar)
+function festaCel(nome) {
+  Som.chegada();
+  if (reduzido) { aviso('Ho ho ho! Bem-vindo(a) à festa, ' + nome + '! 🎅'); return; }
+  const velho = $('.festa-cel');
+  if (velho) velho.remove();
+  const cv = h('canvas');
+  const ov = h('div', { class: 'festa-cel', role: 'status', 'aria-live': 'polite' }, cv,
+    h('div', { class: 'balao2' }, h('b', { text: 'Ho ho ho!' }), 'Bem-vindo(a) à festa, ' + nome + '!',
+      h('small', { text: S.be && S.be.tipo === 'local' ? 'Seu enfeite já está na árvore 🎄' : 'Seu enfeite já está na árvore da TV 🎄' })));
+  ov.insertAdjacentHTML('beforeend', noelSVG());
+  ov.lastChild.classList.add('festa');
+  document.body.append(ov);
+  confete(cv, 2800);
+  let feito = false;
+  const fechar = () => { if (feito) return; feito = true; ov.classList.add('sai'); setTimeout(() => ov.remove(), 360); };
+  ov.addEventListener('click', fechar);
+  setTimeout(fechar, 3600);
 }
 function rolarCarrossel(dir) {
   const c = $('#r-trad');
@@ -2636,13 +3058,16 @@ async function enviarEntrada(e) {
   const sob = $('#i-sobre').value.trim().replace(/\s+/g, ' ');
   if (!nome) { aviso('Digite pelo menos o seu nome 🙂', true); $('#i-nome').focus(); return; }
   if (temPalavrao(nome + ' ' + sob)) { aviso('Vamos manter o clima de Natal? 🎄', true); return; }
+  Som.iniciar(); // ainda dentro do toque: libera os sininhos da comemoração
+  const novo = !S.eu;
   const btn = $('#f-entrar button[type=submit]');
   btn.disabled = true; btn.textContent = 'Entrando…';
   try {
     const falhaFoto = await registrar(nome, sob, emojiEscolhido());
     mostrarPerfil();
     if (falhaFoto) aviso('Você entrou, mas a foto não foi: ' + falhaFoto + '. Toque em “Editar” para tentar de novo.', true);
-    else aviso(S.be.tipo === 'local' ? 'Pronto! Você entrou na festa 🎄' : 'Seu enfeite já está na árvore da TV! 🎄');
+    else if (novo) festaCel(primeiro(nome));
+    else aviso('Pronto, atualizado! 🎄');
     $('#perfil').scrollIntoView({ behavior: reduzido ? 'auto' : 'smooth' });
   } catch (err) {
     aviso(err.message, true);
@@ -3101,14 +3526,53 @@ function contextoFrase() {
   }
   return c;
 }
+/* Cartão “Para alguém”: quem recebe. “vovó carmen” → mostra “vovó Carmen” e busca o significado de “Carmen”. */
+const PARA_INICIO = { para: 1, pra: 1, a: 1, o: 1, ao: 1 };
+const PARENTESCO_SET = new Set(PARENTESCO);
+function nomePara(txt) {
+  const ws = String(txt || '').replace(/\s+/g, ' ').trim().split(' ').filter((w) => /[^.,;:!?¡¿'"“”()&+\-]/.test(w));
+  while (ws.length > 1 && PARA_INICIO[chave(ws[0])]) ws.shift(); // “Para a vovó” vira “vovó” (o cartão já escreve “Para”)
+  let prop = '';
+  const exib = ws.map((w) => {
+    const k = chave(w);
+    if (PARENTESCO_SET.has(k) || PARTICULAS.has(k)) return w;
+    if (!prop) prop = w;
+    return w.charAt(0).toUpperCase() + w.slice(1);
+  }).join(' ');
+  return { exib, prop: prop ? prop.charAt(0).toUpperCase() + prop.slice(1) : '' };
+}
+function destino() { // null = cartão para todos (ou ainda sem nome)
+  if (!CARTAO.para) return null;
+  const nm = $('#c-dest-nome').value, sb = $('#c-dest-sob').value.replace(/\s+/g, ' ').trim();
+  const d = nomePara(nm);
+  if (!d.exib) return null;
+  if (temPalavrao(nm + ' ' + sb)) return { bloqueado: true };
+  return { exib: d.exib, prop: d.prop, sob: sb };
+}
+function contextoPara(d) {
+  const c = { A: String(ANO + 1), tem: { N: true }, v: { N: d.exib }, nomeDeb: false, sobDeb: false, srot: '', dr: false, para: true };
+  const n = d.prop ? nomeDe(d.prop) : null;
+  const m = n && n.sig ? sigCurto(n) : '';
+  if (m.length >= 3 && !FRASE_NOME_NAO.test(m) && !FRASE_NOME_CHAVE_NAO[chave(n.rot)]) {
+    c.tem.M = true; c.v.M = '“' + m + '”'; c.v.Mc = '“' + cap1(m) + '”';
+    c.nomeDeb = n.marcas.indexOf('d') >= 0;
+  }
+  const o = d.sob ? origemPrincipal(d.sob) : null;
+  c.dr = !!d.sob && ehDelRio(d.sob);
+  if (o && o.curto && !FRASE_SOB_NAO.test(o.curto)) { c.tem.R = true; c.v.R = '“' + o.curto + '”'; c.srot = o.rot; c.sobDeb = o.marcas.indexOf('d') >= 0; }
+  if (d.sob) { c.tem.S = true; c.v.S = o ? o.rot : d.sob.split(' ').pop(); }
+  c.tem.D = c.dr;
+  return c;
+}
 function preencherFrase(modelo, c, rnd) {
   const pick = (a) => a[Math.floor(rnd() * a.length)];
+  const AB = c.para ? FRASE_ABRE_PARA : FRASE_ABRE;
   let falta = false;
   const t = modelo.replace(/\{(\w+)\}/g, (m, k) => {
     let v;
     if (k === 'A') v = c.A;
-    else if (k === 'NQ') v = pick(FRASE_ABRE.nome[c.nomeDeb ? 'deb' : 'ok']);
-    else if (k === 'SQ') v = pick(FRASE_ABRE.sob[c.sobDeb ? 'deb' : 'ok']).replace('%S', c.srot);
+    else if (k === 'NQ') v = pick(AB.nome[c.nomeDeb ? 'deb' : 'ok']);
+    else if (k === 'SQ') v = pick(AB.sob[c.sobDeb ? 'deb' : 'ok']).replace('%S', c.srot);
     else v = c.v[k];
     if (v == null) { falta = true; return m; }
     return v;
@@ -3116,23 +3580,30 @@ function preencherFrase(modelo, c, rnd) {
   if (falta) return '';
   return t.replace(/([?!]”)[,;]/g, '$1').replace(/([?!]”)\./g, '$1').replace(/\s{2,}/g, ' ').trim(); // “…?”. vira “…?”
 }
-// devolve { id, texto }. "vistas" = ids que a pessoa acabou de ver (evita repetir). "rnd" e "ctx" só mudam nos testes
-function gerarFrase(tom, rnd, vistas, ctx) {
+// devolve { id, texto }. "vistas" = ids que a pessoa acabou de ver (evita repetir). "rnd" e "ctx" só mudam nos testes.
+// "foco" = código preferido (ex.: 'M' assim que o nome de quem recebe é reconhecido); "manter" = id do modelo atual (o nome mudou, o modelo fica)
+function gerarFrase(tom, rnd, vistas, ctx, foco, manter) {
   rnd = rnd || Math.random;
   const c = ctx || contextoFrase();
+  const banco = c.para ? FRASES_PARA : FRASES;
   const cands = [];
-  (FRASES[tom] || FRASES.uniao).forEach((m, i) => {
+  (banco[tom] || banco.uniao).forEach((m, i) => {
     const cod = m[0] ? m[0].split(' ') : [];
     if (!cod.every((k) => c.tem[k])) return;
     if (cod.indexOf('M') >= 0 && c.nomeDeb && m[1].indexOf('{NQ}') < 0) return; // origem debatida: só com "diz a tradição"
     if (cod.indexOf('R') >= 0 && c.sobDeb && m[1].indexOf('{SQ}') < 0) return;
-    const texto = preencherFrase(m[1], c, rnd);
+    let texto = preencherFrase(m[1], c, rnd);
+    if (c.para) texto = cap1(texto);
     if (!texto || texto.length > LIM_FRASE) return;
-    cands.push({ id: tom + i, texto, peso: cod.some((k) => k === 'M' || k.charAt(0) === 'K' || k === 'P' || k === 'V') ? 5 : cod.length ? 3 : 1 }); // nome e histórico da pessoa saem mais; frase genérica só quando não há dado
+    const peso = c.para ? (cod.indexOf('M') >= 0 ? 6 : cod.length ? 3 : 2)
+      : cod.some((k) => k === 'M' || k.charAt(0) === 'K' || k === 'P' || k === 'V') ? 5 : cod.length ? 3 : 1; // nome e histórico da pessoa saem mais; frase genérica só quando não há dado
+    cands.push({ id: (c.para ? 'p' : '') + tom + i, texto, peso, cod });
   });
-  if (!cands.length) return { id: 'base', texto: 'Que a nossa mesa nunca fique vazia de amor.' };
+  if (!cands.length) return { id: 'base', texto: c.para ? cap1(c.v.N + ', feliz Natal! Que ' + c.A + ' seja lindo para você.').slice(0, 140) : 'Que a nossa mesa nunca fique vazia de amor.' };
+  if (manter) { const k = cands.find((x) => x.id === manter); if (k) return k; }
   let pool = cands.filter((x) => !vistas || vistas.indexOf(x.id) < 0);
   if (!pool.length) pool = cands;
+  if (foco) { const f = pool.filter((x) => x.cod.indexOf(foco) >= 0); if (f.length) pool = f; else { const g = cands.filter((x) => x.cod.indexOf(foco) >= 0); if (g.length) pool = g; } }
   let r = rnd() * pool.reduce((t, x) => t + x.peso, 0), esc = pool[pool.length - 1];
   for (let i = 0; i < pool.length; i++) { r -= pool[i].peso; if (r < 0) { esc = pool[i]; break; } }
   return esc;
@@ -3151,11 +3622,13 @@ function ajustarAltura() { // o campo cresce até mostrar a frase inteira (celul
 }
 function atualizarContador() { $('#c-cont').textContent = $('#c-texto').value.length + '/140'; ajustarAltura(); }
 function marcarTom(k) { $$('#c-tons button').forEach((b) => b.setAttribute('aria-pressed', b.getAttribute('data-v') === k ? 'true' : 'false')); }
-function novaFrase(tom, auto) {
+function novaFrase(tom, auto, foco, manter) {
   CARTAO.tom = tom || CARTAO.tom || tomPadrao();
-  const f = gerarFrase(CARTAO.tom, null, CARTAO.vistas);
-  CARTAO.vistas.push(f.id);
-  if (CARTAO.vistas.length > 8) CARTAO.vistas.shift();
+  const d = destino();
+  const ctx = d && !d.bloqueado ? contextoPara(d) : null;
+  const f = gerarFrase(CARTAO.tom, null, CARTAO.vistas, ctx, foco, manter);
+  if (f.id !== manter) { CARTAO.vistas.push(f.id); if (CARTAO.vistas.length > 8) CARTAO.vistas.shift(); }
+  CARTAO.ultimoId = f.id;
   CARTAO.auto = !!auto; // true = frase de entrada, que ainda pode ser refeita quando o histórico chegar
   CARTAO.editado = false;
   $('#c-texto').value = f.texto;
@@ -3164,14 +3637,105 @@ function novaFrase(tom, auto) {
   renderCartao();
 }
 function frasePosSync(ev) { // a pessoa voltou à festa: o histórico dela chegou depois da primeira frase
-  if (!ev.inicial || !CARTAO.auto || CARTAO.editado || !S.eu) return;
+  if (!ev.inicial || !CARTAO.auto || CARTAO.editado || !S.eu || destino()) return;
   const c = contextoFrase();
   if (c.tem.P || c.tem.Kb || c.tem.Km || c.tem.Kc || c.tem.V) novaFrase(CARTAO.tom, true);
 }
 function legendaCompleta() { // frase do cartão + legenda padrão: pronto para colar no Instagram e no WhatsApp
   const t = $('#c-texto').value.trim();
-  return (t ? t + '\n\n' : '') + LEGENDA;
+  const d = destino();
+  const sd = saudacaoAtual();
+  const leg = sd ? LEGENDA.replace('¡Feliz Navidad!', '¡Feliz Navidad! ' + sd) : LEGENDA;
+  return (d && !d.bloqueado ? 'Para ' + d.exib + ' 💛\n\n' : '') + (t ? t + '\n\n' : '') + leg;
 }
+/* troca de “Para todos” ↔ “Para alguém” e digitação do nome de quem recebe */
+function sigDestino(ctx) { return ctx ? ['M', 'R', 'D'].filter((k) => ctx.tem[k]).join('') || 'n' : '-'; }
+function aoMudarDestino(trocouModo) {
+  const d = destino();
+  if (d && d.bloqueado) { if (!CARTAO.avisouPal) aviso('Vamos manter o clima de Natal? 🎄', true); CARTAO.avisouPal = true; }
+  else CARTAO.avisouPal = false;
+  const ctx = d && !d.bloqueado ? contextoPara(d) : null;
+  const sig = sigDestino(ctx);
+  const eraPara = /^p/.test(CARTAO.ultimoId || '');
+  if (!CARTAO.editado && (ctx || eraPara || trocouModo === 'todos')) {
+    if (ctx && sig === CARTAO.sigPara && eraPara) novaFrase(CARTAO.tom, false, '', CARTAO.ultimoId); // só o nome mudou: mesmo modelo
+    else if (ctx) novaFrase(CARTAO.tom, false, ctx.tem.M ? 'M' : ctx.tem.D ? 'D' : ctx.tem.R ? 'R' : '');
+    else if (eraPara) novaFrase(CARTAO.tom, false);
+  }
+  CARTAO.sigPara = sig;
+  const pn = d && !d.bloqueado ? d.exib : '';
+  $('#c-tons-t').textContent = pn ? 'Frase de inspiração para ' + pn : 'Frase de inspiração com o seu nome';
+  const dica = $('.dica-frase');
+  if (dica) dica.textContent = CARTAO.para
+    ? 'Feita com o significado do nome (e do sobrenome, se você digitar) de quem recebe. Pode editar à vontade.'
+    : 'Feita com o significado do seu nome e do seu sobrenome e com o que você fez na festa. Pode editar à vontade.';
+  atualizarLingua();
+  renderCartao();
+}
+
+/* “Feliz Natal” na língua da família — só no cartão (a página e a TV seguem só Del Rio).
+   Sobrenome no dicionário da festa: já vem marcado. Pista pela terminação: vem escolhida, mas desmarcada (é hipótese).
+   Sem registro: a pessoa escolhe a língua, se quiser. Nada é inventado. */
+const SAUD = { sob: null, de: null, cod: '', on: false, sug: null };
+function linguaInfo(cod) { for (let i = 0; i < LINGUAS_NATAL.length; i++) if (LINGUAS_NATAL[i][0] === cod) return LINGUAS_NATAL[i]; return null; }
+function sugestaoLingua(sob) {
+  const s = String(sob || '').replace(/\s+/g, ' ').trim();
+  if (!s) return { fonte: 'vazio', cod: '', rot: '', pais: '' };
+  const os = origens(s);
+  const lg = (o) => PAIS_LINGUA[o.pais] || '';
+  const dic = os.filter((o) => o.fonte === 'dic');
+  const pis = os.filter((o) => o.fonte === 'pista' && o.pais !== 'xx');
+  let o = dic.find((q) => lg(q) && lg(q) !== 'es'); // o ¡Feliz Navidad! já está no cartão: vale a outra raiz
+  if (o) return { fonte: 'dic', cod: lg(o), rot: o.rot, pais: o.pais };
+  o = pis.find((q) => lg(q) && lg(q) !== 'es');
+  if (o) return { fonte: 'pista', cod: lg(o), rot: o.rot, pais: o.pais };
+  o = dic.concat(pis).find((q) => !lg(q) && q.pais !== 'xx'); // Leste Europeu, Escandinávia: várias línguas
+  if (o) return { fonte: 'regiao', cod: '', rot: o.rot, pais: o.pais };
+  o = dic.concat(pis).find((q) => lg(q) === 'es');
+  if (o) return { fonte: 'es', cod: '', rot: o.rot, pais: o.pais };
+  return { fonte: 'nenhum', cod: '', rot: os.length ? os[os.length - 1].rot : s, pais: '' };
+}
+function dicaLingua(g) {
+  const pais = g.pais && PAISES[g.pais] ? PAISES[g.pais].n : '';
+  if (g.fonte === 'dic') return 'Pelo dicionário da festa: ' + g.rot + ' · ' + pais + '. Pode trocar a língua ou desmarcar.';
+  if (g.fonte === 'pista') return 'Só uma pista pela forma de “' + g.rot + '” (' + pais + '). Confira com a família antes de marcar.';
+  if (g.fonte === 'regiao') return 'Pista: ' + pais + ', onde se falam várias línguas. Escolha a da família, se quiser.';
+  if (g.fonte === 'es') return 'O cartão já diz ¡Feliz Navidad! (espanhol). Quer somar outra língua da família? Escolha na lista.';
+  if (g.fonte === 'nenhum') return '“' + g.rot + '” ainda não está no dicionário da festa. Se quiser, escolha a língua da família.';
+  return 'Se quiser, escolha a língua da família.';
+}
+function sobSaudacao() { // de quem é a família: de quem recebe (se digitou o sobrenome) ou de quem manda
+  const d = destino();
+  if (d && !d.bloqueado && d.sob) return { sob: d.sob, de: d.exib };
+  return { sob: S.eu ? String(S.eu.sobrenome || '') : '', de: '' };
+}
+function montarSelectLingua(g) {
+  const sel = $('#c-lingua');
+  sel.innerHTML = '';
+  sel.append(h('option', { value: '', text: 'Escolha a língua…' }));
+  const sug = g.cod ? linguaInfo(g.cod) : null;
+  if (sug) sel.append(h('option', { value: sug[0], text: '★ ' + sug[1] + ' — ' + sug[2] }));
+  LINGUAS_NATAL.filter((l) => l[0] !== 'es' && (!sug || l[0] !== sug[0])).sort((a, b) => a[1].localeCompare(b[1], 'pt-BR'))
+    .forEach((l) => sel.append(h('option', { value: l[0], text: l[1] + ' — ' + l[2] })));
+}
+function atualizarLingua() {
+  const f = sobSaudacao();
+  const k = chave(f.sob).slice(0, 40);
+  if (SAUD.sob === k && SAUD.de === f.de) return;
+  SAUD.sob = k; SAUD.de = f.de;
+  const g = sugestaoLingua(f.sob);
+  SAUD.sug = g;
+  const salvo = k ? LS.get('saud.' + k, null) : null;
+  if (salvo && typeof salvo === 'object' && (salvo.cod === '' || (linguaInfo(salvo.cod) && salvo.cod !== 'es'))) { SAUD.cod = salvo.cod; SAUD.on = !!salvo.on && !!salvo.cod; }
+  else { SAUD.cod = g.cod; SAUD.on = g.fonte === 'dic' && !!g.cod; }
+  montarSelectLingua(g);
+  $('#c-lingua').value = SAUD.cod;
+  $('#c-saud').checked = SAUD.on;
+  $('#c-saud-t').textContent = f.de ? '“Feliz Natal” na língua da família de ' + f.de : '“Feliz Natal” na língua da sua família';
+  $('#c-lingua-dica').textContent = dicaLingua(g);
+}
+function salvarSaud() { if (SAUD.sob) LS.set('saud.' + SAUD.sob, { cod: SAUD.cod, on: SAUD.on }); }
+function saudacaoAtual() { if (!SAUD.on || !SAUD.cod) return ''; const l = linguaInfo(SAUD.cod); return l ? l[2] : ''; }
 function irCartao() { setTimeout(() => $('#cartao').scrollIntoView({ behavior: reduzido ? 'auto' : 'smooth' }), 80); }
 function usarFotoNoCartao(img, legenda) {
   CARTAO.foto = img;
@@ -3190,6 +3754,33 @@ function iniciarCartao() {
   });
   seg('c-estilo', 'estilo');
   seg('c-formato', 'formato');
+  $('#c-para').addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    $$('#c-para button').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    CARTAO.para = b.getAttribute('data-v') === '1';
+    $('#c-dest').hidden = !CARTAO.para;
+    if (CARTAO.para && !$('#c-dest-nome').value.trim()) setTimeout(() => { try { $('#c-dest-nome').focus(); } catch (er) { /* foco opcional */ } }, 60);
+    aoMudarDestino(CARTAO.para ? 'alguem' : 'todos');
+  });
+  const digitou = () => { clearTimeout(CARTAO.tDest); CARTAO.tDest = setTimeout(() => aoMudarDestino(''), 450); };
+  $('#c-dest-nome').addEventListener('input', digitou);
+  $('#c-dest-sob').addEventListener('input', digitou);
+  $('#c-saud').addEventListener('change', () => {
+    SAUD.on = $('#c-saud').checked;
+    if (SAUD.on && !SAUD.cod) aviso('Escolha a língua na lista logo abaixo 👇');
+    salvarSaud();
+    renderCartao();
+  });
+  $('#c-lingua').addEventListener('change', () => {
+    SAUD.cod = $('#c-lingua').value;
+    SAUD.on = !!SAUD.cod;
+    $('#c-saud').checked = SAUD.on;
+    salvarSaud();
+    renderCartao();
+    carregarFontesCartao(saudacaoAtual()).then(renderCartao);
+  });
+  atualizarLingua();
   const ta = $('#c-texto');
   ta.value = textoPadraoCartao();
   atualizarContador();
@@ -3211,6 +3802,7 @@ function iniciarCartao() {
   $('#c-baixar').onclick = () => { if (CARTAO.arquivo && baixar(CARTAO.arquivo)) aviso('Imagem salva. Agora poste pela galeria.'); };
   $('#c-legenda').onclick = () => copiar(legendaCompleta());
   renderCartao();
+  carregarFontesCartao(saudacaoAtual()).then(renderCartao);
 }
 function renderCartao() {
   clearTimeout(CARTAO.timer);
@@ -3218,6 +3810,7 @@ function renderCartao() {
   CARTAO.timer = setTimeout(() => {
     const cv = $('#c-canvas');
     const eu = S.eu;
+    atualizarLingua(); // o sobrenome pode ter mudado (entrou, editou o perfil, digitou o de quem recebe)
     let origemTxt = '', origemCod = '';
     if (eu) {
       const o = origemPrincipal(eu.sobrenome);
@@ -3225,8 +3818,13 @@ function renderCartao() {
       if (o) { origemTxt = (o.rot) + ': “' + o.curto + '”'; origemCod = o.pais; }
       else if (n && n.sig) { origemTxt = n.rot + ': “' + sigCurto(n) + '”'; }
     }
+    const d = destino();
+    const para = d && !d.bloqueado ? d.exib : '';
+    const nomeEu = eu ? (eu.nome + ' ' + eu.sobrenome).trim() : '';
+    const partes = eu ? partesSobrenome(eu.sobrenome) : [];
+    const deCurto = eu ? (eu.nome + (partes.length ? ' ' + partes[partes.length - 1].rot : '')).trim() : '';
     try {
-      desenharCartao(cv, { estilo: CARTAO.estilo, formato: CARTAO.formato, texto: $('#c-texto').value.trim(), foto: CARTAO.foto, legenda: CARTAO.legenda, nome: eu ? (eu.nome + ' ' + eu.sobrenome).trim() : 'Família Del Rio', origemTxt: origemTxt || (eu ? '' : 'Todo rio deságua aqui'), origemCod, emoji: eu ? eu.emoji : '🎄', avatar: S.euAvatar ? S.euAvatar.img : null });
+      desenharCartao(cv, { estilo: CARTAO.estilo, formato: CARTAO.formato, texto: $('#c-texto').value.trim(), foto: CARTAO.foto, legenda: CARTAO.legenda, nome: nomeEu || 'Família Del Rio', para, de: para && nomeEu ? nomeEu : '', deCurto, saud: saudacaoAtual(), origemTxt: origemTxt || (eu ? '' : 'Todo rio deságua aqui'), origemCod, emoji: eu ? eu.emoji : '🎄', avatar: S.euAvatar ? S.euAvatar.img : null });
       cv.toBlob((b) => { if (b) CARTAO.arquivo = new File([b], 'natal-del-rio-' + ANO + '.jpg', { type: 'image/jpeg' }); }, 'image/jpeg', 0.92);
     } catch (e) {
       if (S.euAvatar && !CARTAO.foto) { S.euAvatar = null; renderCartao(); return; } // foto de perfil que o navegador não deixa usar no cartão: cai para o enfeite
@@ -3295,21 +3893,118 @@ const CENAS = [
 function iniciarTV() {
   document.body.classList.add('modo-tv');
   $('#tv').hidden = false;
-  const escala = () => { $('#palco').style.transform = 'translate(-50%,-50%) scale(' + Math.min(innerWidth / 1920, innerHeight / 1080) + ')'; };
-  escala();
-  addEventListener('resize', escala);
+  escalaTV();
+  addEventListener('resize', escalaTV);
+  addEventListener('orientationchange', () => setTimeout(escalaTV, 300));
   document.addEventListener('keydown', teclaTV);
   relogio();
   setInterval(relogio, 1000);
+  iniciarNoelTV();
   if (!S.be) { telaConfig(true); return; }
   montarQR();
   neve($('#tv-neve'), 70, 1920, 1080);
   S.ouvintes.push(aoMudarTV);
   iniciarSync(2000);
   desenharArvore();
+  desenharPresentes(false);
   atualizarStatsTV();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { TV.assinArv = ''; desenharArvore(); });
   telaInicio();
+}
+/* O palco tem 1920×1080 e é reduzido/ampliado para caber em qualquer tela (notebook, TV 720p, Full HD ou 4K).
+   Algumas TVs cortam as bordas (overscan): as teclas − e + encolhem ou aumentam a imagem, e a TV lembra. */
+function margemTV() { const m = Math.round(+LS.get('tvmargem', 0) || 0); return Math.max(0, Math.min(12, m)); }
+function escalaTV() {
+  const de = document.documentElement;
+  const W = window.innerWidth || de.clientWidth || 1920, H = window.innerHeight || de.clientHeight || 1080;
+  const e = Math.min(W / 1920, H / 1080) * (1 - margemTV() / 100);
+  $('#palco').style.transform = 'translate(-50%,-50%) scale(' + e.toFixed(4) + ')';
+}
+function ajustarMargemTV(d) {
+  const m = d === 0 ? 0 : Math.max(0, Math.min(12, margemTV() + d));
+  LS.set('tvmargem', m);
+  escalaTV();
+  toastTV('Tamanho na TV: ' + (100 - m) + '%' + (m ? ' (tecla 0 volta ao normal)' : ''));
+}
+function iniciarNoelTV() {
+  const box = $('#tv-noel');
+  if (box && !box.firstChild) box.innerHTML = noelSVG();
+  Som.on = LS.get('somtv', true) !== false;
+}
+/* A cada pessoa que entra, o Papai Noel do canto pula, vibra e anuncia quem chegou.
+   Se várias chegam juntas, ele anuncia todas no mesmo balão (não vira fila). */
+const NOEL = { nomes: [], ate: 0, timer: 0, som: 0 };
+function textoChegada(nomes) {
+  const n = nomes.length, a = nomes[n - 1], b = nomes[n - 2];
+  if (n === 1) return a + ' chegou!';
+  if (n === 2) return b + ' e ' + a + ' chegaram!';
+  if (n === 3) return nomes[0] + ', ' + b + ' e ' + a + ' chegaram!';
+  return a + ', ' + b + ' e mais ' + (n - 2) + ' chegaram!';
+}
+function noelChegou(lista) {
+  if (!lista || !lista.length) return;
+  const agora = Date.now();
+  if (NOEL.ate < agora) NOEL.nomes = [];
+  lista.forEach((p) => NOEL.nomes.push(primeiro(p.nome) || 'Alguém'));
+  NOEL.ate = agora + 5200;
+  const box = $('#tv-noel'), bal = $('#tv-balao');
+  if (!box || !bal) return;
+  const svg = box.querySelector('svg');
+  bal.innerHTML = '';
+  bal.append(h('b', { text: 'Ho ho ho!' }), document.createTextNode(textoChegada(NOEL.nomes)));
+  bal.hidden = false;
+  box.classList.add('festa');
+  if (svg) svg.classList.add('festa');
+  if (agora - NOEL.som > 1500) { NOEL.som = agora; Som.chegada(); }
+  clearTimeout(NOEL.timer);
+  NOEL.timer = setTimeout(() => {
+    box.classList.remove('festa');
+    if (svg) svg.classList.remove('festa');
+    bal.hidden = true;
+  }, 5200);
+}
+/* Trenó do Papai Noel cruzando o céu da TV, com guizos (de tempos em tempos; tecla N chama na hora). */
+function agendarTreno(ms) {
+  clearTimeout(TV.timerTreno);
+  if (reduzido) return;
+  TV.timerTreno = setTimeout(() => { passarTreno(); agendarTreno(150000 + Math.random() * 90000); }, ms);
+}
+function passarTreno() {
+  const el = $('#tv-treno');
+  if (!el || reduzido) return;
+  if (!el.firstChild) el.innerHTML = trenoSVG();
+  el.hidden = false;
+  el.classList.remove('voa');
+  void el.offsetWidth; // reinicia a animação
+  el.classList.add('voa');
+  Som.guizos(3.2, 0.16);
+  clearTimeout(TV.fimTreno);
+  TV.fimTreno = setTimeout(() => { el.classList.remove('voa'); el.hidden = true; }, 14300);
+}
+/* Presentes embaixo da árvore: começam com 3 e ganham mais um a cada 2 envios (fotos, recados, palavras…).
+   Coordenadas no painel da árvore (640×784): [centro x, base, largura, altura]. Longe do Papai Noel (canto esquerdo). */
+const VAGAS_PRES = [[388, 758, 64, 54], [255, 758, 58, 48], [449, 758, 50, 40], [201, 758, 46, 38], [513, 758, 70, 60], [578, 758, 52, 44], [320, 758, 56, 32],
+  [390, 704, 44, 36], [512, 698, 50, 40], [256, 710, 42, 34], [450, 718, 36, 30], [578, 714, 38, 32]];
+function desenharPresentes(anim) {
+  const box = $('#arv-pres');
+  if (!box) return;
+  const total = visiveis().length;
+  const n = Math.min(VAGAS_PRES.length, 3 + Math.floor(total / 2));
+  const antes = TV.presN || 0;
+  if (n === antes) {
+    if (anim && total > (TV.presTotal || 0) && !reduzido) { // árvore cheia: um presente dá um pulinho
+      const gs = box.querySelectorAll('.presente');
+      const g = gs[Math.floor(Math.random() * gs.length)];
+      if (g) { g.classList.remove('pula'); void g.getBoundingClientRect(); g.classList.add('pula'); }
+    }
+    TV.presTotal = total;
+    return;
+  }
+  let html = '';
+  VAGAS_PRES.slice(0, n).forEach((v, i) => { html += presenteSVG(v[0], v[1], v[2], v[3], i, anim && i >= antes ? ' novo' : ''); });
+  box.innerHTML = html;
+  TV.presN = n;
+  TV.presTotal = total;
 }
 function montarQR() {
   const link = linkConvite();
@@ -3318,7 +4013,7 @@ function montarQR() {
     box.innerHTML = '<div style="width:340px;height:340px;display:grid;place-items:center;color:#7a0f15;font:800 24px var(--fb);text-align:center;padding:20px">Defina o endereço público da página em Configurações (tecla K)</div>';
     return;
   }
-  box.innerHTML = qrSVG(link);
+  box.innerHTML = qrSVG(link) + gorroSVG();
 }
 function telaInicio() {
   const ov = $('#tv-ov');
@@ -3327,20 +4022,27 @@ function telaInicio() {
     h('h2', { text: 'Tudo pronto para a festa' }),
     h('p', { text: S.be.tipo === 'local' ? 'Modo demonstração: só aparece o que for enviado neste notebook.' : 'Conectado ao banco da festa. Fotos e recados aparecem aqui na hora.' }),
     h('p', { text: 'Dica: ligue o notebook na TV pelo cabo HDMI. O botão abaixo coloca em tela cheia e mantém a tela acesa.' }),
+    h('p', { text: 'Se a TV cortar as bordas da imagem, aperte − (menos) até tudo aparecer; + aumenta de novo.' }),
     h('div', { class: 'linha', style: 'justify-content:center' },
       h('button', { class: 'btn ouro', type: 'button', text: 'Começar a festa na TV', onclick: comecarTV }),
       h('button', { class: 'btn sec', type: 'button', text: 'Configurações (K)', onclick: () => telaConfig(false) })),
-    h('p', { class: 'mini', style: 'margin-top:24px', text: 'Atalhos: H ajuda · ← → trocar cena · P pausar · M moderar · F tela cheia · S som' }));
+    h('p', { class: 'mini', style: 'margin-top:24px', text: 'Atalhos: H ajuda · ← → trocar cena · P pausar · M moderar · F tela cheia · S som · − + tamanho · N trenó' }));
   ov.append(caixa);
 }
 let wakeLock = null;
 function comecarTV() {
   $('#tv-ov').innerHTML = '';
   Som.iniciar();
-  Som.plim();
+  Som.sininho();
   telaCheia(true);
   manterAcesa();
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') manterAcesa(); });
+  if (!TV.comecou) {
+    TV.comecou = true;
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') manterAcesa(); });
+    agendarTreno(40000);
+    const svg = $('#tv-noel svg');
+    festaNoel(svg, 2200);
+  }
   if (TV.cena < 0) proximaCena(1);
 }
 function telaCheia(ligar) {
@@ -3354,13 +4056,18 @@ function manterAcesa() {
   try { if (navigator.wakeLock && navigator.wakeLock.request) navigator.wakeLock.request('screen').then((w) => { wakeLock = w; }).catch(() => {}); } catch (e) { /* sem wake lock */ }
 }
 function teclaTV(e) {
-  if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
-  const k = e.key.toLowerCase();
-  if (k === 'arrowright') proximaCena(1);
-  else if (k === 'arrowleft') proximaCena(-1);
+  if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return; // Ctrl + / Ctrl − continuam sendo o zoom do navegador
+  const k = String(e.key || '').toLowerCase();
+  if (k === 'arrowright' || k === 'right') proximaCena(1);
+  else if (k === 'arrowleft' || k === 'left') proximaCena(-1);
   else if (k === 'p') { TV.pausa = !TV.pausa; toastTV(TV.pausa ? 'Cenas pausadas' : 'Cenas rodando'); if (!TV.pausa) agendarCena(); }
   else if (k === 'f') telaCheia(!document.fullscreenElement);
-  else if (k === 's') { Som.on = !Som.on; toastTV(Som.on ? 'Som ligado 🔔' : 'Som desligado'); }
+  else if (k === 's') { Som.iniciar(); Som.on = !Som.on; LS.set('somtv', Som.on); toastTV(Som.on ? 'Som ligado 🔔' : 'Som desligado'); if (Som.on) Som.sininho(); }
+  else if (k === '-' || k === '_' || k === 'subtract') ajustarMargemTV(1);
+  else if (k === '+' || k === '=' || k === 'add') ajustarMargemTV(-1);
+  else if (k === '0') ajustarMargemTV(0);
+  else if (k === 'n') { Som.iniciar(); passarTreno(); }
   else if (k === 'm') telaModeracao();
   else if (k === 'h' || k === '?') telaAjuda();
   else if (k === 'k') telaConfig(false);
@@ -3433,8 +4140,10 @@ function aoMudarTV(ev) {
   atualizarTicker();
   if (!ev.inicial) {
     ev.pessoas.forEach((p) => { TV.destaque = { id: p.id, ate: Date.now() + 9000 }; enfileirar({ tipo: 'pessoa', p }); });
+    noelChegou(ev.pessoas);
   }
   desenharArvore();
+  desenharPresentes(!ev.inicial);
   if (ev.inicial) { if (TV.atualiza) TV.atualiza(); return; }
   ev.posts.forEach((p) => {
     if (p.tipo === 'foto' || p.tipo === 'mensagem' || p.tipo === 'memoria') enfileirar({ tipo: p.tipo, p });
@@ -3529,7 +4238,7 @@ function proximoSpot() {
   }
   el.append(caixa);
   el.hidden = false;
-  Som.plim();
+  if (item.tipo !== 'pessoa') Som.plim(); // quem chega já ganha os sininhos do Papai Noel
   const dur = TV.fila.length > 3 ? 4500 : item.tipo === 'pessoa' ? 6500 : 8000;
   clearTimeout(TV.spotTimer);
   TV.spotTimer = setTimeout(proximoSpot, dur);
@@ -3599,8 +4308,12 @@ function desenharArvore() {
       if (hw < 0) continue;
       const k = Math.max(1, Math.floor((2 * hw) / esp) + 1);
       const pts = [];
-      for (let j = 0; j < k; j++) pts.push([k === 1 ? cx : cx - hw + (2 * hw) * j / (k - 1), y]);
-      filas.push(pts);
+      for (let j = 0; j < k; j++) {
+        const x = k === 1 ? cx : cx - hw + (2 * hw) * j / (k - 1);
+        if (x - esp / 2 < 160 && y + r + fonte + 4 > 596) continue; // canto do Papai Noel: o enfeite ficaria escondido
+        pts.push([x, y]);
+      }
+      if (pts.length) filas.push(pts);
     }
     // ordem de ocupação estável: cada pessoa nova pega a vaga mais distante das já usadas,
     // fila por fila em ziguezague — a árvore enche por igual e ninguém muda de lugar
@@ -3889,9 +4602,13 @@ function meiaNoite() {
   if (!el.hidden) return;
   el.innerHTML = '';
   const cv = h('canvas', { width: '1920', height: '1080' });
-  el.append(cv, h('div', null, h('h2', { text: '¡Feliz Navidad!' }), h('p', { text: 'Feliz Natal, família Del Rio!' })));
+  el.append(cv, h('div', null, h('h2', { text: '¡Feliz Navidad!' }), h('p', { text: 'Feliz Natal, família Del Rio!' })),
+    h('div', { class: 'meia-noel', html: noelSVG() }));
+  const nsvg = el.querySelector('.meia-noel svg');
+  if (nsvg) nsvg.classList.add('festa');
   el.hidden = false;
   Som.noiteFeliz();
+  Som.guizos(1.6, 0.14);
   const x = cv.getContext('2d');
   const r = semente(25);
   const cores = ['#f1bf00', '#aa151b', '#fff4e0', '#e9c46a', '#2e8a62', '#ff6b6b'];
@@ -3927,7 +4644,9 @@ function sobrepor(conteudo) {
   ov.append(h('div', { class: 'ov-caixa' }, conteudo, h('div', { class: 'linha' }, h('button', { class: 'btn sec', type: 'button', text: 'Fechar (Esc)', onclick: () => { ov.innerHTML = ''; } }))));
 }
 function telaAjuda() {
-  const linhas = [['→ / ←', 'próxima / cena anterior'], ['P', 'pausar ou retomar as cenas'], ['F', 'tela cheia'], ['S', 'ligar ou desligar o som'], ['M', 'moderação (ocultar fotos e recados)'], ['K', 'configurações da festa'], ['C', 'testar a celebração da meia-noite'], ['Esc', 'fechar janelas']];
+  const linhas = [['→ / ←', 'próxima / cena anterior'], ['P', 'pausar ou retomar as cenas'], ['F', 'tela cheia'], ['S', 'ligar ou desligar o som dos sininhos'],
+    ['− / +', 'diminuir ou aumentar a imagem (se a TV cortar as bordas) · 0 volta ao normal'], ['N', 'Papai Noel passa de trenó agora'],
+    ['M', 'moderação (ocultar fotos e recados)'], ['K', 'configurações da festa'], ['C', 'testar a celebração da meia-noite'], ['Esc', 'fechar janelas']];
   sobrepor(h('div', null, h('h2', { text: 'Ajuda do modo TV' }),
     linhas.map((l) => h('p', null, h('kbd', { text: l[0] }), l[1])),
     h('div', { class: 'linha' },
@@ -4081,10 +4800,39 @@ function limparDemo() {
   } catch (e) { /* sem armazenamento */ }
 }
 
-/* som (sinos sintetizados; “Noite Feliz” é de domínio público) */
+/* som (sinos e guizos sintetizados na hora, sem arquivo de áudio; “Noite Feliz” é de domínio público).
+   Navegadores só deixam tocar depois de um toque/clique: iniciar() é chamado dentro desse toque. */
 const Som = {
-  ctx: null, on: true,
-  iniciar() { try { this.ctx = this.ctx || new (window.AudioContext || window.webkitAudioContext)(); if (this.ctx.state === 'suspended') this.ctx.resume(); } catch (e) { this.ctx = null; } },
+  ctx: null, on: true, ruido: null,
+  iniciar() {
+    try {
+      this.ctx = this.ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (this.ctx.state === 'suspended' && this.ctx.resume) this.ctx.resume();
+      const b = this.ctx.createBuffer(1, 1, 22050), s = this.ctx.createBufferSource(); // iPhone antigo: um som mudo destrava o áudio
+      s.buffer = b; s.connect(this.ctx.destination); s.start(0);
+    } catch (e) { this.ctx = null; }
+  },
+  chocalho(t0, vol) { // uma sacudida dos guizos: ruído bem agudo e curtinho + brilho metálico
+    const c = this.ctx;
+    if (!c || !this.on) return;
+    try {
+      if (!this.ruido) {
+        const n = Math.floor(c.sampleRate * 0.2), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+        for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+        this.ruido = b;
+      }
+      const t = c.currentTime + t0;
+      const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+      s.buffer = this.ruido; f.type = 'bandpass'; f.frequency.value = 6000 + Math.random() * 2200; f.Q.value = 5;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.15);
+      s.connect(f); f.connect(g); g.connect(c.destination);
+      s.start(t); s.stop(t + 0.18);
+      this.sino(4800 + Math.random() * 900, t0, 0.2, vol * 0.16);
+    } catch (e) { /* sem filtro de áudio: fica só o sino */ }
+  },
+  guizos(dur, vol) { let t = 0; while (t < dur) { this.chocalho(t, vol); t += 0.1 + Math.random() * 0.06; } }, // trenó passando
+  sininho() { this.guizos(0.9, 0.18); this.sino(1568, 0.04, 1.1, 0.12); this.sino(2093, 0.2, 1.3, 0.1); },
+  chegada() { this.guizos(1.1, 0.2); [1046.5, 1318.5, 1568, 2093].forEach((f, i) => this.sino(f, 0.08 + i * 0.12, 1.2, 0.12)); },
   sino(freq, t0, dur, vol) {
     const c = this.ctx;
     if (!c || !this.on) return;
@@ -4126,7 +4874,7 @@ function iniciarImpressao() {
   const estrela = '<svg class="estrela" viewBox="0 0 100 100"><polygon fill="#f1bf00" stroke="#aa151b" stroke-width="3" points="50,2 64.1,16.1 83.9,16.1 83.9,35.9 98,50 83.9,64.1 83.9,83.9 64.1,83.9 50,98 35.9,83.9 16.1,83.9 16.1,64.1 2,50 16.1,35.9 16.1,16.1 35.9,16.1"/><circle cx="50" cy="50" r="14" fill="#aa151b"/></svg>';
   const folha = h('div', { class: 'folha' });
   for (let i = 0; i < 4; i++) {
-    folha.append(h('div', { class: 'cartao-mesa', html: estrela + '<h2>Natal Del Rio</h2><p><b>¡Feliz Navidad!</b></p>' + qrSVG(link, '#3a0c14') + '<p><b>Aponte a câmera do celular</b></p><p>Mande fotos e recados para a TV, descubra a origem do seu sobrenome e jogue o quiz.</p>' }));
+    folha.append(h('div', { class: 'cartao-mesa', html: estrela + '<h2>Natal <em>Del Rio</em></h2><p class="feliz">¡Feliz Navidad!</p><span class="qr-wrap">' + qrSVG(link, '#3a0c14') + gorroSVG() + '</span><p><b>Aponte a câmera do celular</b></p><p>Mande fotos e recados para a TV, descubra a origem do seu sobrenome e jogue o quiz.</p>' }));
   }
   el.append(h('div', { class: 'acoes-print' }, h('button', { class: 'btn', type: 'button', text: 'Imprimir', onclick: () => window.print() }), h('p', { style: 'color:#3a0c14', text: '4 cartões por folha A4. Recorte e espalhe pela mesa.' })), folha);
 }
@@ -4193,7 +4941,7 @@ function partida() {
   else if (MODO === 'album') { if (!S.be) S.be = new Local(); iniciarAlbum(); }
   else iniciarCelular();
 }
-window.NATAL = { S, origens, nomeDe, traducaoLivre, frase: { gerar: gerarFrase, contexto: contextoFrase, tons: FRASE_TONS, modelos: FRASES, lim: LIM_FRASE, nova: novaFrase, quebrar }, codificar, decodificar, palavras, versao: VERSAO, foto: { lerOrientacaoExif, reduzir, orientacaoAutomatica, prepararFoto, carregarImagem, prepararAvatar } }; // para testes
+window.NATAL = { S, origens, nomeDe, traducaoLivre, frase: { gerar: gerarFrase, contexto: contextoFrase, tons: FRASE_TONS, modelos: FRASES, lim: LIM_FRASE, nova: novaFrase, quebrar, para: contextoPara, nomePara, modelosPara: FRASES_PARA }, lingua: { sugestao: sugestaoLingua, lista: LINGUAS_NATAL, atual: saudacaoAtual }, tv: { noelChegou, passarTreno, desenharPresentes, margem: ajustarMargemTV, vagas: VAGAS_PRES }, desenharCartao, codificar, decodificar, palavras, versao: VERSAO, foto: { lerOrientacaoExif, reduzir, orientacaoAutomatica, prepararFoto, carregarImagem, prepararAvatar } }; // para testes
 partida();
 })();
 </script>
