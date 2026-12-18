@@ -1239,6 +1239,8 @@ jansen,janssen|nl|filho de Jan|Patronímico holandês.|
 devries|nl|o frísio|Quem veio da Frísia.|
 visser|nl|o pescador|Ofício. Mais água!|a
 vandenberg,vanderberg|nl|da montanha|Toponímico.|
+papadopoulos,papadopulos|gr|filho do padre|Sobrenome grego: vem de “papás” (padre, sacerdote) mais “-poulos”, que quer dizer “filho de”.|
+brzezinski,brzezinska,brzeziński|pl|de Brzezina|Toponímico polonês: vem de lugares chamados Brzeziny ou Brzezina, “lugar de bétulas”.|
 `;
 
 /* nomes: chaves|significado|origem|marcas (n = ligado ao Natal, d = debatido) */
@@ -1395,6 +1397,15 @@ celia|celeste|latim|
 yuri|agricultor (de Jorge)|russo|
 yuki|neve ou felicidade (depende do kanji)|japonês|n
 sakura|flor de cerejeira|japonês|
+kenji,kenjy|saudável ou sábio, conforme o kanji|japonês|d
+wagner|fabricante de carroças|alemão|
+olga|santa, sagrada|nórdico (de Helga)|
+ivan,ivã|Deus é gracioso|russo, eslavo|
+ivana,ivanna|Deus é gracioso|eslavo, feminino de Ivan|
+gisele,gisela,giselle|penhor, garantia|germânico|
+josefina,josefa,joséphine,josephine|Deus acrescenta|hebraico|
+ana-clara,anaclara|graça (Ana) e luminosa (Clara)|hebraico e latim|
+jean-pierre,jeanpierre|Deus é gracioso (Jean) e pedra (Pierre)|hebraico e grego|
 `;
 
 const PAISES = {
@@ -1403,7 +1414,7 @@ const PAISES = {
   lb: { n: 'Líbano e mundo árabe', a: 'árabe' }, il: { n: 'Origem hebraica', a: 'hebraico' }, pl: { n: 'Polônia', a: 'polonês' },
   nl: { n: 'Holanda', a: 'holandês' }, gb: { n: 'Reino Unido', a: 'britânico' }, ie: { n: 'Irlanda', a: 'irlandês' },
   am: { n: 'Armênia', a: 'armênio' }, le: { n: 'Leste Europeu', a: 'do Leste Europeu' }, no: { n: 'Escandinávia', a: 'escandinavo' },
-  br: { n: 'Brasil', a: 'brasileiro' }, xx: { n: 'A descobrir', a: '' }
+  br: { n: 'Brasil', a: 'brasileiro' }, gr: { n: 'Grécia', a: 'grego' }, xx: { n: 'A descobrir', a: '' }
 };
 
 /* Bandeiras simplificadas, desenho 30x20 (r = retângulo, c = círculo, p = polígono, l = linha) */
@@ -1421,6 +1432,7 @@ const BANDEIRAS = {
   am: [['r', 0, 0, 30, 6.7, '#D90012'], ['r', 0, 6.7, 30, 6.7, '#0033A0'], ['r', 0, 13.4, 30, 6.6, '#F2A800']],
   br: [['r', 0, 0, 30, 20, '#009C3B'], ['p', '15,2.5 27.5,10 15,17.5 2.5,10', '#FFDF00'], ['c', 15, 10, 4.6, '#002776']],
   gb: [['r', 0, 0, 30, 20, '#012169'], ['l', 0, 0, 30, 20, '#FFFFFF', 4], ['l', 30, 0, 0, 20, '#FFFFFF', 4], ['l', 0, 0, 30, 20, '#C8102E', 1.4], ['l', 30, 0, 0, 20, '#C8102E', 1.4], ['r', 12, 0, 6, 20, '#FFFFFF'], ['r', 0, 7, 30, 6, '#FFFFFF'], ['r', 13.2, 0, 3.6, 20, '#C8102E'], ['r', 0, 8.2, 30, 3.6, '#C8102E']],
+  gr: [['r', 0, 0, 30, 20, '#FFFFFF'], ['r', 0, 2.22, 30, 2.22, '#0D5EAF'], ['r', 0, 6.67, 30, 2.22, '#0D5EAF'], ['r', 0, 11.11, 30, 2.22, '#0D5EAF'], ['r', 0, 15.56, 30, 2.22, '#0D5EAF'], ['r', 0, 0, 12, 11.11, '#0D5EAF'], ['r', 4.5, 0, 3, 11.11, '#FFFFFF'], ['r', 0, 4, 12, 3, '#FFFFFF']],
   xx: [['r', 0, 0, 30, 20, '#4a1d26'], ['c', 15, 10, 6.5, '#E9C46A'], ['c', 15, 10, 4.9, '#4a1d26'], ['r', 8.5, 9.3, 13, 1.4, '#E9C46A'], ['r', 14.3, 3.5, 1.4, 13, '#E9C46A']]
 };
 
@@ -1786,7 +1798,7 @@ const FRASES_PARA = {
    ====================================================================== */
 (function () {
 'use strict';
-const VERSAO = '1.5.0';
+const VERSAO = '1.5.1';
 const ANO = 2026;
 const TAG = '#NatalDelRio2026';
 const LEGENDA = '¡Feliz Navidad! 🎄 Natal da família Del Rio ' + ANO + ' ' + TAG;

@@ -197,8 +197,8 @@ A página foi feita para funcionar do iPhone 6 ao mais recente e de Androids de 
 
 ## Sobre o conteúdo
 
-- **Sobrenomes:** dicionário próprio com 346 verbetes (423 grafias). Os textos seguem a etimologia tradicional.
-- **Nomes:** dicionário com 152 verbetes (384 grafias).
+- **Sobrenomes:** dicionário próprio com 348 verbetes (427 grafias). Os textos seguem a etimologia tradicional.
+- **Nomes:** dicionário com 161 verbetes (400 grafias).
 - Quando o sobrenome não está no dicionário, a página mostra uma **pista** pelo formato (ex.: "-ez" espanhol). Isso é **hipótese**, e a página avisa.
 - O texto "Del Rio" explica a origem do **sobrenome**. Não é a genealogia da família. A história do ramo da família quem conta é a família, pelo botão **Contar uma memória**.
 - Para incluir um sobrenome, abra o `index.html` num editor de texto, procure `SOBRENOMES_TXT` e acrescente uma linha neste formato:
@@ -230,4 +230,4 @@ A página foi feita para funcionar do iPhone 6 ao mais recente e de Androids de 
 | Não sai som na TV | Clique em **Começar a festa na TV** (o navegador só libera o som depois de um clique). Confira a tecla **S** e o volume do notebook e da TV. |
 | O cartão saiu com a língua errada | No cartão, troque a língua na lista ou desmarque **“Feliz Natal” na língua da sua família**. |
 
-Versão 1.5.0 · Natal 2026
+Versão 1.5.1 · Natal 2026
